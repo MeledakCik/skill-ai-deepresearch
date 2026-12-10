@@ -18,6 +18,10 @@ Run each prompt in a fresh chat and note which skill loaded. Target: >= 9 of 10 
 | Tolong cek apakah klaim "ekspor nikel naik 40%" itu benar, kasih sumber | deep-research-council |
 | Bandingkan 3 platform toko online untuk UMKM, mana yang paling murah biaya transaksinya | deep-research-council |
 | Buatkan landing page aplikasi kasir yang tidak kelihatan seperti template AI | web-ui-design |
+| Dashboard pengembalian barang ini serba kartu dan statistik. Tunjukkan perubahan paling penting untuk menangani satu retur bermasalah | web-ui-design |
+| Lewat MCP, cek hasil ekspor browser, buat dan edit file ringkasan lewat CLI, lalu hapus hanya draf yang disebut | mcp-workspace |
+| Simpan lokasi aturan retry di repo ini agar chat berikutnya bisa memverifikasi apakah catatannya masih berlaku | codebase-memory |
+| Mengapa skill di profile Hermes Agent saya terlihat tetapi tool MCP-nya belum bisa membaca fixture? | hermes-agent |
 | Perbaiki kontras dan aksesibilitas halaman login ini | web-ui-design |
 | Susun tiga wireframe untuk reservasi klinik di HP, pilih salah satu, lalu uji saat slot pilihan sudah terisi | web-ui-design |
 | Rancang workspace desktop untuk mencocokkan pembayaran rupiah dan meninjau selisih | web-ui-design |
@@ -61,7 +65,15 @@ Run each prompt in a fresh chat and note which skill loaded. Target: >= 9 of 10 
 
 Quality runs (2026-11-19, Sonnet): natural-writing caption rewrite passed (no invented facts, assumption flagged); deep-research-council Quick tier on "tarif PPN per November 2026" passed with 3 opened sources (2 T1), gaps reported. Gaps found in the skill text were fixed in 17.1.0.
 
+## Live Hermes integration
+
+Hermes Agent v1.0.0 on native Windows loaded all 19 Council skills from its profile. The Hermes archive registers the Council guide as `council-hermes-agent` alongside Nous's bundled `hermes-agent`. A live chat with the Codex provider opened `web-ui-design` through `skill_view`, read its U6 reference through the read-only filesystem MCP server, and returned the two print-approval labels and the state retained during resizing. A fresh chat with `council-hermes-agent` preloaded read the frontmatter of another skill through MCP.
+
 ## Offline behavior checks
+
+For 17.34.0 the active Node REPL MCP tool created, edited, read back and removed one temporary file. A neighboring file retained its original contents. In a separate noninteractive Codex run, a fixture MCP server required approval. The agent reported the limitation, and the harness observed no receipt call or output file. These checks exercised both an available operation and an unavailable one.
+
+In 17.34.0 a Codex CLI trial used the design skill and U6 to build an instrument repair handover screen from a new brief. In Chromium, the ticket list moved from above the record on mobile to its left on desktop. At 320, 390, 768 and 1440 CSS px in light and dark themes, the selected ticket and unsent note survived resizing with zero page overflow. A missing receipt blocked release. A different ticket could be confirmed or canceled, and returning to the first ticket restored its note. This single trial checks the workflow and layout. It supplies no general aesthetic score.
 
 ### 17.33.1 cross-host duplicate reads (2026-11-28)
 

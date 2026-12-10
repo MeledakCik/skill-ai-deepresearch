@@ -6,6 +6,8 @@ Resolve vague follow-ups from the latest correction, relevant work and active co
 
 Route web/API threat modeling and secure code review to `application-security`, software test strategy and flaky-test triage to `software-testing`, quantitative dataset analysis to `research-data-analysis`, and formal evidence screening to R6.
 
+Use `mcp-workspace` for hands-on terminal, desktop, browser and file operations, `codebase-memory` to recall sourced worktree facts, and `hermes-agent` for Nous Research Hermes profiles, skills and tools. For interchangeable UI designs use U6 to ground the layout in the user's primary task and real content.
+
 ## Research laws
 1. Identify the decision, requested outputs and source boundaries.
 2. Test competing answers when the distinction could change the decision.

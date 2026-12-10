@@ -4,9 +4,9 @@ Skill agent AI untuk **riset mendalam setingkat peneliti senior**, dilengkapi de
 
 | | |
 |:---|:---|
-| **Versi** | 17.33.1 |
-| **Format** | 16 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
-| **Kompatibel** | Claude Code, Claude.ai, OpenAI Codex, ChatGPT, Gemini CLI, Gemini app, GitHub Copilot, OpenCode, Cursor, Windsurf, Cline, Roo Code, DeepSeek, API LLM apa pun |
+| **Versi** | 17.34.0 |
+| **Format** | 19 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
+| **Kompatibel** | Claude Code, Claude.ai, OpenAI Codex, ChatGPT, Gemini CLI, Gemini app, GitHub Copilot, OpenCode, Hermes Agent (paket skill), Cursor, Windsurf, Cline, Roo Code, DeepSeek, API LLM apa pun |
 | **Lisensi** | MIT |
 | **Penulis** | kasyaf-anugrah |
 
@@ -34,6 +34,9 @@ Pilih skill berdasarkan hasil yang ingin dibuat. Panduan inti cukup untuk memula
 | `ai-video-production` | Perencanaan video AI (Dreamina/Seedance, Veo, Sora, Kling, Runway) |
 | `token-efficiency` | Menghemat konteks sambil mempertahankan rujukan bukti, hasil uji, dan catatan yang diperlukan untuk melanjutkan |
 | `usage-limit-recovery` | Menyimpan hasil teruji saat kuota sesi, mingguan, atau paket gratis menipis dan melanjutkan pekerjaan dari checkpoint |
+| `mcp-workspace` | Memilih tool MCP, CLI, browser, desktop atau file yang tersedia, lalu memverifikasi baca, buat, ubah, dan hapus pada target yang diminta |
+| `codebase-memory` | Menyimpan pengetahuan proyek lintas chat dan mendeteksi perubahan pada file yang menjadi bukti |
+| `hermes-agent` | Menyiapkan dan mendiagnosis profile, skill, memori, toolset dan koneksi MCP di Hermes Agent dari Nous Research |
 
 Setiap skill memiliki contoh permintaan untuk menguji kapan ia aktif. Lihat [uji pemicu dan skenario perilaku](evals/trigger-tests.md).
 
@@ -45,6 +48,7 @@ Setiap skill memiliki contoh permintaan untuk menguji kapan ia aktif. Lihat [uji
    - **Codex**: buat paket khusus dengan `python scripts/sync.py --codex`; folder ini juga berisi `.codex-plugin/plugin.json` dan `.agents/skills/`.
    - **Gemini CLI**: buat paket dengan `python scripts/sync.py --gemini`, lalu jalankan `gemini extensions install <path-folder-ini>`.
    - **GitHub Copilot** dan **OpenCode**: gunakan `--copilot` atau `--opencode` untuk membuat paket platform masing-masing.
+   - **Hermes Agent** dari Nous Research memakai paket `python scripts/sync.py --hermes`. Salin folder skill pilihan dari ZIP ke direktori `skills/` profil Hermes aktif. Pada Windows, lokasi standar installer CLI adalah `%LOCALAPPDATA%\hermes\skills`. Panggil `council-hermes-agent` untuk panduan Council. Nama `hermes-agent` dipakai skill bawaan Nous.
    - **Custom GPT atau Gem khusus desain** memakai isi [skill desain](skills/web-ui-design/SKILL.md) setelah frontmatter sebagai instruksi. Lampirkan [modul desain F](skills/web-ui-design/references/part-f-web-design-deep-module.md) sebagai file pengetahuan. Untuk tugas khusus seperti audit dashboard, tambahkan hanya referensi lanjutan yang ditunjuk inti skill.
    - **Asisten lintas bidang** memakai adapter untuk platformnya dan referensi dari skill yang sedang dipakai. Spesifikasi induk dipakai saat membangun distribusi.
 
@@ -112,6 +116,7 @@ Skrip menyalin skill ke `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills
 | Platform | Cara |
 |:---|:---|
 | **Claude Code** | Native: `.claude/skills/` (sudah ada di repo) |
+| **Hermes Agent** | Folder `skills/<nama-skill>/` dari ZIP Hermes, dengan referensi dan skrip pendamping. Aturan efisiensi dimuat melalui `SKILL.md`. |
 | **Claude.ai** | Buat arsip dengan `python scripts/sync.py --zip` dan gunakan arsip plugin dari direktori induk |
 | **OpenAI Codex** | Skill proyek tersedia di `.agents/skills/`. Contoh pemanggilan langsung `$ui-component-motion` atau `$usage-limit-recovery` |
 | **ChatGPT** | Untuk GPT atau Project khusus, gunakan inti skill pilihan dan lampirkan referensinya. Adapter lintas bidang tersedia di `adapters/chatgpt/` |
@@ -277,6 +282,10 @@ Fakta OpenAI Deep Research yang **sudah diverifikasi**: HLE 26,6%, BrowseComp 51
 ---
 
 ## Riwayat versi
+
+### v17.34.0
+
+Skill desain mendapat panduan untuk memilih komposisi, tipografi, warna dan aksi dari objek yang benar-benar dipakai pengguna. Skill memori menyimpan catatan di metadata Git worktree. Jalankan `python scripts/sync.py --hermes` untuk membuat ZIP Hermes, lalu pasang folder skill yang diinginkan dari `skills/` arsip ke direktori skills profile Hermes yang aktif. Contoh bawaan adalah `~/.hermes/skills/web-ui-design/SKILL.md`.
 
 ### v17.33.1
 

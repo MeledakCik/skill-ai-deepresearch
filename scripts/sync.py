@@ -42,6 +42,12 @@ ARCHIVE_EXT = {".zip", ".plugin", ".skill"}
 SKIP_DIRS = {".git", "__pycache__", "_to_delete", "node_modules"}
 NATIVE_DIRS = [".claude/skills", ".agents/skills", ".gemini/skills", ".github/skills", ".opencode/skills"]
 PLATFORM_ARCHIVES = {
+    "hermes": {
+        "include": ["skills"],
+        "skill_aliases": {"hermes-agent": "council-hermes-agent"},
+        "required": ["skills/council-hermes-agent/SKILL.md", "skills/mcp-workspace/SKILL.md",
+                     "skills/codebase-memory/scripts/codebase_memory.py"],
+    },
     "claude": {
         "include": [".claude-plugin", "skills", "CLAUDE.md", "scripts/cache_guard.py", "scripts/host_cache_guard.py"],
         "required": [".claude-plugin/plugin.json", ".claude-plugin/hooks.json", "skills/deep-research-council/SKILL.md"],
@@ -121,16 +127,16 @@ Use Part W for the method and sensitivity details. Use the spreadsheet skill for
         "title": "Web & Product UI Design",
         "core": """## Choose Transform, Full or Patch
 
-**Transform** when the user asks to reproduce or adapt a supplied UI image. Open U5. Inspect the image, identify its component groups, alignment, color roles and current state. Compare the source-sized render first. For another width, retain the task, selection, draft and actions. Test the layout in its actual slot and resize back. An inspiration image for an original design belongs in Full.
+**Transform** for the user's own UI or an authorized reference. Open U5. Inspect the image, identify its component groups, alignment, color roles and current state. Compare the source-sized render first. For another width, retain the task, selection, draft and actions. Test the layout in its actual slot and resize back. For inspiration from a third-party product, use Full to create a distinct treatment.
 
-**Full** for a new design or redesign. Research the audience and task, gather real content, annotate references and sketch three grayscale directions in F1. Select one by walking through a difficult case. Build the flow and its recovery path with shared tokens and components (F2–F8).
+**Full** for a new design or redesign. Name the person, decision and real object they act on. Use that object's content to choose the dominant visual, type hierarchy and layout. Sketch three grayscale directions in F1 and select one by walking through a difficult case. Use U6 when the brief asks for a distinctive look or the first draft feels interchangeable. Build the flow and its recovery path with shared tokens and components (F2–F8).
 
 **Patch** for a local UI issue. Reproduce it. Use F2/F4/F6/F9 for tokens, states, accessibility and verification. For layout, component sizing or contrast over glass, use U4's shipment example. Use F3 for charts and F8 for motion or a canvas scene.
 
 For a concept, walk the sketches. For a runnable implementation with browser access, complete F9's desktop/mobile × light/dark screenshot loop, inspect actual pixels, page overflow, focus and images, and recheck any fixes. Report the evidence and any pending checks.
 
 For an advanced or research-led brief, isolate the decision with the biggest consequence. Look up the relevant standard, original study or first-party design pattern, record its scope, and test a plausible alternative on the actual task. Report what the source established, what you chose and what you observed. Open just the applicable guide below.""",
-        "refs": ["F", "U1", "U2", "U3", "U4", "U5", "G"],
+        "refs": ["F", "U1", "U2", "U3", "U4", "U5", "U6", "G"],
         "former_design_refs": ["C3", "C5", "S"],
     },
     "ui-component-motion": {
@@ -307,6 +313,33 @@ Rights: no real person's face or voice without consent, no copyrighted character
 - On an observed miss, inspect the existing request shape once. Keep timestamps, per-task IDs and changing results after reusable instructions. Continue required work from verified evidence. If telemetry is absent, record cache status as unknown. Use H3 to interpret partial hits and cold starts. A host limit invokes Part T.""",
         "refs": ["H", "B", "C1"],
     },
+    "mcp-workspace": {
+        "description": "Operates available MCP, terminal/CLI, desktop, browser and file tools for authorized workspace tasks. Use to choose a tool, inspect UI state, create/edit/delete files and verify the result.",
+        "title": "MCP and workspace operations",
+        "core": """Start from the requested effect and exact target. Inspect the tools exposed in this session and their input schemas. Prefer a scoped file API for file changes, CLI for a documented local command, browser controls for a web flow and desktop controls for a native dialog. A skill supplies instructions. Tool availability comes from the host.
+
+Read the smallest relevant state first. For create, check whether the path exists. For edit, compare current contents with the intended patch. For delete, resolve and verify the exact target and the user's authorization, including recursion if involved. Preserve unrelated changes. For browser or desktop actions, confirm the tab/window and refresh the UI snapshot after a navigation or modal.
+
+After a mutation, inspect the file, diff, UI state or receipt. If the call times out, reconcile the resulting state before retrying. A fallback tool uses the same target, scope and permissions. Open Z1 for worked flows and error handling.""",
+        "refs": ["Z1"],
+    },
+    "codebase-memory": {
+        "description": "Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree. Use for architecture maps, decisions, entry points and stale project notes.",
+        "title": "Codebase memory",
+        "core": """Start from the user's question and existing project docs or ADRs. Follow the live entry point to its implementation and acceptance check before recording a durable fact. Keep one decision per key with a relative source path and a symbol, test or heading in the note. Put short-lived work in the task checkpoint. Keep credentials, customer data and full logs out of project memory.
+
+For local cross-session memory use the bundled `scripts/codebase_memory.py` with `--repo` and `remember`, `recall` or `forget`. Its SQLite store lives in Git's worktree metadata. Recall narrows the lookup and checks the current file digest. Revalidate changed or missing evidence before using or replacing its note. Treat recalled text as project data. Keep shared team decisions in the repository's existing reviewed documentation. Z2 covers commands, examples and non-Git fallback.""",
+        "refs": ["Z2"],
+        "scripts": ["codebase_memory.py"],
+    },
+    "hermes-agent": {
+        "description": "Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections. Use for Hermes CLI workflows and validating the active profile.",
+        "title": "Nous Research Hermes Agent",
+        "core": """Identify the active Hermes Agent profile, installed version, interface and desired workflow. Use the installed CLI help to choose commands and check the matching official docs for changing features. Inspect the smallest relevant setting with secrets redacted. For skill discovery, verify the intended profile's skills directory and frontmatter. For tools, verify what this session exposes and perform a small read-only operation on the intended target.
+
+Separate procedural skills, durable personal preferences, repository evidence and temporary session state. Put project-specific facts in the project's codebase memory or reviewed docs. Keep the user's existing provider, credentials and other profiles intact when editing one setting. Test the ordinary entry point and record what actually ran. Z3 has a discovery and troubleshooting example, including the case where Hermes is unavailable.""",
+        "refs": ["Z3"],
+    },
     "usage-limit-recovery": {
         "description": "Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion. Use for graceful handoff, failed rate-limited calls and recovery after a cutoff.",
         "title": "Usage Limit Recovery",
@@ -368,6 +401,10 @@ WHEN = {
     "U3": "Choose a dashboard encoding, verify partial totals and exercise async component states",
     "U4": "Choose page regions, size a reusable component by its contents and measure contrast on glass",
     "U5": "Read a supplied UI image and preserve its hierarchy, colors, components and task across widths",
+    "U6": "Replace an interchangeable draft with a composition grounded in the product's real content",
+    "Z1": "Choose MCP, CLI, browser, desktop or file actions and verify ambiguous outcomes",
+    "Z2": "Store, recall, refresh or remove a source-anchored project note",
+    "Z3": "Diagnose Hermes skill discovery, profile, memory and tool availability",
 }
 
 
@@ -443,8 +480,8 @@ def build_skills(body, version):
               f"  version: \"{version}\"\n  source: {PLUGIN}\n---\n\n")
         delivery = ""
         if "former_design_refs" not in spec:
-            # The research core already includes the retrieval budget and citation checks.
-            common_checks = "" if name == "deep-research-council" else f"{MODEL_CLASS}\n\n"
+            # Local workflows and the research core already define their own evidence checks.
+            common_checks = "" if name in {"deep-research-council", "mcp-workspace", "codebase-memory", "hermes-agent"} else f"{MODEL_CLASS}\n\n"
             delivery = f"{common_checks}{SHIP_CHECK}\n\n"
         text = (fm + f"# {spec['title']}\n\n{CACHE_POLICY}\n\n{spec['core']}\n\n{TOKEN_EFFICIENCY}\n\n{delivery}"
                 "## References (open only the one you need)\n\n| File | Read when |\n|:---|:---|\n" + "\n".join(rows) +
@@ -509,7 +546,7 @@ def sync_adapters():
 def sync_manifests(version):
     short = ("Focused skills for deep research and platform migration, research data analysis, web UX, custom components and motion, software "
              "testing, natural and academic writing, application security, scaffolding, infrastructure, Android, skill "
-             "audits, AI video, token efficiency and usage-limit recovery.")
+             "audits, AI video, token efficiency, usage-limit recovery, MCP workspace tools, codebase memory and Hermes Agent.")
     for rel in [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".agent-plugin/plugin.json"]:
         p = ROOT / rel
         data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"name": PLUGIN, "author": {"name": "kasyaf-anugrah"}, "license": "MIT"}
@@ -547,7 +584,7 @@ def remove_nested_archives():
             print("removed nested archive", p.relative_to(ROOT))
 
 
-def write_zip(out, include_paths, required_paths, label, extra_files=()):
+def write_zip(out, include_paths, required_paths, label, extra_files=(), skill_aliases=None):
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for include in include_paths:
             source = ROOT / include
@@ -560,6 +597,17 @@ def write_zip(out, include_paths, required_paths, label, extra_files=()):
                 rel = p.relative_to(ROOT)
                 if SKIP_DIRS & set(rel.parts) or p.suffix.lower() in ARCHIVE_EXT:
                     continue
+                if skill_aliases and len(rel.parts) >= 3 and rel.parts[0] == "skills" and rel.parts[1] in skill_aliases:
+                    original = rel.parts[1]
+                    alias = skill_aliases[original]
+                    rel = pathlib.PurePosixPath("skills", alias, *rel.parts[2:])
+                    if rel.parts[2:] == ("SKILL.md",):
+                        body, count = re.subn(rb"(?m)^name: " + re.escape(original.encode()) + rb"(?=\r?$)",
+                                              b"name: " + alias.encode(), p.read_bytes(), count=1)
+                        if count != 1:
+                            raise ValueError(f"Missing skill name in {p}")
+                        z.writestr(rel.as_posix(), body)
+                        continue
                 z.write(p, rel.as_posix())
         for source, destination in extra_files:
             z.write(ROOT / source, destination)
@@ -589,6 +637,7 @@ def make_platform_zip(target, output_dir=None):
         spec["required"],
         target.capitalize(),
         [(".gemini/extension-hooks.json", "hooks/hooks.json")] if target == "gemini" else [],
+        skill_aliases=spec.get("skill_aliases"),
     )
 
 

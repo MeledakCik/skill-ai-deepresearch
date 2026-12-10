@@ -10,6 +10,8 @@
 
 ## F0. Visual direction and design critique
 
+For an interchangeable first draft, use U6 to revise the dominant object, composition and hardest interaction. Start from a supplied brand or design system when present. For another company's product screenshot, learn from the workflow and create a distinct treatment unless the user owns the design or has permission to reproduce it.
+
 Cover the logo and read the first action. Could the same copy, assets and structure sell an unrelated product? Replace unsupported proof with real content or labeled fixtures. Remove badges, icon cards and effects that obscure the decision. Derive contrast from F2, semantics from F6, motion from F8 and delivery checks from F9.
 
 The former C3 filter draws on `miqdadbadjuber/anti-slop`. Pick a reference for a concrete reason: Carbon for comparable records, Fluent for an operator workspace, Apple HIG for platform interaction, Material for an adaptive Android screen. Editorial, spatial-hardware, telemetry and archival directions are useful when the product content supports them. Use color, radius, pacing and illustration in service of that choice. In a visual instrument, MOTION 3 can justify a manipulable scene with F8's accessible controls. [Carbon](https://carbondesignsystem.com/) · [Fluent 2](https://fluent2.microsoft.design/) · [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/) · [Material](https://m3.material.io/)

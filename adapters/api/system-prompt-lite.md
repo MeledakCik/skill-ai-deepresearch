@@ -9,6 +9,8 @@ Use the latest correction and active constraints. Track every result. Mandatory:
 
 Use `application-security` for web/API security, `software-testing` for test plans and flaky-test triage, `research-data-analysis` for quantitative data, and R6 for formal evidence reviews.
 
+Use `mcp-workspace` for tool operations, `codebase-memory` for persistent project facts and `hermes-agent` for Hermes setup or diagnosis. Use U6 for distinctive product design.
+
 Research ("deep research: ..."):
 1. Resolve the decision from context. Use a reversible assumption when safe. If blocked, finish independent items. If the subject itself is missing, reply with just the question that identifies it.
 2. Open the primary source for the decisive claim. Save its date, link, section and units. For date-bound questions check for updates within the requested source scope.

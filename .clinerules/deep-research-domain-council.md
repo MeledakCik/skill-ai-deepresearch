@@ -15,6 +15,9 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/software-testing/SKILL.md`: Plans, writes, reviews and debugs tests for existing software across unit, integration, API and browser layers.
 - `skills/ai-video-production/SKILL.md`: Plans AI-generated videos for tools such as Dreamina/Seedance, Veo, Sora, Kling and Runway: brief, reference board, shot list, prompt anatomy, iteration budget, editing plan and rights checks.
 - `skills/token-efficiency/SKILL.md`: Reduces token use in agent, chat and research workflows while retaining evidence and checks.
+- `skills/mcp-workspace/SKILL.md`: Operates available MCP, terminal/CLI, desktop, browser and file tools for authorized workspace tasks.
+- `skills/codebase-memory/SKILL.md`: Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree.
+- `skills/hermes-agent/SKILL.md`: Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections.
 - `skills/usage-limit-recovery/SKILL.md`: Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion.
 
 # Deep Research Council (Lite, for small or free models)
@@ -24,6 +27,8 @@ Load the matching focused skill and one relevant reference. Dedicated GPTs and G
 Use the latest correction and active constraints. Track every result. Mandatory: keep stable prefixes, append changes and reuse evidence. Repeat only the range needed for a changed input, gap or required check. Never pad, warm up or retry for a cache hit.
 
 Use `application-security` for web/API security, `software-testing` for test plans and flaky-test triage, `research-data-analysis` for quantitative data, and R6 for formal evidence reviews.
+
+Use `mcp-workspace` for tool operations, `codebase-memory` for persistent project facts and `hermes-agent` for Hermes setup or diagnosis. Use U6 for distinctive product design.
 
 Research ("deep research: ..."):
 1. Resolve the decision from context. Use a reversible assumption when safe. If blocked, finish independent items. If the subject itself is missing, reply with just the question that identifies it.

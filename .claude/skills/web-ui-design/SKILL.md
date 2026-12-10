@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.33.1"
+  version: "17.34.0"
   source: deep-research-domain-council
 ---
 
@@ -15,9 +15,9 @@ metadata:
 
 ## Choose Transform, Full or Patch
 
-**Transform** when the user asks to reproduce or adapt a supplied UI image. Open U5. Inspect the image, identify its component groups, alignment, color roles and current state. Compare the source-sized render first. For another width, retain the task, selection, draft and actions. Test the layout in its actual slot and resize back. An inspiration image for an original design belongs in Full.
+**Transform** for the user's own UI or an authorized reference. Open U5. Inspect the image, identify its component groups, alignment, color roles and current state. Compare the source-sized render first. For another width, retain the task, selection, draft and actions. Test the layout in its actual slot and resize back. For inspiration from a third-party product, use Full to create a distinct treatment.
 
-**Full** for a new design or redesign. Research the audience and task, gather real content, annotate references and sketch three grayscale directions in F1. Select one by walking through a difficult case. Build the flow and its recovery path with shared tokens and components (F2–F8).
+**Full** for a new design or redesign. Name the person, decision and real object they act on. Use that object's content to choose the dominant visual, type hierarchy and layout. Sketch three grayscale directions in F1 and select one by walking through a difficult case. Use U6 when the brief asks for a distinctive look or the first draft feels interchangeable. Build the flow and its recovery path with shared tokens and components (F2–F8).
 
 **Patch** for a local UI issue. Reproduce it. Use F2/F4/F6/F9 for tokens, states, accessibility and verification. For layout, component sizing or contrast over glass, use U4's shipment example. Use F3 for charts and F8 for motion or a canvas scene.
 
@@ -37,4 +37,5 @@ Resolve vague follow-ups from the latest correction, relevant work and active co
 | `references/part-u3-dashboard-judgments-and-component-states.md` | Choose a dashboard encoding, verify partial totals and exercise async component states |
 | `references/part-u4-adaptive-layouts-and-translucent-surface.md` | Choose page regions, size a reusable component by its contents and measure contrast on glass |
 | `references/part-u5-screenshot-to-responsive-layout.md` | Read a supplied UI image and preserve its hierarchy, colors, components and task across widths |
+| `references/part-u6-art-direction-from-product-evidence.md` | Replace an interchangeable draft with a composition grounded in the product's real content |
 | `references/part-g-natural-writing.md` | Natural writing patterns and rewrite example |

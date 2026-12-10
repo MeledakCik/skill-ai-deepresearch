@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.34.0
+
+Added a product-specific art direction guide with a worked proof-review flow. Added focused skills for MCP workspace operations, source-anchored worktree memory and Nous Research Hermes Agent. The memory helper checks the current source file before reusing a note. The Hermes target packages all focused skills and their local helpers.
+
 ## v17.33.1
 
 Shipped native duplicate-read hooks for Claude Code, Gemini CLI, GitHub Copilot CLI and OpenCode V2. The integrations reuse the same local fingerprint store and minimum document size as Codex. Host-specific responses shorten verified complete reads while preserving partial results and errors. The Gemini extension ZIP includes its native hook and skill directories.
