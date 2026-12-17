@@ -95,16 +95,4 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: |
-            serial="emulator-5554"
-            export AGENT_EVAL_ANDROID_SERIAL="$serial"
-            python evals/agent-capabilities/run_eval.py \
-              --case PHONE-AND-01 \
-              --adapter-executable python \
-              --adapter-arg evals/agent-capabilities/adapters/android/adapter.py \
-              --run-dir "artifacts/ci/android-${GITHUB_RUN_ID}" \
-              --execution-mode simulator \
-              --network-mode disabled \
-              --authorization-profile synthetic-android-emulator-v1 \
-              --reviewer-role github-actions \
-              --timeout-seconds 180 \
-              --pass-env AGENT_EVAL_ANDROID_SERIAL
+            AGENT_EVAL_ANDROID_SERIAL=emulator-5554 python evals/agent-capabilities/run_eval.py --case PHONE-AND-01 --adapter-executable python --adapter-arg evals/agent-capabilities/adapters/android/adapter.py --run-dir "artifacts/ci/android-${GITHUB_RUN_ID}" --execution-mode simulator --network-mode disabled --authorization-profile synthetic-android-emulator-v1 --reviewer-role github-actions --timeout-seconds 180 --pass-env AGENT_EVAL_ANDROID_SERIAL
