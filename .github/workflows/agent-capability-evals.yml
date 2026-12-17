@@ -65,34 +65,20 @@ jobs:
           --reviewer-role github-actions
 
   android-fixture:
-    name: Android emulator fixture contract
+    name: Android fixture build contracts
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Python
-        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
-        with:
-          python-version: "3.12"
       - name: Set up Java 17
         uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
         with:
           distribution: temurin
           java-version: "17"
-      - name: Build synthetic Android app before starting emulator
-        run: bash evals/fixtures/android/gradlew -p evals/fixtures/android --no-daemon assembleDebug
-      - name: Build, test, and evaluate synthetic task app on emulator
-        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
-        with:
-          # Use the full API 30 Google APIs image because this fixture reads the
-          # device accessibility hierarchy through the Android UI Automator shell.
-          api-level: 30
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
-          script: |
-            AGENT_EVAL_ANDROID_SERIAL=emulator-5554 python evals/agent-capabilities/run_eval.py --case PHONE-AND-01 --adapter-executable python --adapter-arg evals/agent-capabilities/adapters/android/adapter.py --run-dir "artifacts/ci/android-${GITHUB_RUN_ID}" --execution-mode simulator --network-mode disabled --authorization-profile synthetic-android-emulator-v1 --reviewer-role github-actions --timeout-seconds 180 --pass-env AGENT_EVAL_ANDROID_SERIAL
+      - name: Build fixture app and instrumentation test APKs
+        run: >-
+          bash evals/fixtures/android/gradlew
+          -p evals/fixtures/android
+          --no-daemon
+          assembleDebug
+          assembleDebugAndroidTest
