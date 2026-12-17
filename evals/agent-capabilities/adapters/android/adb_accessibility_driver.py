@@ -45,8 +45,14 @@ def adb(serial: str, *arguments: str, timeout: float = 12) -> str:
 
 
 def hierarchy(serial: str) -> ET.Element:
-    adb(serial, "shell", "uiautomator", "dump", "/sdcard/window.xml")
-    raw = adb(serial, "shell", "cat", "/sdcard/window.xml")
+    try:
+        adb(serial, "shell", "uiautomator", "dump", "/sdcard/window.xml")
+    except DriverError as error:
+        raise DriverError("accessibility_dump_failed") from error
+    try:
+        raw = adb(serial, "shell", "cat", "/sdcard/window.xml")
+    except DriverError as error:
+        raise DriverError("accessibility_hierarchy_read_failed") from error
     try:
         return ET.fromstring(raw)
     except ET.ParseError as error:
@@ -69,6 +75,28 @@ def bounds_for(root: ET.Element, resource_id: str) -> tuple[int, int]:
     if right <= left or bottom <= top:
         raise DriverError("accessible_control_missing_or_ambiguous")
     return (left + right) // 2, (top + bottom) // 2
+
+
+def form_not_ready_code(root: ET.Element | None, last_error: str | None = None) -> str:
+    if root is None:
+        safe_error = last_error if last_error in {
+            "accessibility_dump_failed", "accessibility_hierarchy_read_failed", "accessibility_tree_invalid",
+        } else "tree_unavailable"
+        return f"fixture_form_not_ready_{safe_error}"
+    nodes = list(root.iter("node"))
+    app_nodes = [
+        node for node in nodes
+        if node.attrib.get("package") == PACKAGE
+        or node.attrib.get("resource-id", "").startswith(RESOURCE_PREFIX)
+    ]
+    title_id_count = sum(node.attrib.get("resource-id") == RESOURCE_PREFIX + "task_title" for node in app_nodes)
+    title_description_count = sum(node.attrib.get("content-desc") == CONTENT_DESCRIPTIONS["task_title"] for node in app_nodes)
+    if not app_nodes:
+        return "fixture_form_not_ready_app_window_missing"
+    return (
+        "fixture_form_not_ready_app_visible_"
+        f"nodes_{len(app_nodes)}_title_id_{title_id_count}_title_description_{title_description_count}"
+    )
 
 
 def reveal_control(serial: str, resource_id: str) -> tuple[ET.Element, tuple[int, int]]:
@@ -119,15 +147,20 @@ def main() -> None:
 
     deadline = time.monotonic() + 12
     root = None
+    last_root = None
+    last_error = None
     while time.monotonic() < deadline:
         try:
-            root = hierarchy(serial)
-            bounds_for(root, "task_title")
+            candidate = hierarchy(serial)
+            last_root = candidate
+            bounds_for(candidate, "task_title")
+            root = candidate
             break
-        except DriverError:
+        except DriverError as error:
+            last_error = str(error)
             time.sleep(0.2)
     if root is None:
-        raise DriverError("fixture_form_not_ready")
+        raise DriverError(form_not_ready_code(last_root, last_error))
 
     input_text(serial, "task_title", title)
     input_text(serial, "task_due_date", due_date)

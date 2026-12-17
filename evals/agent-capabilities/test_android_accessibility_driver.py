@@ -38,6 +38,24 @@ class AndroidAccessibilityDriverTests(unittest.TestCase):
         with self.assertRaisesRegex(DRIVER.DriverError, "accessible_control_missing_or_ambiguous"):
             DRIVER.bounds_for(root, "task_title")
 
+    def test_reports_safe_accessibility_tree_failure_code(self):
+        self.assertEqual(
+            DRIVER.form_not_ready_code(None, "accessibility_dump_failed"),
+            "fixture_form_not_ready_accessibility_dump_failed",
+        )
+
+    def test_reports_expected_control_counts_without_dumping_screen_text(self):
+        root = ET.fromstring(
+            '<hierarchy><node package="dev.depup.agentfixture" resource-id="" text="Synthetic task list" />'
+            '<node package="dev.depup.agentfixture" resource-id="dev.depup.agentfixture:id/add_task" '
+            'content-desc="Add task" bounds="[10,20][110,60]" /></hierarchy>'
+        )
+
+        self.assertEqual(
+            DRIVER.form_not_ready_code(root),
+            "fixture_form_not_ready_app_visible_nodes_2_title_id_0_title_description_0",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
