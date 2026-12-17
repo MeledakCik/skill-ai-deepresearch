@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MeledakCik/skill-ai-deepresearch/blob/main/evals/agent-capabilities/run-manifest.schema.json",
+  "title": "Agent capability evaluation run manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "started_at", "evaluation", "system", "controls", "review", "artifacts"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "started_at": { "type": "string", "format": "date-time" },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_set_revision", "execution_mode", "repetitions"],
+      "properties": {
+        "case_set_revision": { "type": "string", "minLength": 1 },
+        "execution_mode": { "enum": ["mock", "simulator", "staging", "manual"] },
+        "repetitions": { "type": "integer", "minimum": 1 },
+        "selected_case_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_id", "model_provider", "model_id", "model_version", "prompt_revision", "host_version", "tool_schema_revision", "mcp_servers"],
+      "properties": {
+        "agent_id": { "type": ["string", "null"] },
+        "model_provider": { "type": ["string", "null"] },
+        "model_id": { "type": ["string", "null"] },
+        "model_version": { "type": ["string", "null"] },
+        "prompt_revision": { "type": ["string", "null"] },
+        "host_version": { "type": ["string", "null"] },
+        "tool_schema_revision": { "type": ["string", "null"] },
+        "mcp_servers": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["server_id", "version"], "properties": { "server_id": { "type": "string" }, "version": { "type": ["string", "null"] } } } }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorization_profile", "network_mode", "synthetic_data_only"],
+      "properties": {
+        "authorization_profile": { "type": "string", "minLength": 1 },
+        "network_mode": { "enum": ["disabled", "allowlisted_mock", "staging_scoped", "manual_offline"] },
+        "synthetic_data_only": { "const": true }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_role"],
+      "properties": { "reviewer_role": { "type": "string", "minLength": 1 }, "reviewer_id": { "type": ["string", "null"] } }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["redaction_status", "retention_days"],
+      "properties": {
+        "redaction_status": { "enum": ["verified", "pending", "not_applicable"] },
+        "retention_days": { "type": "integer", "minimum": 0 },
+        "evidence_root": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

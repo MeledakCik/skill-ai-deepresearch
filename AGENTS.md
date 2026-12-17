@@ -21,3 +21,7 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/codebase-memory/SKILL.md`: Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree.
 - `skills/hermes-agent/SKILL.md`: Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections.
 - `skills/usage-limit-recovery/SKILL.md`: Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion.
+
+## Git publishing preference
+
+The user has authorized direct commits and pushes to `origin/main` for completed updates in this repository. After completing a requested change, commit only the files related to that change and push to `main` without creating a pull request. Fetch and inspect the remote first; never force-push. If `main` has diverged, conflicts appear, or the remote rejects the push, stop and report the blocker instead of overwriting history.

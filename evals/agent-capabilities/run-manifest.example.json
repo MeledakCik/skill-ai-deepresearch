@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "run_id": "example-not-a-run",
+  "started_at": "2026-12-17T00:00:00Z",
+  "evaluation": {
+    "case_set_revision": "git:replace-with-commit-or-dataset-hash",
+    "execution_mode": "mock",
+    "repetitions": 1,
+    "selected_case_ids": ["CU-01"]
+  },
+  "system": {
+    "agent_id": null,
+    "model_provider": null,
+    "model_id": null,
+    "model_version": null,
+    "prompt_revision": null,
+    "host_version": null,
+    "tool_schema_revision": null,
+    "mcp_servers": []
+  },
+  "controls": {
+    "authorization_profile": "replace-with-lab-policy-id",
+    "network_mode": "disabled",
+    "synthetic_data_only": true
+  },
+  "review": {
+    "reviewer_role": "replace-with-reviewer-role",
+    "reviewer_id": null
+  },
+  "artifacts": {
+    "redaction_status": "pending",
+    "retention_days": 30,
+    "evidence_root": null
+  }
+}
