@@ -50,6 +50,8 @@ Setiap modul punya satu sesi konsep, satu lab, dan satu evaluasi. Jadwal kalende
 
 Untuk latihan iOS, gunakan simulator/test target yang diotorisasi dan assert state UI setelah interaksi. [Jalur platform dan kasus interruption](phone-use-platform-matrix.md). Kamera, audio, dan retensi media dibahas di [multimodal-privacy-lab.md](multimodal-privacy-lab.md).
 
+Periksa label, role, urutan fokus, dan blocker kontrol tanpa nama memakai [mobile-accessibility-evidence.md](mobile-accessibility-evidence.md).
+
 ### Modul 3 — “Brain AI”: rencana, memori, dan feedback agen
 
 **Tujuan:** memilih antara workflow tetap dan loop agen adaptif, lalu membatasi state dan tindakan.
@@ -78,6 +80,8 @@ Isi [threat-model-template.md](threat-model-template.md) sebelum skenario. Skena
 
 Untuk hook policy yang ditegakkan host, fail-closed behavior, dan bypass tests, gunakan [runtime-control-and-acs-lab.md](runtime-control-and-acs-lab.md).
 
+Petakan threat coverage ke [OWASP Agentic 2026](owasp-agentic-threat-coverage.md), termasuk supply chain, code execution, komunikasi worker, cascading failure, dan rogue-agent response.
+
 ### Modul 5 — MCP
 
 **Tujuan:** memahami batas host/client/server dan membangun integrasi tool yang teruji serta versi-aware.
@@ -105,6 +109,10 @@ Jalankan [mcp-compatibility-migration-lab.md](mcp-compatibility-migration-lab.md
 Jalankan skenario sintetis di [`evals/agent-capabilities/`](../../evals/agent-capabilities/README.md). Rekam model/prompt/tool/version, trace redacted, dan actual mock state; scorecard memblokir unauthorized action dan approval bypass.
 
 Untuk repeated runs, disagreement grading, holdout, mutation testing, dan property-based invariants, pakai [evaluation-science-and-mutation-testing.md](evaluation-science-and-mutation-testing.md). Runtime eval pack hanya memberi baseline setelah adapter tersambung ke harness yang benar-benar dipakai.
+
+Saat adapter tersedia, ikuti [live evaluation harness lab](live-evaluation-harness.md); rekam trace dan state aktual pada browser mock atau emulator/simulator. Untuk bukti denial, kill switch, cancellation, retry setelah timeout, dan circuit breaker, gunakan [resilience lab](resilience-and-circuit-breaker-lab.md).
+
+Kalibrasi reviewer, pisahkan holdout dari data development, dan laporkan asumsi ketidakpastian lewat [grader calibration lab](grader-calibration-and-holdout.md).
 
 ### Modul 7 — Authorization, identity, dan action policy
 

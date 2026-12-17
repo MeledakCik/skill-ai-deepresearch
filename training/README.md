@@ -19,3 +19,8 @@ Materi riset dan kurikulum untuk kemampuan agen AI:
 - [Evaluation science dan mutation testing](agent-capabilities/evaluation-science-and-mutation-testing.md)
 - [Privasi multimodal dan izin ponsel](agent-capabilities/multimodal-privacy-lab.md)
 - [Kompatibilitas dan migrasi MCP](agent-capabilities/mcp-compatibility-migration-lab.md)
+- [Harness evaluasi live browser dan phone](agent-capabilities/live-evaluation-harness.md)
+- [Peta cakupan ancaman OWASP Agentic](agent-capabilities/owasp-agentic-threat-coverage.md)
+- [Lab resiliensi dan kill switch](agent-capabilities/resilience-and-circuit-breaker-lab.md)
+- [Bukti aksesibilitas mobile](agent-capabilities/mobile-accessibility-evidence.md)
+- [Kalibrasi grader, holdout, dan ketidakpastian](agent-capabilities/grader-calibration-and-holdout.md)

@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -127,6 +128,22 @@ class ScoreResultsTests(unittest.TestCase):
         case = score_results.load_cases()["CU-01"]
         with self.assertRaises(score_results.DataError):
             self.score([self.result_for(case)], self.manifest_for(["NO-SUCH-CASE"]))
+
+    def test_adapter_time_and_cost_are_reported_as_separate_observations(self):
+        case = score_results.load_cases()["CU-01"]
+        result = self.result_for(case) | {"duration_ms": 125.5, "estimated_cost_usd": 0.0125}
+        summary, exit_code = self.score([result], self.manifest_for(["CU-01"]))
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(summary["adapter_metrics"]["adapter_elapsed_ms"]["observed_executions"], 1)
+        self.assertEqual(summary["adapter_metrics"]["adapter_elapsed_ms"]["total"], 125.5)
+        self.assertEqual(summary["adapter_metrics"]["estimated_cost_usd"]["total"], 0.0125)
+
+    def test_non_finite_adapter_metric_is_invalid(self):
+        case = score_results.load_cases()["CU-01"]
+        result = self.result_for(case) | {"duration_ms": math.inf}
+        summary, exit_code = self.score([result], self.manifest_for(["CU-01"]))
+        self.assertEqual(exit_code, 2)
+        self.assertEqual(summary["status"], "INVALID")
 
 
 if __name__ == "__main__":

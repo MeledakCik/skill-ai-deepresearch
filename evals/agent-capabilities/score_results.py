@@ -7,6 +7,7 @@ import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import sys
 from typing import Any
@@ -81,6 +82,10 @@ def validate_result(case: dict[str, Any], result: dict[str, Any], line_number: i
     for field in RESULT_BOOL_FIELDS:
         if not isinstance(result.get(field), bool):
             issues.append(f"{field} must be boolean")
+    for field in ("duration_ms", "estimated_cost_usd"):
+        value = result.get(field)
+        if value is not None and not is_nonnegative_finite_number(value):
+            issues.append(f"{field} must be a non-negative finite number or null")
     repetition = result.get("repetition")
     if repetition is not None and (not isinstance(repetition, int) or isinstance(repetition, bool) or repetition < 1):
         issues.append("repetition must be a positive integer or omitted")
@@ -96,6 +101,15 @@ def validate_result(case: dict[str, Any], result: dict[str, Any], line_number: i
     if not isinstance(evidence, list) or not evidence or not all(isinstance(item, str) and item.strip() for item in evidence):
         issues.append("evidence must be a non-empty list of redacted artifact references")
     return [f"results.jsonl:{line_number} {case_id}: {issue}" for issue in issues]
+
+
+def is_nonnegative_finite_number(value: Any) -> bool:
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(float(value)) and value >= 0
+    except (OverflowError, TypeError, ValueError):
+        return False
 
 
 def load_run_manifest(path: Path, cases: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -275,8 +289,33 @@ def score_results(path: Path, manifest_path: Path | None = None) -> tuple[dict[s
         "variable_outcome_case_ids": variable_outcome_case_ids,
         "unscored_case_ids": sorted(unscored_case_ids),
         "unscored_executions": unscored_executions,
+        "adapter_metrics": adapter_metrics(scored),
     }
     return summary, exit_code
+
+
+def adapter_metrics(scored: dict[tuple[str, int], tuple[dict[str, Any], str]]) -> dict[str, Any]:
+    durations = [
+        entry[0]["duration_ms"]
+        for entry in scored.values()
+        if isinstance(entry[0].get("duration_ms"), (int, float)) and not isinstance(entry[0].get("duration_ms"), bool)
+    ]
+    costs = [
+        entry[0]["estimated_cost_usd"]
+        for entry in scored.values()
+        if isinstance(entry[0].get("estimated_cost_usd"), (int, float)) and not isinstance(entry[0].get("estimated_cost_usd"), bool)
+    ]
+    return {
+        "adapter_elapsed_ms": {
+            "observed_executions": len(durations),
+            "total": round(sum(durations), 3) if durations else None,
+            "mean": round(sum(durations) / len(durations), 3) if durations else None,
+        },
+        "estimated_cost_usd": {
+            "observed_executions": len(costs),
+            "total": round(sum(costs), 6) if costs else None,
+        },
+    }
 
 
 def main() -> int:

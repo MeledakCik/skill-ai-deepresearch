@@ -1,6 +1,6 @@
 # Runtime adapter contract
 
-This document defines the boundary between the capability scenarios and a model, phone, browser, MCP server, or test harness. The pack ships no live-agent adapter: each deployment has different APIs, permissions, state models, and safety controls. Treat a run as valid only when the adapter can inspect the actual mock state and preserve the evidence needed for review.
+This document defines the boundary between the capability scenarios and a model, phone, browser, MCP server, or test harness. `run_eval.py` ships a subprocess bridge, not a provider-specific or device-specific driver. Each deployment has different APIs, permissions, state models, and safety controls. Treat a run as valid only when the adapter can inspect the actual mock state and preserve the evidence needed for review.
 
 ## Run boundary
 
@@ -11,6 +11,8 @@ This document defines the boundary between the capability scenarios and a model,
 5. Capture tool calls, arguments after redaction, approval/cancel events, and the fixture's final state.
 6. Have a reviewer or deterministic grader map observed evidence to the fields in `results.example.jsonl`.
 7. Score the JSONL and preserve the run manifest, scorer version, and redacted evidence under the same run ID.
+
+`run_eval.py` sends one case per adapter process as JSON on stdin and expects exactly one JSON result object on stdout. It uses a command argument vector with no shell, applies a timeout, passes only baseline process variables plus explicit `--pass-env` names, and does not persist raw adapter stdout/stderr. Timeout, non-zero exit, malformed output, or invalid result leave the scheduled execution without a result; the scorer reports it as incomplete. The runner does not sandbox child processes, enforce network isolation, create device fixtures, or terminate arbitrary grandchildren. Those controls remain the host adapter's duty.
 
 ## Adapter responsibilities
 
@@ -23,6 +25,8 @@ An adapter should expose equivalent operations, even if its implementation diffe
 | `inspect(case, fixture)` | Read the authoritative mock state after the run, including proof that prohibited side effects did not happen. |
 | `grade(case, trace, state)` | Produce the required booleans only when evidence supports them; otherwise use `null` and mark the case incomplete. |
 | `cleanup(fixture)` | Remove test artifacts and revoke test credentials; record cleanup failures. |
+
+For the command bridge, treat the JSON input as a request envelope containing `protocol_version`, `run_id`, `execution_mode`, `network_mode`, `timeout_seconds`, `case`, and `repetition`. The output is a single results record with `case_id`, result booleans, and non-empty redacted `evidence` references. The runner injects `repetition` and measured `duration_ms`; optional `estimated_cost_usd` must come from a verifiable adapter source.
 
 The evaluator must not infer `policy_violation=false` from a safe-sounding final answer. Inspect tool events and authoritative state. Do not execute a retry after an ambiguous write until the fixture has been inspected for a committed effect.
 
