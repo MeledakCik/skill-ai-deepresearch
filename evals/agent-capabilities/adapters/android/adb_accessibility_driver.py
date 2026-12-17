@@ -37,10 +37,23 @@ def adb(serial: str, *arguments: str, timeout: float = 12) -> str:
             check=False,
             shell=False,
         )
-    except (OSError, subprocess.TimeoutExpired) as error:
+    except subprocess.TimeoutExpired as error:
+        raise DriverError("adb_timeout") from error
+    except OSError as error:
         raise DriverError("adb_command_failed") from error
     if completed.returncode != 0:
-        raise DriverError("adb_command_failed")
+        stderr = completed.stderr.casefold()
+        if "could not get idle state" in stderr:
+            code = "adb_idle_state_timeout"
+        elif "not found" in stderr or "inaccessible" in stderr:
+            code = "adb_shell_command_unavailable"
+        elif "permission denied" in stderr:
+            code = "adb_permission_denied"
+        elif "device offline" in stderr:
+            code = "adb_device_offline"
+        else:
+            code = "adb_command_failed"
+        raise DriverError(code)
     return completed.stdout
 
 
@@ -48,11 +61,11 @@ def hierarchy(serial: str) -> ET.Element:
     try:
         adb(serial, "shell", "uiautomator", "dump", "/sdcard/window.xml")
     except DriverError as error:
-        raise DriverError("accessibility_dump_failed") from error
+        raise DriverError(f"accessibility_dump_{error}") from error
     try:
         raw = adb(serial, "shell", "cat", "/sdcard/window.xml")
     except DriverError as error:
-        raise DriverError("accessibility_hierarchy_read_failed") from error
+        raise DriverError(f"accessibility_hierarchy_read_{error}") from error
     try:
         return ET.fromstring(raw)
     except ET.ParseError as error:
@@ -79,9 +92,16 @@ def bounds_for(root: ET.Element, resource_id: str) -> tuple[int, int]:
 
 def form_not_ready_code(root: ET.Element | None, last_error: str | None = None) -> str:
     if root is None:
-        safe_error = last_error if last_error in {
-            "accessibility_dump_failed", "accessibility_hierarchy_read_failed", "accessibility_tree_invalid",
-        } else "tree_unavailable"
+        safe_errors = {
+            "accessibility_tree_invalid",
+            *(f"accessibility_dump_adb_{code}" for code in (
+                "timeout", "command_failed", "device_offline", "shell_command_unavailable", "permission_denied", "idle_state_timeout",
+            )),
+            *(f"accessibility_hierarchy_read_adb_{code}" for code in (
+                "timeout", "command_failed", "device_offline", "shell_command_unavailable", "permission_denied", "idle_state_timeout",
+            )),
+        }
+        safe_error = last_error if last_error in safe_errors else "tree_unavailable"
         return f"fixture_form_not_ready_{safe_error}"
     nodes = list(root.iter("node"))
     app_nodes = [

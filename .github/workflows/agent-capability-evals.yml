@@ -86,10 +86,10 @@ jobs:
         env:
           ANDROID_I_WANT_MY_TCG: "yes"
         with:
-          # This synthetic UI task only needs API 26+; use Google's lean API 30 ATD
-          # image because hosted Linux runners boot it more reliably without KVM.
+          # Use the full API 30 Google APIs image because this fixture reads the
+          # device accessibility hierarchy through the Android UI Automator shell.
           api-level: 30
-          target: google_atd
+          target: google_apis
           arch: x86_64
           profile: pixel_2
           disable-animations: true

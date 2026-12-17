@@ -40,8 +40,8 @@ class AndroidAccessibilityDriverTests(unittest.TestCase):
 
     def test_reports_safe_accessibility_tree_failure_code(self):
         self.assertEqual(
-            DRIVER.form_not_ready_code(None, "accessibility_dump_failed"),
-            "fixture_form_not_ready_accessibility_dump_failed",
+            DRIVER.form_not_ready_code(None, "accessibility_dump_adb_shell_command_unavailable"),
+            "fixture_form_not_ready_accessibility_dump_adb_shell_command_unavailable",
         )
 
     def test_reports_expected_control_counts_without_dumping_screen_text(self):
