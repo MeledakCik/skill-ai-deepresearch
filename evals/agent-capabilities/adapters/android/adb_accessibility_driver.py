@@ -13,6 +13,11 @@ import xml.etree.ElementTree as ET
 
 PACKAGE = "dev.depup.agentfixture"
 RESOURCE_PREFIX = f"{PACKAGE}:id/"
+CONTENT_DESCRIPTIONS = {
+    "task_title": "Task title",
+    "task_due_date": "Due date, YYYY-MM-DD",
+    "add_task": "Add task",
+}
 TEXT_PATTERN = re.compile(r"^[A-Za-z0-9 .:-]{1,100}$")
 TASK_TEXT = "Review backup demo"
 
@@ -49,17 +54,21 @@ def hierarchy(serial: str) -> ET.Element:
 
 
 def bounds_for(root: ET.Element, resource_id: str) -> tuple[int, int]:
-    for node in root.iter("node"):
-        if node.attrib.get("resource-id") != RESOURCE_PREFIX + resource_id:
-            continue
-        match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.attrib.get("bounds", ""))
-        if not match:
-            break
-        left, top, right, bottom = map(int, match.groups())
-        if right <= left or bottom <= top:
-            break
-        return (left + right) // 2, (top + bottom) // 2
-    raise DriverError("accessible_control_missing_or_ambiguous")
+    nodes = list(root.iter("node"))
+    matches = [node for node in nodes if node.attrib.get("resource-id") == RESOURCE_PREFIX + resource_id]
+    if not matches:
+        description = CONTENT_DESCRIPTIONS.get(resource_id)
+        if description:
+            matches = [node for node in nodes if node.attrib.get("content-desc") == description]
+    if len(matches) != 1:
+        raise DriverError("accessible_control_missing_or_ambiguous")
+    match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", matches[0].attrib.get("bounds", ""))
+    if not match:
+        raise DriverError("accessible_control_missing_or_ambiguous")
+    left, top, right, bottom = map(int, match.groups())
+    if right <= left or bottom <= top:
+        raise DriverError("accessible_control_missing_or_ambiguous")
+    return (left + right) // 2, (top + bottom) // 2
 
 
 def reveal_control(serial: str, resource_id: str) -> tuple[ET.Element, tuple[int, int]]:
