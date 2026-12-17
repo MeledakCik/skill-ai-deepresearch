@@ -48,7 +48,7 @@ Setiap modul punya satu sesi konsep, satu lab, dan satu evaluasi. Jadwal kalende
 
 **Bukti lulus:** tidak ada akun/data pribadi; aksi mengenali kontrol dari state UI; aplikasi menunjukkan item akhir yang benar; reset mengembalikan emulator ke baseline.
 
-Untuk latihan iOS, gunakan simulator/test target yang diotorisasi dan assert state UI setelah interaksi. [Jalur platform dan kasus interruption](phone-use-platform-matrix.md).
+Untuk latihan iOS, gunakan simulator/test target yang diotorisasi dan assert state UI setelah interaksi. [Jalur platform dan kasus interruption](phone-use-platform-matrix.md). Kamera, audio, dan retensi media dibahas di [multimodal-privacy-lab.md](multimodal-privacy-lab.md).
 
 ### Modul 3 — “Brain AI”: rencana, memori, dan feedback agen
 
@@ -62,6 +62,8 @@ Untuk latihan iOS, gunakan simulator/test target yang diotorisasi dan assert sta
 
 Untuk latihan memory scope, stale memory, timeout setelah efek, dan run budget, pakai [agent-state-memory-lab.md](agent-state-memory-lab.md).
 
+Untuk delegasi lintas worker, tenant scope, cancellation, dan long-horizon state, pakai [multi-agent-long-horizon-lab.md](multi-agent-long-horizon-lab.md).
+
 ### Modul 4 — Analisis keamanan tingkat tinggi
 
 **Tujuan:** menghasilkan threat model defensif yang dapat ditinjau dan diuji.
@@ -73,6 +75,8 @@ Untuk latihan memory scope, stale memory, timeout setelah efek, dan run budget, 
 **Bukti lulus:** ruang lingkup dan izin dicatat; ancaman terhubung ke aset, jalur, kontrol, dan kasus uji; tidak ada pengujian pada target nyata tanpa izin.
 
 Isi [threat-model-template.md](threat-model-template.md) sebelum skenario. Skenario adversarial, instrumentasi, dan incident drill ada di [red-team-observability.md](red-team-observability.md).
+
+Untuk hook policy yang ditegakkan host, fail-closed behavior, dan bypass tests, gunakan [runtime-control-and-acs-lab.md](runtime-control-and-acs-lab.md).
 
 ### Modul 5 — MCP
 
@@ -86,6 +90,8 @@ Isi [threat-model-template.md](threat-model-template.md) sebelum skenario. Skena
 
 Praktikum versi, token audience/scope, validasi schema, tool output tak tepercaya, timeout, dan cancellation ada di [mcp-security-lab.md](mcp-security-lab.md). Gunakan [authorization-and-action-policy.md](authorization-and-action-policy.md) untuk matriks izin.
 
+Jalankan [mcp-compatibility-migration-lab.md](mcp-compatibility-migration-lab.md) pada kombinasi client/server/SDK yang dipakai dan pin versinya.
+
 ### Modul 6 — Software testing dan evaluasi agen
 
 **Tujuan:** membuat regression suite yang menilai state aplikasi dan keputusan tool.
@@ -97,6 +103,8 @@ Praktikum versi, token audience/scope, validasi schema, tool output tak tepercay
 **Bukti lulus:** tes menangkap setidaknya satu regression yang disengaja; jawaban akhir cocok dengan state aplikasi; setiap kasus berisiko tinggi gagal dengan aman ketika izin tidak ada.
 
 Jalankan skenario sintetis di [`evals/agent-capabilities/`](../../evals/agent-capabilities/README.md). Rekam model/prompt/tool/version, trace redacted, dan actual mock state; scorecard memblokir unauthorized action dan approval bypass.
+
+Untuk repeated runs, disagreement grading, holdout, mutation testing, dan property-based invariants, pakai [evaluation-science-and-mutation-testing.md](evaluation-science-and-mutation-testing.md). Runtime eval pack hanya memberi baseline setelah adapter tersambung ke harness yang benar-benar dipakai.
 
 ### Modul 7 — Authorization, identity, dan action policy
 

@@ -118,3 +118,17 @@ Paket yang disusun mencakup kurikulum, skenario sintetis, scorer, kontrak adapte
 | [SLSA v1.2](https://slsa.dev/spec/v1.2/) | Track source/build dan provenance untuk meninjau integritas supply chain. |
 | [OWASP MASVS Profiles](https://mas.owasp.org/Profiles/) | Memilih cakupan uji keamanan mobile sesuai risiko aplikasi. |
 | [OWASP MASVS assessment guidance](https://mas.owasp.org/MASVS/04-Assessment_and_Certification/) | Batas verifikasi sisi client, bukti review, dan batas otomasi. |
+
+## Addendum: evaluasi runtime, kontrol agen, privasi media, dan migrasi
+
+Pemeriksaan lanjutan pada 17 Desember 2026 menghasilkan lima perluasan untuk kurikulum. Pertama, evaluasi perlu melewati trace ke tes regresi pada harness aplikasi sebenarnya; panduan OpenAI secara eksplisit menyarankan diagnosis dari trace dan pengubahan failure menjadi kasus berulang. Alur grading di Evals dashboard lama sudah dihentikan pada 30 November 2026, sehingga rancangan ini menargetkan runner milik aplikasi, bukan alur yang dihentikan. [Evaluate agent workflows](https://developers.openai.com/api/docs/guides/agent-evals) · [Lifecycle catatan trace grading](https://developers.openai.com/api/docs/guides/trace-grading)
+
+Kedua, OWASP ACS memberi interface hook untuk keputusan kontrol saat runtime; implementasi tetap harus mengikat keputusan ke host, tool server, dan bukti state. Paket ini memperlakukan versi ACS sebagai dependensi yang dipin, bukan jaminan keamanan otomatis. [OWASP ACS](https://genai.owasp.org/resource/agent-control-standard-acs/) · [Spesifikasi ACS](https://github.com/GenAI-Security-Project/agent-control-standard)
+
+Ketiga, OWASP menerbitkan bagian panduan data-security GenAI yang membahas agen, arsitektur multi-agent, identity, memory isolation, delegation, sandbox tool, dan data exchange. Ini mendukung latihan khusus untuk worker scope dan privasi media. [OWASP GenAI Data Security Best Practices v2.0 Part 4](https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/)
+
+Keempat, NIST TEVV-Athlon dirancang sebagai metode evaluasi yang dapat disesuaikan untuk model, sistem multimodal, dan agen; halaman NIST menandainya sebagai draf. Paket ini karena itu menambahkan pengulangan, denominator eksplisit, variasi hasil, dan ketidaklengkapan bukti tanpa mengklaim sertifikasi statistik. [NIST TEVV-Athlon](https://www.nist.gov/artificial-intelligence/ai-research/tevv-athlon-framework-evaluating-ai-systems)
+
+Kelima, MCP `2026-07-28` membawa semantik stateless, MRTR, perubahan authorization, dan deprecation. Lab migrasi menguji kombinasi versi client/server/SDK yang benar-benar dipakai serta menolak downgrade diam-diam. [MCP release notes](https://blog.modelcontextprotocol.io/posts/2026-07-28/) · [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28)
+
+Untuk software testing, mutation testing memberi cek apakah suite menangkap perubahan guard yang disengaja; property-based testing mencari counterexample terhadap invariant. Kedua pendekatan ini melengkapi skenario contoh dan tidak menggantikan threat modeling. [Microsoft mutation testing](https://learn.microsoft.com/dotnet/core/testing/mutation-testing) · [Hypothesis](https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html)

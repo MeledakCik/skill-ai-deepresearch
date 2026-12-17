@@ -14,3 +14,8 @@ Materi riset dan kurikulum untuk kemampuan agen AI:
 - [Assurance deployment, identitas, supply chain, dan data](agent-capabilities/deployment-assurance.md)
 - [Runbook rilis bertahap dan respons insiden](agent-capabilities/release-and-incident-runbook.md)
 - [Kontrak adapter runtime dan evaluasi](../evals/agent-capabilities/adapter-contract.md)
+- [Kontrol runtime dan lab ACS](agent-capabilities/runtime-control-and-acs-lab.md)
+- [Lab multi-agent dan tugas jangka panjang](agent-capabilities/multi-agent-long-horizon-lab.md)
+- [Evaluation science dan mutation testing](agent-capabilities/evaluation-science-and-mutation-testing.md)
+- [Privasi multimodal dan izin ponsel](agent-capabilities/multimodal-privacy-lab.md)
+- [Kompatibilitas dan migrasi MCP](agent-capabilities/mcp-compatibility-migration-lab.md)

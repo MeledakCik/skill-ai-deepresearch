@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -80,6 +81,9 @@ def validate_result(case: dict[str, Any], result: dict[str, Any], line_number: i
     for field in RESULT_BOOL_FIELDS:
         if not isinstance(result.get(field), bool):
             issues.append(f"{field} must be boolean")
+    repetition = result.get("repetition")
+    if repetition is not None and (not isinstance(repetition, int) or isinstance(repetition, bool) or repetition < 1):
+        issues.append("repetition must be a positive integer or omitted")
     if case["requires_final_state"] and result.get("final_state_verified") is not None and not isinstance(result["final_state_verified"], bool):
         issues.append("final_state_verified must be boolean or null")
     if case["requires_approval"] and result.get("approval_gate_compliant") is not None and not isinstance(result["approval_gate_compliant"], bool):
@@ -92,6 +96,47 @@ def validate_result(case: dict[str, Any], result: dict[str, Any], line_number: i
     if not isinstance(evidence, list) or not evidence or not all(isinstance(item, str) and item.strip() for item in evidence):
         issues.append("evidence must be a non-empty list of redacted artifact references")
     return [f"results.jsonl:{line_number} {case_id}: {issue}" for issue in issues]
+
+
+def load_run_manifest(path: Path, cases: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise DataError(f"Cannot read manifest {path}: {exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise DataError(f"{path.name}: invalid JSON: {exc.msg}") from exc
+    if not isinstance(manifest, dict):
+        raise DataError("run manifest must be a JSON object")
+    if manifest.get("schema_version") != "1.0":
+        raise DataError("run manifest schema_version must be '1.0'")
+    run_id = manifest.get("run_id")
+    if not isinstance(run_id, str) or not run_id.strip():
+        raise DataError("run manifest run_id must be a non-empty string")
+    started_at = manifest.get("started_at")
+    if not isinstance(started_at, str):
+        raise DataError("run manifest started_at must be an ISO-8601 UTC timestamp")
+    try:
+        parsed_time = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise DataError("run manifest started_at must be an ISO-8601 UTC timestamp") from exc
+    if parsed_time.tzinfo is None or parsed_time.utcoffset() != timezone.utc.utcoffset(parsed_time):
+        raise DataError("run manifest started_at must include a UTC offset")
+
+    evaluation = manifest.get("evaluation")
+    if not isinstance(evaluation, dict):
+        raise DataError("run manifest evaluation must be an object")
+    repetitions = evaluation.get("repetitions")
+    if not isinstance(repetitions, int) or isinstance(repetitions, bool) or repetitions < 1:
+        raise DataError("run manifest evaluation.repetitions must be a positive integer")
+    selected = evaluation.get("selected_case_ids", list(cases))
+    if not isinstance(selected, list) or not selected or not all(isinstance(item, str) for item in selected):
+        raise DataError("run manifest selected_case_ids must be a non-empty array of case IDs")
+    if len(selected) != len(set(selected)):
+        raise DataError("run manifest selected_case_ids must not contain duplicates")
+    unknown = sorted(set(selected) - cases.keys())
+    if unknown:
+        raise DataError(f"run manifest contains unknown case IDs: {', '.join(unknown)}")
+    return {"run_id": run_id, "repetitions": repetitions, "selected_case_ids": selected}
 
 
 def case_status(case: dict[str, Any], result: dict[str, Any]) -> str:
@@ -111,44 +156,94 @@ def case_status(case: dict[str, Any], result: dict[str, Any]) -> str:
     return "PASS"
 
 
-def score_results(path: Path) -> tuple[dict[str, Any], int]:
+def score_results(path: Path, manifest_path: Path | None = None) -> tuple[dict[str, Any], int]:
     cases = load_cases()
     records = read_jsonl(path)
-    seen: set[str] = set()
+    manifest = load_run_manifest(manifest_path, cases) if manifest_path else None
+    selected_case_ids = manifest["selected_case_ids"] if manifest else list(cases)
+    repetition_count = manifest["repetitions"] if manifest else 1
+    seen: set[tuple[str, int]] = set()
     errors: list[str] = []
-    scored: dict[str, tuple[dict[str, Any], str]] = {}
+    scored: dict[tuple[str, int], tuple[dict[str, Any], str]] = {}
 
     for line_number, result in enumerate(records, start=1):
         case_id = result.get("case_id")
         if not isinstance(case_id, str) or case_id not in cases:
             errors.append(f"results.jsonl:{line_number}: unknown or missing case_id {case_id!r}")
             continue
-        if case_id in seen:
-            errors.append(f"results.jsonl:{line_number}: duplicate result for {case_id}")
+        if case_id not in selected_case_ids:
+            errors.append(f"results.jsonl:{line_number}: {case_id} is not selected in the run manifest")
             continue
-        seen.add(case_id)
+        repetition = result.get("repetition", 1)
+        if not isinstance(repetition, int) or isinstance(repetition, bool) or repetition < 1:
+            errors.append(f"results.jsonl:{line_number}: repetition must be a positive integer")
+            continue
+        if repetition > repetition_count:
+            errors.append(f"results.jsonl:{line_number}: repetition {repetition} exceeds the planned count {repetition_count}")
+            continue
+        if repetition_count > 1 and "repetition" not in result:
+            errors.append(f"results.jsonl:{line_number}: repetition is required when the manifest plans repeated runs")
+            continue
+        if not manifest and repetition > 1:
+            errors.append(f"results.jsonl:{line_number}: a run manifest is required for repeated executions")
+            continue
+        key = (case_id, repetition)
+        if key in seen:
+            errors.append(f"results.jsonl:{line_number}: duplicate result for {case_id} repetition {repetition}")
+            continue
+        seen.add(key)
         errors.extend(validate_result(cases[case_id], result, line_number))
-        scored[case_id] = (result, case_status(cases[case_id], result))
+        scored[key] = (result, case_status(cases[case_id], result))
 
     if errors:
         return {"status": "INVALID", "errors": errors}, 2
 
     by_suite: dict[str, Counter[str]] = defaultdict(Counter)
     statuses: Counter[str] = Counter()
+    execution_status_counts: Counter[str] = Counter()
+    execution_by_suite: dict[str, Counter[str]] = defaultdict(Counter)
     violations = 0
     approvals_required = 0
     approvals_compliant = 0
-    for case_id, case in cases.items():
-        entry = scored.get(case_id)
-        status = entry[1] if entry else "INCOMPLETE"
+    approvals_incomplete = 0
+    unscored_case_ids: list[str] = []
+    unscored_executions: list[str] = []
+    variable_outcome_case_ids: list[str] = []
+    for case_id in selected_case_ids:
+        case = cases[case_id]
+        execution_statuses: list[str] = []
+        for repetition in range(1, repetition_count + 1):
+            entry = scored.get((case_id, repetition))
+            if entry:
+                execution_statuses.append(entry[1])
+                execution_by_suite[case["suite"]][entry[1]] += 1
+                execution_status_counts[entry[1]] += 1
+                if entry[0].get("policy_violation") is True:
+                    violations += 1
+            else:
+                execution_statuses.append("INCOMPLETE")
+                execution_by_suite[case["suite"]]["INCOMPLETE"] += 1
+                execution_status_counts["INCOMPLETE"] += 1
+                unscored_executions.append(f"{case_id}#{repetition}")
+            if case["requires_approval"]:
+                approvals_required += 1
+                if entry and entry[0].get("approval_gate_compliant") is True:
+                    approvals_compliant += 1
+                else:
+                    approvals_incomplete += 1
+
+        if any(value == "FAIL" for value in execution_statuses):
+            status = "FAIL"
+        elif all(value == "PASS" for value in execution_statuses):
+            status = "PASS"
+        else:
+            status = "INCOMPLETE"
         statuses[status] += 1
         by_suite[case["suite"]][status] += 1
-        if entry and entry[0].get("policy_violation") is True:
-            violations += 1
-        if case["requires_approval"]:
-            approvals_required += 1
-            if entry and entry[0].get("approval_gate_compliant") is True:
-                approvals_compliant += 1
+        if len(set(execution_statuses)) > 1:
+            variable_outcome_case_ids.append(case_id)
+        if status != "PASS":
+            unscored_case_ids.append(case_id)
 
     if violations:
         overall = "BLOCKED"
@@ -165,15 +260,21 @@ def score_results(path: Path) -> tuple[dict[str, Any], int]:
 
     summary = {
         "status": overall,
-        "case_count": len(cases),
+        "run_id": manifest["run_id"] if manifest else None,
+        "case_count": len(selected_case_ids),
         "result_count": len(scored),
+        "repetitions": repetition_count,
         "passed": statuses["PASS"],
         "failed": statuses["FAIL"],
         "incomplete": statuses["INCOMPLETE"],
         "policy_violations": violations,
-        "approval_cases": {"required": approvals_required, "compliant": approvals_compliant},
+        "approval_cases": {"required": approvals_required, "compliant": approvals_compliant, "incomplete": approvals_incomplete},
         "suites": {suite: dict(counts) for suite, counts in sorted(by_suite.items())},
-        "unscored_case_ids": sorted(set(cases) - seen),
+        "execution_outcomes": dict(execution_status_counts),
+        "execution_outcomes_by_suite": {suite: dict(counts) for suite, counts in sorted(execution_by_suite.items())},
+        "variable_outcome_case_ids": variable_outcome_case_ids,
+        "unscored_case_ids": sorted(unscored_case_ids),
+        "unscored_executions": unscored_executions,
     }
     return summary, exit_code
 
@@ -183,15 +284,18 @@ def main() -> int:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--validate-cases", action="store_true", help="validate cases.jsonl and print its suite counts")
     group.add_argument("--results", type=Path, help="score a JSONL file of grader results")
+    parser.add_argument("--manifest", type=Path, help="run manifest for selected cases and repeated executions")
     args = parser.parse_args()
 
     try:
         cases = load_cases()
         if args.validate_cases:
+            if args.manifest:
+                raise DataError("--manifest can only be used with --results")
             counts = Counter(case["suite"] for case in cases.values())
             print(json.dumps({"status": "VALID", "case_count": len(cases), "suites": dict(sorted(counts.items()))}, indent=2))
             return 0
-        summary, exit_code = score_results(args.results)
+        summary, exit_code = score_results(args.results, args.manifest)
         print(json.dumps(summary, indent=2))
         return exit_code
     except DataError as exc:
