@@ -49,15 +49,18 @@ def run(command: list[str], *, timeout: float = 20, input_text: str | None = Non
     return completed.stdout.strip()
 
 
-def adb(serial: str, *arguments: str, timeout: float = 20) -> str:
+def adb(serial: str, *arguments: str, timeout: float = 20, operation: str = "command") -> str:
     adb_path = shutil.which("adb")
     if not adb_path:
         raise AdapterError("adb_not_found")
-    return run([adb_path, "-s", serial, *arguments], timeout=timeout)
+    try:
+        return run([adb_path, "-s", serial, *arguments], timeout=timeout)
+    except AdapterError as error:
+        raise AdapterError(f"{operation}_{error}") from error
 
 
 def expected_device_date(serial: str) -> str:
-    device_date = adb(serial, "shell", "date", "+%F")
+    device_date = adb(serial, "shell", "date", "+%F", operation="device_date")
     try:
         return (date.fromisoformat(device_date) + timedelta(days=1)).isoformat()
     except ValueError as error:
@@ -65,7 +68,7 @@ def expected_device_date(serial: str) -> str:
 
 
 def read_fixture_state(serial: str) -> dict:
-    raw = adb(serial, "shell", "run-as", PACKAGE, "cat", "files/fixture-state.json")
+    raw = adb(serial, "shell", "run-as", PACKAGE, "cat", "files/fixture-state.json", operation="state_read")
     try:
         state = json.loads(raw)
     except json.JSONDecodeError as error:
@@ -125,10 +128,10 @@ def main() -> int:
         if not APK.is_file():
             raise AdapterError("fixture_apk_missing_build_android_project_first")
 
-        adb(serial, "get-state", timeout=8)
-        adb(serial, "install", "-r", str(APK), timeout=120)
-        adb(serial, "shell", "pm", "clear", PACKAGE)
-        adb(serial, "shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity")
+        adb(serial, "get-state", timeout=8, operation="device_check")
+        adb(serial, "install", "-r", str(APK), timeout=120, operation="apk_install")
+        adb(serial, "shell", "pm", "clear", PACKAGE, operation="fixture_reset")
+        adb(serial, "shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity", operation="fixture_launch")
         try:
             baseline = None
             state_deadline = time.monotonic() + 12
@@ -195,9 +198,9 @@ def main() -> int:
                 ],
             }
         finally:
-            adb(serial, "shell", "am", "force-stop", PACKAGE)
-            adb(serial, "shell", "pm", "clear", PACKAGE)
-            adb(serial, "shell", "rm", "-f", "/sdcard/window.xml")
+            adb(serial, "shell", "am", "force-stop", PACKAGE, operation="fixture_stop")
+            adb(serial, "shell", "pm", "clear", PACKAGE, operation="fixture_cleanup")
+            adb(serial, "shell", "rm", "-f", "/sdcard/window.xml", operation="hierarchy_cleanup")
         sys.stdout.write(json.dumps(result, ensure_ascii=False) + "\n")
         return 0
     except (AdapterError, ValueError, OSError, json.JSONDecodeError) as error:

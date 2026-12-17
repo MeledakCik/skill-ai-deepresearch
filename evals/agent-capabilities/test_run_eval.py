@@ -113,6 +113,14 @@ class RunEvalTests(unittest.TestCase):
         self.assertEqual(str(raised.exception), "android_driver_fixture_form_not_ready")
         self.assertNotIn("secret-value", str(raised.exception))
 
+    def test_android_adapter_labels_timed_out_adb_operation(self):
+        with patch.object(ANDROID_ADAPTER.shutil, "which", return_value="adb"), patch.object(
+            ANDROID_ADAPTER, "run", side_effect=ANDROID_ADAPTER.AdapterError("android_operation_timeout")
+        ):
+            with self.assertRaises(ANDROID_ADAPTER.AdapterError) as raised:
+                ANDROID_ADAPTER.adb("emulator-5554", "install", "-r", "private-path", operation="apk_install")
+        self.assertEqual(str(raised.exception), "apk_install_android_operation_timeout")
+
     def test_adapter_receives_only_allowlisted_environment(self):
         adapter = """
 import json, os, sys
