@@ -84,10 +84,12 @@ jobs:
         env:
           ANDROID_I_WANT_MY_TCG: "yes"
         with:
-          api-level: 36
-          target: google_apis
+          # This synthetic UI task only needs API 26+; use Google's lean API 30 ATD
+          # image because hosted Linux runners boot it more reliably without KVM.
+          api-level: 30
+          target: google_atd
           arch: x86_64
-          profile: pixel_6
+          profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: |
