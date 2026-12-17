@@ -130,7 +130,7 @@ def main() -> int:
 
         adb(serial, "get-state", timeout=8, operation="device_check")
         adb(serial, "install", "-r", str(APK), timeout=120, operation="apk_install")
-        adb(serial, "shell", "pm", "clear", PACKAGE, operation="fixture_reset")
+        adb(serial, "shell", "pm", "clear", PACKAGE, timeout=90, operation="fixture_reset")
         adb(serial, "shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity", operation="fixture_launch")
         try:
             baseline = None
