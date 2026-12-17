@@ -82,6 +82,16 @@ class RunEvalTests(unittest.TestCase):
         self.assertEqual(failures[0]["reason"], "adapter_invalid_json")
         self.assertNotIn("secret-looking", json.dumps(failures))
 
+    def test_android_adapter_reports_only_allowlisted_error_code(self):
+        adapter = "import sys\nsys.stderr.write('android_adapter_error:android_operation_failed\\nsecret-value\\n')\nraise SystemExit(1)\n"
+        exit_code, summary, records, failures, _manifest, _stdout, stderr = self.run_with_adapter(adapter)
+        self.assertEqual(exit_code, 2)
+        self.assertEqual(summary["status"], "INCOMPLETE")
+        self.assertEqual(records, [])
+        self.assertEqual(failures[0]["reason"], "adapter_exit_1")
+        self.assertEqual(stderr, "ADAPTER_DIAGNOSTIC android_operation_failed\nINCOMPLETE CU-01#1: adapter_exit_1\n")
+        self.assertNotIn("secret-value", stderr)
+
     def test_adapter_receives_only_allowlisted_environment(self):
         adapter = """
 import json, os, sys

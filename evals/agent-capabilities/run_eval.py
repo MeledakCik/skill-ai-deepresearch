@@ -143,6 +143,11 @@ def invoke_adapter(command: list[str], payload: dict[str, Any], timeout: float, 
     except OSError:
         return None, "adapter_launch_failed", round((time.monotonic() - started) * 1000, 3)
     if completed.returncode != 0:
+        for line in completed.stderr.splitlines():
+            diagnostic = re.fullmatch(r"android_adapter_error:([a-z0-9_]+)", line.strip())
+            if diagnostic:
+                print(f"ADAPTER_DIAGNOSTIC {diagnostic.group(1)}", file=sys.stderr)
+                break
         return None, f"adapter_exit_{completed.returncode}", round((time.monotonic() - started) * 1000, 3)
     try:
         record = json.loads(completed.stdout)
