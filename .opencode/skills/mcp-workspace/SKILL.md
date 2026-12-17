@@ -1,11 +1,11 @@
 ---
 name: mcp-workspace
 description: >-
-  Operates available MCP, terminal/CLI, desktop, browser and file tools for authorized workspace tasks. Use to choose a tool, inspect UI state, create/edit/delete files and verify the result.
+  Operates available MCP, CLI, file, browser, computer use and phone use tools for authorized tasks. Use to choose the right surface, inspect a Windows window or Android screen, act on a specific control and verify the result.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.34.0"
+  version: "17.35.0"
   source: deep-research-domain-council
 ---
 
@@ -17,7 +17,7 @@ Start from the requested effect and exact target. Inspect the tools exposed in t
 
 Read the smallest relevant state first. For create, check whether the path exists. For edit, compare current contents with the intended patch. For delete, resolve and verify the exact target and the user's authorization, including recursion if involved. Preserve unrelated changes. For browser or desktop actions, confirm the tab/window and refresh the UI snapshot after a navigation or modal.
 
-After a mutation, inspect the file, diff, UI state or receipt. If the call times out, reconcile the resulting state before retrying. A fallback tool uses the same target, scope and permissions. Open Z1 for worked flows and error handling.
+After a mutation, inspect the file, diff, UI state or receipt. If the call times out, reconcile the resulting state before retrying. A fallback tool uses the same target, scope and permissions. For desktop or phone control, read Z4. Bind actions to the selected window or authorized device, recheck focus after changes and verify effects before retrying. Use Z1 for file, CLI, browser and MCP operations.
 
 Resolve vague follow-ups from the latest correction, relevant work and active constraints. Use a reversible assumption when safe. If blocked, finish independent items and ask only for the first decision-changing detail. Track every requested result, distinguish requirements from preferences and reuse shared evidence. Deliver the result first in the requested format, with decisive evidence and any material gap.
 
@@ -34,5 +34,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-z1-workspace-tool-operations.md` | Choose MCP, CLI, browser, desktop or file actions and verify ambiguous outcomes |
+| `references/part-z4-computer-and-phone-actions.md` | Control a computer or phone, resolve ambiguous targets and handle uncertain actions |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

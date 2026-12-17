@@ -4,7 +4,7 @@ Skill agent AI untuk **riset mendalam setingkat peneliti senior**, dilengkapi de
 
 | | |
 |:---|:---|
-| **Versi** | 17.34.0 |
+| **Versi** | 17.35.0 |
 | **Format** | 19 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
 | **Kompatibel** | Claude Code, Claude.ai, OpenAI Codex, ChatGPT, Gemini CLI, Gemini app, GitHub Copilot, OpenCode, Hermes Agent (paket skill), Cursor, Windsurf, Cline, Roo Code, DeepSeek, API LLM apa pun |
 | **Lisensi** | MIT |
@@ -34,7 +34,7 @@ Pilih skill berdasarkan hasil yang ingin dibuat. Panduan inti cukup untuk memula
 | `ai-video-production` | Perencanaan video AI (Dreamina/Seedance, Veo, Sora, Kling, Runway) |
 | `token-efficiency` | Menghemat konteks sambil mempertahankan rujukan bukti, hasil uji, dan catatan yang diperlukan untuk melanjutkan |
 | `usage-limit-recovery` | Menyimpan hasil teruji saat kuota sesi, mingguan, atau paket gratis menipis dan melanjutkan pekerjaan dari checkpoint |
-| `mcp-workspace` | Memilih tool MCP, CLI, browser, desktop atau file yang tersedia, lalu memverifikasi baca, buat, ubah, dan hapus pada target yang diminta |
+| `mcp-workspace` | Memilih tool MCP, CLI, browser, desktop, HP atau file, memastikan target yang benar dan memeriksa hasilnya |
 | `codebase-memory` | Menyimpan pengetahuan proyek lintas chat dan mendeteksi perubahan pada file yang menjadi bukti |
 | `hermes-agent` | Menyiapkan dan mendiagnosis profile, skill, memori, toolset dan koneksi MCP di Hermes Agent dari Nous Research |
 
@@ -282,6 +282,10 @@ Fakta OpenAI Deep Research yang **sudah diverifikasi**: HLE 26,6%, BrowseComp 51
 ---
 
 ## Riwayat versi
+
+### v17.35.0
+
+Panduan Z4 di `mcp-workspace` menjelaskan pemilihan jendela atau perangkat, perubahan fokus saat mengetik, dan cara memeriksa tindakan yang belum pasti. Dukungan kontrol bergantung pada tool yang tersedia di aplikasi.
 
 ### v17.34.0
 

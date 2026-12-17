@@ -27,6 +27,9 @@ jobs:
           python-version: "3.12"
       - name: Validate cases and run scorer/runner tests
         run: |
+          python scripts/sync.py
+          git diff --exit-code
+          python scripts/test_distribution.py
           python evals/agent-capabilities/score_results.py --validate-cases
           python -m unittest discover -s evals/agent-capabilities -p 'test_*.py' -v
 

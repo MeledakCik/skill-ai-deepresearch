@@ -15,7 +15,7 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/software-testing/SKILL.md`: Plans, writes, reviews and debugs tests for existing software across unit, integration, API and browser layers.
 - `skills/ai-video-production/SKILL.md`: Plans AI-generated videos for tools such as Dreamina/Seedance, Veo, Sora, Kling and Runway: brief, reference board, shot list, prompt anatomy, iteration budget, editing plan and rights checks.
 - `skills/token-efficiency/SKILL.md`: Reduces token use in agent, chat and research workflows while retaining evidence and checks.
-- `skills/mcp-workspace/SKILL.md`: Operates available MCP, terminal/CLI, desktop, browser and file tools for authorized workspace tasks.
+- `skills/mcp-workspace/SKILL.md`: Operates available MCP, CLI, file, browser, computer use and phone use tools for authorized tasks.
 - `skills/codebase-memory/SKILL.md`: Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree.
 - `skills/hermes-agent/SKILL.md`: Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections.
 - `skills/usage-limit-recovery/SKILL.md`: Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion.

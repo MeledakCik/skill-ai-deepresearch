@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.35.0
+
+Added Z4 to mcp-workspace for target selection, focus changes, and verification on computers and phones. Bundling skips nested archives, linked files and local build outputs. Regeneration preserves the repository publishing preference.
+
 ## v17.34.0
 
 Added a product-specific art direction guide with a worked proof-review flow. Added focused skills for MCP workspace operations, source-anchored worktree memory and Nous Research Hermes Agent. The memory helper checks the current source file before reusing a note. The Hermes target packages all focused skills and their local helpers.

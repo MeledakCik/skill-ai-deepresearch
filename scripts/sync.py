@@ -13,8 +13,7 @@ Run:
   python scripts/sync.py --zip    also write ../<folder>.zip ready to upload
   python scripts/sync.py --claude --codex  also write platform-specific bundles
 
-The folder never contains .zip/.plugin/.skill files, so you can also right-click it,
-compress it and upload that zip (Claude rejects zips that contain zips).
+Generated bundles exclude nested archives and local build outputs. Source files stay in place.
 """
 import argparse, json, pathlib, re, shutil, zipfile
 
@@ -314,14 +313,14 @@ Rights: no real person's face or voice without consent, no copyrighted character
         "refs": ["H", "B", "C1"],
     },
     "mcp-workspace": {
-        "description": "Operates available MCP, terminal/CLI, desktop, browser and file tools for authorized workspace tasks. Use to choose a tool, inspect UI state, create/edit/delete files and verify the result.",
+        "description": "Operates available MCP, CLI, file, browser, computer use and phone use tools for authorized tasks. Use to choose the right surface, inspect a Windows window or Android screen, act on a specific control and verify the result.",
         "title": "MCP and workspace operations",
         "core": """Start from the requested effect and exact target. Inspect the tools exposed in this session and their input schemas. Prefer a scoped file API for file changes, CLI for a documented local command, browser controls for a web flow and desktop controls for a native dialog. A skill supplies instructions. Tool availability comes from the host.
 
 Read the smallest relevant state first. For create, check whether the path exists. For edit, compare current contents with the intended patch. For delete, resolve and verify the exact target and the user's authorization, including recursion if involved. Preserve unrelated changes. For browser or desktop actions, confirm the tab/window and refresh the UI snapshot after a navigation or modal.
 
-After a mutation, inspect the file, diff, UI state or receipt. If the call times out, reconcile the resulting state before retrying. A fallback tool uses the same target, scope and permissions. Open Z1 for worked flows and error handling.""",
-        "refs": ["Z1"],
+After a mutation, inspect the file, diff, UI state or receipt. If the call times out, reconcile the resulting state before retrying. A fallback tool uses the same target, scope and permissions. For desktop or phone control, read Z4. Bind actions to the selected window or authorized device, recheck focus after changes and verify effects before retrying. Use Z1 for file, CLI, browser and MCP operations.""",
+        "refs": ["Z1", "Z4"],
     },
     "codebase-memory": {
         "description": "Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree. Use for architecture maps, decisions, entry points and stale project notes.",
@@ -402,6 +401,7 @@ WHEN = {
     "U4": "Choose page regions, size a reusable component by its contents and measure contrast on glass",
     "U5": "Read a supplied UI image and preserve its hierarchy, colors, components and task across widths",
     "U6": "Replace an interchangeable draft with a composition grounded in the product's real content",
+    "Z4": "Control a computer or phone, resolve ambiguous targets and handle uncertain actions",
     "Z1": "Choose MCP, CLI, browser, desktop or file actions and verify ambiguous outcomes",
     "Z2": "Store, recall, refresh or remove a source-anchored project note",
     "Z3": "Diagnose Hermes skill discovery, profile, memory and tool availability",
@@ -532,7 +532,9 @@ def sync_adapters():
         write(rel.replace("INSTRUCTIONS.md", "INSTRUCTIONS-lite.md").replace("system-prompt.md", "system-prompt-lite.md"),
               (f"{block}\n" if block else "") + lite)
     pt = pointer_text()
-    write("AGENTS.md", f"# AGENTS.md\n\n{pt}")
+    previous = (ROOT / "AGENTS.md").read_text(encoding="utf-8") if (ROOT / "AGENTS.md").exists() else ""
+    _, marker, local = previous.partition("## Git publishing preference")
+    write("AGENTS.md", f"# AGENTS.md\n\n{pt}" + ("\n" + marker + local if marker else ""))
     write("CLAUDE.md", f"# CLAUDE.md\n\n{pt}")
     write("GEMINI.md", f"# GEMINI.md\n\n{pt}")
     write(".github/copilot-instructions.md", f"# Copilot instructions\n\n{pt}")
@@ -577,11 +579,15 @@ def sync_manifests(version):
                                                 "contextFileName": "GEMINI.md"}, indent=2) + "\n")
 
 
-def remove_nested_archives():
-    for p in ROOT.rglob("*"):
-        if p.is_file() and p.suffix.lower() in ARCHIVE_EXT and not (SKIP_DIRS & set(p.relative_to(ROOT).parts)):
-            p.unlink()
-            print("removed nested archive", p.relative_to(ROOT))
+def distributable(p):
+    rel = p.relative_to(ROOT)
+    if SKIP_DIRS & set(rel.parts) or p.suffix.lower() in ARCHIVE_EXT:
+        return False
+    if any(part.lower() in {".gradle", "build", "artifacts", ".venv", ".env", ".git"} for part in rel.parts):
+        return False
+    if p.name.lower().startswith(".env.") or p.suffix.lower() in {".key", ".pem", ".p12", ".pyc", ".sqlite", ".log"}:
+        return False
+    return p.is_file() and not p.is_symlink() and p.resolve() == ROOT.resolve() / rel
 
 
 def write_zip(out, include_paths, required_paths, label, extra_files=(), skill_aliases=None):
@@ -595,7 +601,7 @@ def write_zip(out, include_paths, required_paths, label, extra_files=(), skill_a
                 if not p.is_file():
                     continue
                 rel = p.relative_to(ROOT)
-                if SKIP_DIRS & set(rel.parts) or p.suffix.lower() in ARCHIVE_EXT:
+                if not distributable(p):
                     continue
                 if skill_aliases and len(rel.parts) >= 3 and rel.parts[0] == "skills" and rel.parts[1] in skill_aliases:
                     original = rel.parts[1]
@@ -608,8 +614,14 @@ def write_zip(out, include_paths, required_paths, label, extra_files=(), skill_a
                             raise ValueError(f"Missing skill name in {p}")
                         z.writestr(rel.as_posix(), body)
                         continue
+                if rel.as_posix() == "AGENTS.md":
+                    # A repository owner's publishing instructions have no authority in an installed skill.
+                    z.writestr("AGENTS.md", "# AGENTS.md\n\n" + pointer_text())
+                    continue
                 z.write(p, rel.as_posix())
         for source, destination in extra_files:
+            if not distributable(ROOT / source):
+                raise ValueError(f"Invalid bundle entry: {source}")
             z.write(ROOT / source, destination)
     with zipfile.ZipFile(out) as z:
         names = z.namelist()
@@ -656,7 +668,6 @@ def main():
     sync_adapters()
     sync_manifests(version)
     shutil.copyfile(ROOT / "scripts/cache_guard.py", ROOT / ".codex-plugin/cache_guard.py")
-    remove_nested_archives()
     if args.zip:
         make_zip()
     for target in PLATFORM_ARCHIVES:
