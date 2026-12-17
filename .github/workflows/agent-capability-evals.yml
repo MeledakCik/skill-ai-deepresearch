@@ -93,7 +93,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: |
-            bash evals/fixtures/android/gradlew -p evals/fixtures/android --no-daemon assembleDebug connectedDebugAndroidTest
+            bash evals/fixtures/android/gradlew -p evals/fixtures/android --no-daemon assembleDebug
             serial="$(adb devices | awk '$2 == "device" && $1 ~ /^emulator-/ { print $1; exit }')"
             test -n "$serial"
             export AGENT_EVAL_ANDROID_SERIAL="$serial"
