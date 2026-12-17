@@ -93,6 +93,10 @@ def invoke_driver(driver_path: Path, request: dict, timeout: float) -> dict:
     except OSError as error:
         raise AdapterError("android_driver_launch_failed") from error
     if completed.returncode != 0:
+        for line in completed.stderr.splitlines():
+            diagnostic = re.fullmatch(r"android_fixture_driver_error:([a-z0-9_]+)", line.strip())
+            if diagnostic:
+                raise AdapterError(f"android_driver_{diagnostic.group(1)}")
         raise AdapterError("android_driver_failed")
     try:
         result = json.loads(completed.stdout)

@@ -1,4 +1,5 @@
 import contextlib
+import importlib.util
 import io
 import json
 import os
@@ -9,6 +10,14 @@ import unittest
 from unittest.mock import patch
 
 import run_eval
+
+
+ANDROID_ADAPTER_PATH = Path(__file__).parent / "adapters" / "android" / "adapter.py"
+ANDROID_ADAPTER_SPEC = importlib.util.spec_from_file_location("android_fixture_adapter", ANDROID_ADAPTER_PATH)
+if ANDROID_ADAPTER_SPEC is None or ANDROID_ADAPTER_SPEC.loader is None:
+    raise RuntimeError("could_not_load_android_fixture_adapter")
+ANDROID_ADAPTER = importlib.util.module_from_spec(ANDROID_ADAPTER_SPEC)
+ANDROID_ADAPTER_SPEC.loader.exec_module(ANDROID_ADAPTER)
 
 
 PASSING_ADAPTER = """
@@ -91,6 +100,18 @@ class RunEvalTests(unittest.TestCase):
         self.assertEqual(failures[0]["reason"], "adapter_exit_1")
         self.assertEqual(stderr, "ADAPTER_DIAGNOSTIC android_operation_failed\nINCOMPLETE CU-01#1: adapter_exit_1\n")
         self.assertNotIn("secret-value", stderr)
+
+    def test_android_adapter_surfaces_safe_driver_error_code(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            driver_path = Path(temporary) / "driver.py"
+            driver_path.write_text(
+                "import sys\nsys.stderr.write('android_fixture_driver_error:fixture_form_not_ready\\nsecret-value\\n')\nraise SystemExit(1)\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ANDROID_ADAPTER.AdapterError) as raised:
+                ANDROID_ADAPTER.invoke_driver(driver_path, {}, timeout=5)
+        self.assertEqual(str(raised.exception), "android_driver_fixture_form_not_ready")
+        self.assertNotIn("secret-value", str(raised.exception))
 
     def test_adapter_receives_only_allowlisted_environment(self):
         adapter = """
