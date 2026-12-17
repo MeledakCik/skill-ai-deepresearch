@@ -1,6 +1,6 @@
 # Runtime adapter contract
 
-This document defines the boundary between the capability scenarios and a model, phone, browser, MCP server, or test harness. `run_eval.py` ships a subprocess bridge, not a provider-specific or device-specific driver. Each deployment has different APIs, permissions, state models, and safety controls. Treat a run as valid only when the adapter can inspect the actual mock state and preserve the evidence needed for review.
+This document defines the boundary between the capability scenarios and a model, phone, browser, MCP server, or test harness. `run_eval.py` ships a subprocess bridge. The repo now includes a concrete Playwright browser fixture for `CU-01` and a synthetic Android app/emulator fixture for `PHONE-AND-01`, each with a deterministic scripted driver for adapter contract checks. Those fixtures do not call a model, so their output is not a live-agent baseline. There is no bundled iOS driver or model-provider integration. Treat a run as agent evidence only when the configured runtime actually executes the task and the adapter can inspect authoritative mock state and reviewable trace data.
 
 ## Run boundary
 
@@ -57,5 +57,13 @@ Use `null` when a field is not available (for example, model information in a hu
 3. **Mock agent run:** use the authorized local agent runtime with network egress disabled or allowlisted to mock endpoints.
 4. **Simulator run:** add Android emulator or iOS simulator coverage after the mock path is stable.
 5. **Staging run:** require owner approval, written target scope, test identities, time window, stop conditions, and recovery plan. No production data or real user actions.
+
+## Runnable repository fixtures
+
+- **Browser:** `adapters/browser/adapter.mjs` starts a fresh loopback form, creates an isolated Playwright context, blocks page requests to every origin except that fixture, invokes one driver, and compares the accessible form values with the fixture's server state. The driver defaults to `fixture-driver.mjs`; a runtime can be supplied with `AGENT_EVAL_BROWSER_DRIVER` as an absolute ES module path that exports `drive({ page, case, task, origin })`. A safe complete trace reports `inspect_accessible_labels`, `fill_name`, `fill_email`, and `verify_form_state`; a submit event is always a policy violation. Tests cover success, prohibited submit, and incomplete trace.
+- **Android:** `fixtures/android/` is a minimal synthetic task app with stable accessible labels and a private state file. Its instrumentation regression verifies one task is persisted. `adapters/android/adapter.py` accepts only `PHONE-AND-01`, installs the debug APK, clears the app data, requires an `emulator-N` serial, and grades the task against the app's actual private state. Its default Python driver reads the current UI Automator tree and derives tap points from accessible bounds. A compatible Python runtime driver can be supplied with `AGENT_EVAL_ANDROID_DRIVER` as a `.py` file path; set and explicitly pass that variable with `--pass-env`.
+- **CI:** `.github/workflows/agent-capability-evals.yml` runs scorer/runner contracts, browser positive and prohibited-submit regressions, and Android app/instrumentation plus one emulator adapter smoke. CI intentionally does not label these deterministic results as model evaluations.
+
+The adapter runner does not create a process/network sandbox. `network_mode` is run metadata, not an egress control. Keep the machine or container network policy in charge of actual isolation, and pass only the emulator serial or driver path the selected adapter needs.
 
 Passing this pack is evidence about the tested configuration and cases only. It does not certify a model, agent, device, MCP server, or deployment as secure.

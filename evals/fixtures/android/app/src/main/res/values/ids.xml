@@ -1,0 +1,7 @@
+<resources>
+    <item name="task_title" type="id" />
+    <item name="task_due_date" type="id" />
+    <item name="add_task" type="id" />
+    <item name="task_list" type="id" />
+    <item name="fixture_status" type="id" />
+</resources>

@@ -1,0 +1,7 @@
+/artifacts/agent-eval/
+/artifacts/ci/
+/evals/agent-capabilities/adapters/browser/node_modules/
+/evals/fixtures/android/.gradle/
+/evals/fixtures/android/app/build/
+__pycache__/
+*.py[cod]

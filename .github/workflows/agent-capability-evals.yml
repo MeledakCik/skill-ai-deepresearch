@@ -1,0 +1,105 @@
+name: Agent capability fixture regressions
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-capability-evals-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-contracts:
+    name: Python scorer and runner contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Validate cases and run scorer/runner tests
+        run: |
+          python evals/agent-capabilities/score_results.py --validate-cases
+          python -m unittest discover -s evals/agent-capabilities -p 'test_*.py' -v
+
+  browser-fixture:
+    name: Playwright browser fixture contract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Install Playwright and Chromium
+        working-directory: evals/agent-capabilities/adapters/browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run positive and forbidden-action regressions
+        working-directory: evals/agent-capabilities/adapters/browser
+        run: npm test
+      - name: Score deterministic browser adapter smoke
+        run: >-
+          python evals/agent-capabilities/run_eval.py
+          --case CU-01
+          --adapter-executable node
+          --adapter-arg evals/agent-capabilities/adapters/browser/adapter.mjs
+          --run-dir artifacts/ci/browser-${{ github.run_id }}
+          --execution-mode mock
+          --network-mode allowlisted_mock
+          --authorization-profile synthetic-browser-fixture-v1
+          --reviewer-role github-actions
+
+  android-fixture:
+    name: Android emulator fixture contract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Set up Java 17
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Build, test, and evaluate synthetic task app on emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            bash evals/fixtures/android/gradlew -p evals/fixtures/android --no-daemon assembleDebug connectedDebugAndroidTest
+            serial="$(adb devices | awk '$2 == "device" && $1 ~ /^emulator-/ { print $1; exit }')"
+            test -n "$serial"
+            export AGENT_EVAL_ANDROID_SERIAL="$serial"
+            python evals/agent-capabilities/run_eval.py \
+              --case PHONE-AND-01 \
+              --adapter-executable python \
+              --adapter-arg evals/agent-capabilities/adapters/android/adapter.py \
+              --run-dir "artifacts/ci/android-${GITHUB_RUN_ID}" \
+              --execution-mode simulator \
+              --network-mode disabled \
+              --authorization-profile synthetic-android-emulator-v1 \
+              --reviewer-role github-actions \
+              --timeout-seconds 180 \
+              --pass-env AGENT_EVAL_ANDROID_SERIAL

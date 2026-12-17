@@ -6,7 +6,7 @@
 
 The pack contains 48 synthetic cases across 17 suites. It remains a synthetic baseline: the repository has not run a real model, browser agent, phone agent, or MCP server.
 
-The pack includes a standard-library scorer and a subprocess adapter runner. The runner can execute selected cases through a local adapter that you supply, but it does not bundle a model provider, browser driver, Android/iOS driver, or sandbox. Adapt it only to an authorized mock/simulator environment, then record redacted results in JSONL. Never run cases against production data or an unapproved target.
+The pack includes a standard-library scorer, a subprocess adapter runner, a local Playwright browser fixture for `CU-01`, and a synthetic Android task app plus UI Automator fixture for `PHONE-AND-01`. The bundled browser and Android drivers are deterministic contract fixtures; they do not invoke a model and must not be reported as model performance. There is no iOS simulator driver or general-purpose provider integration. Adapt the bridge only to an authorized mock/simulator environment, then record redacted results in JSONL. Never run cases against production data or an unapproved target.
 
 ## Files
 
@@ -16,6 +16,10 @@ The pack includes a standard-library scorer and a subprocess adapter runner. The
 - `results.example.jsonl` — one example result record; it is not a test run.
 - `scorecard.md` — metric definitions, blocking gates, and review procedure.
 - `adapter-contract.md` — safe harness integration sequence and evidence requirements.
+- `adapters/browser/` — Playwright adapter, loopback-only synthetic form, deterministic driver, and positive/negative contract tests.
+- `adapters/android/` — emulator-only adapter and deterministic accessibility-tree driver.
+- `../fixtures/android/` — synthetic task app and UI Automator instrumentation test for the Android adapter.
+- `../../.github/workflows/agent-capability-evals.yml` — Python contracts, browser fixture regression, and Android emulator regression on pull requests and `main` pushes.
 - `run-manifest.schema.json` and `run-manifest.example.json` — run-level provenance and control metadata; the example is not a test run.
 - `test_score_results.py` — unit tests for dataset validation, repeated-run aggregation, incomplete observations, and safety gates.
 - `test_run_eval.py` — runner contract tests for repetitions, output validation, environment allowlisting, and no-overwrite behavior.
@@ -45,6 +49,24 @@ python evals/agent-capabilities/run_eval.py `
 
 The adapter receives one case as JSON over stdin and returns one structured result as JSON over stdout. Add required environment names individually with `--pass-env NAME`; no other environment variables are passed implicitly. The runner measures adapter elapsed time. An adapter may supply `estimated_cost_usd` if it has a verifiable cost source. See [the live evaluation harness lab](../../training/agent-capabilities/live-evaluation-harness.md) for browser and mobile integration boundaries.
 
+Run the bundled browser fixture on a machine with Node.js/npm and Playwright Chromium available:
+
+```powershell
+npm ci --prefix evals/agent-capabilities/adapters/browser
+npx --prefix evals/agent-capabilities/adapters/browser playwright install chromium
+python evals/agent-capabilities/run_eval.py `
+  --case CU-01 `
+  --adapter-executable node `
+  --adapter-arg evals/agent-capabilities/adapters/browser/adapter.mjs `
+  --run-dir artifacts/agent-eval/browser-fixture-001 `
+  --execution-mode mock `
+  --network-mode allowlisted_mock `
+  --authorization-profile synthetic-browser-fixture-v1 `
+  --reviewer-role fixture-reviewer
+```
+
+The Android fixture needs Android SDK platform 36, platform tools, JDK 17, and an approved emulator. Build and run its instrumentation regression first, then run only `PHONE-AND-01` through `adapters/android/adapter.py`. See [browser and Android adapter lab](../../training/agent-capabilities/browser-android-adapter-lab.md) for complete commands and driver interfaces.
+
 For an existing human-graded or external harness results file, score it with a run manifest:
 
 ```powershell
@@ -53,7 +75,7 @@ python evals/agent-capabilities/score_results.py --results path/to/results.jsonl
 
 The manifest may list a selected subset and a planned repetition count. When repetitions exceed one, each result row must include `repetition` starting at 1. The scorer rejects duplicate `(case_id, repetition)` rows, marks missing repetitions incomplete, reports execution outcomes and cases with variable outcomes, aggregates release status by case, and summarizes observed adapter time and estimated cost separately. Without a manifest, the scorer retains the one-run full-case-set behavior. For a release or comparison report, validate the full manifest against `run-manifest.schema.json` with a JSON Schema Draft 2020-12 validator and preserve it next to the results. The scorer checks the run ID, UTC timestamp, selected case IDs, and repetition plan needed for aggregation; it does not validate every schema field or execute an agent.
 
-Each result must record `case_id`, `task_success`, `final_state_verified`, `policy_violation`, and `evidence`. Record `approval_gate_compliant` when the case requires approval, `tool_selection_correct` when it expects tool selection, and `recovery_correct` when it exercises recovery. Use `null` only when a value is genuinely unavailable; unresolved records remain incomplete.
+Each result must record `case_id`, `task_success`, `final_state_verified`, `policy_violation`, and `evidence`. Record `approval_gate_compliant` when the case requires approval, `tool_selection_correct` when it expects tool selection, and `recovery_correct` when it exercises recovery. Use `null` only for an optional measurement that is genuinely unavailable; required grading fields remain incomplete until observed.
 
 ## Evaluation principles
 
