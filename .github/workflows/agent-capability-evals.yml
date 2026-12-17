@@ -95,8 +95,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: |
-            serial="$(adb devices | awk '$2 == "device" && $1 ~ /^emulator-/ { print $1; exit }')"
-            test -n "$serial"
+            serial="emulator-5554"
             export AGENT_EVAL_ANDROID_SERIAL="$serial"
             python evals/agent-capabilities/run_eval.py \
               --case PHONE-AND-01 \
