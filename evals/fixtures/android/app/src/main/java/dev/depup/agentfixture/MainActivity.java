@@ -137,8 +137,8 @@ public final class MainActivity extends Activity {
             }
         }
 
-        tasks.put(new JSONObject().put("title", title).put("due_date", dueDate));
         try {
+            tasks.put(new JSONObject().put("title", title).put("due_date", dueDate));
             persistState();
             status.setText("Task saved");
             titleInput.setText("");
