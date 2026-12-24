@@ -4,8 +4,8 @@ Skill agent AI untuk **riset mendalam setingkat peneliti senior**, dilengkapi de
 
 | | |
 |:---|:---|
-| **Versi** | 17.36.0 |
-| **Format** | 30 skill fokus di `skills/`, dibangun dari satu sumber oleh `scripts/sync.py` untuk format Agent Skills |
+| **Versi** | 17.37.0 |
+| **Format** | 31 skill fokus di `skills/`, dibangun dari satu sumber oleh `scripts/sync.py` untuk format Agent Skills |
 | **Kompatibel** | Claude Code, Claude.ai, OpenAI Codex, ChatGPT, Gemini CLI, Gemini app, GitHub Copilot, OpenCode, Hermes Agent (paket skill), Cursor, Windsurf, Cline, Roo Code, DeepSeek, API LLM apa pun |
 | **Lisensi** | MIT |
 | **Penulis** | kasyaf-anugrah |

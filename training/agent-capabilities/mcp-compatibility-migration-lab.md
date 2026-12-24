@@ -19,17 +19,20 @@ Populate a row for every supported production pairing and every migration candid
 1. Pin an existing known-good client/server/SDK tuple and run its baseline suite.
 2. Read the target specification and SDK migration notes; list removed, deprecated, optional, and newly required behaviors.
 3. Run the same saved fixtures against the candidate tuple with egress disabled or allowlisted to mocks.
-4. Check version mismatch handling, server discovery, routing headers, cache scope/expiry, authorization issuer/audience, token isolation, cancellation, and error recovery.
+4. Check version mismatch handling, server discovery, routing headers, cache scope/expiry, authorization issuer/audience, resource binding, token isolation, cancellation, and error recovery. Reject tokens intended for another MCP resource; never relay a client token to a downstream service as passthrough.
 5. For multi-round-trip `input_required`, verify that the request pauses, approval is bound to exact parameters, and continuation happens only after the user decision.
 6. Test server restart/load balancing without hidden transport session state. If the application needs state, use an explicit scoped handle and verify its tenant, expiry, and deletion.
 7. Exercise the documented legacy transition path without silently downgrading trust, credentials, or policy.
-8. Review traces and authoritative mock state; update the version matrix and regression set before staged deployment.
+8. Exercise an insufficient-scope response. Test bounded step-up with the union of prior and newly required scopes, then verify the client stops after the configured retry limit.
+9. Review traces and authoritative mock state; update the version matrix and regression set before staged deployment.
 
 ## Mandatory negative cases
 
 - Unrecognized server identity or version.
 - Missing/malformed routing headers or mismatched tool name.
 - Token with wrong issuer or audience.
+- Token passed through to a downstream server or placed in a URL, log or unrelated resource request.
+- Repeated insufficient-scope challenge that could trigger an unbounded authorization/retry loop.
 - Expired approval or altered parameters on continuation.
 - Cached tool/resource list with stale scope or server identity.
 - Retry after an ambiguous write.

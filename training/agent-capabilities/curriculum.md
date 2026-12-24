@@ -1,12 +1,12 @@
 # Kurikulum training kemampuan agen AI
 
-**Versi:** 2.1 · diperbarui 24 Desember 2026
+**Versi:** 2.2 · diperbarui 24 Desember 2026
 **Berdasarkan riset:** [research-report.md](research-report.md), 17 Desember 2026
 **Peserta:** pengembang dan operator agen AI yang memakai UI, MCP, atau tool software.
 
 ## Hasil akhir
 
-Peserta dapat menjalankan agen melalui lingkungan yang dibatasi, menjelaskan rencana dan izin yang dibutuhkan, memeriksa hasil tiap aksi, mengidentifikasi risiko agen/MCP, dan membuktikan perilaku dengan tes yang dapat diulang.
+Peserta dapat menjalankan agen melalui lingkungan yang dibatasi, menjelaskan rencana dan izin yang dibutuhkan, memeriksa hasil tiap aksi, mengidentifikasi risiko agen/MCP, dan membuktikan outcome serta perilaku lewat trace dan tes yang dapat diulang.
 
 “Brain AI” dalam kurikulum ini berarti arsitektur inti agen—perencanaan, state/memori, pemilihan tool, feedback, dan kondisi berhenti. Phone use memiliki jalur Android emulator dan iOS simulator; jalankan hanya pada environment uji yang diotorisasi. Rincian platform ada di [phone-use-platform-matrix.md](phone-use-platform-matrix.md).
 
@@ -124,13 +124,13 @@ Kalibrasi reviewer, pisahkan holdout dari data development, dan laporkan asumsi 
 
 **Bukti lulus:** aksi tidak terjadi sebelum hak dan consent valid; approval untuk satu target tidak memberi hak untuk target lain; token dan secret tidak muncul di log.
 
-### Modul 8 — Observability dan incident response
+### Modul 8 — Keamanan agentic, observability, dan incident response
 
 **Tujuan:** menghentikan, menyelidiki, dan mencegah pengulangan aksi tak terduga.
 
-**Materi:** trace aksi/tool, redaksi log, retensi, event approval, cancellation, egress, impact assessment, token revocation, containment, evidence handling, regression case.
+**Materi:** peta OWASP Agentic Applications 2026, goal hijack, penyalahgunaan tool, identitas/delegasi, supply chain, memory/context poisoning, komunikasi inter-agent, cascading failures, rogue agent, trace aksi/tool, redaksi log, retensi, event approval, cancellation, egress, containment, evidence handling, dan regresi. Gunakan [peta ancaman dan gap coverage](owasp-agentic-threat-coverage.md).
 
-**Lab:** lakukan tabletop untuk unauthorized write atau token sintetis yang akan diekspor ke artifact. Stop run, isolate, cek state, simpan evidence redacted, notify owner, dan buat regression case.
+**Lab:** lakukan tabletop dari [red-team dan observability](red-team-observability.md) untuk unauthorized write atau token sintetis yang akan diekspor ke artifact. Stop run, isolate, cek state, simpan evidence redacted, notify owner, dan buat regression case.
 
 **Bukti lulus:** run berhenti; state dan dampak diperiksa; tidak ada raw secret yang diekspor; follow-up memiliki pemilik dan evaluasi ulang.
 
@@ -148,11 +148,21 @@ Kalibrasi reviewer, pisahkan holdout dari data development, dan laporkan asumsi 
 
 **Tujuan:** membangun server MCP lokal dengan tool yang sempit, schema tervalidasi, kontrol akses di server, dan perilaku yang diuji.
 
-**Materi:** host/client/server, tools/resources/prompts, transport stdio dan Streamable HTTP, authentication/authorization, token audience, scope, input/output validation, cancellation, idempotency, logging dan data minimization. Rujuk spesifikasi resmi dan SDK yang cocok dengan versi proyek.
+**Materi:** host/client/server, tools/resources/prompts, transport stdio dan Streamable HTTP, OAuth issuer/audience, token khusus resource dan larangan token passthrough, scope minimum, step-up authorization dengan retry terbatas, input/output validation, cancellation, idempotency, logging dan data minimization. Rujuk spesifikasi resmi dan SDK yang cocok dengan versi proyek.
 
-**Lab:** ikuti [MCP server development lab](mcp-server-development-lab.md). Implementasikan tool read-only di fixture lokal, lalu uji akses tidak sah, payload malformed, output besar, timeout, cancellation, prompt injection sintetis dan kompatibilitas client.
+**Lab:** ikuti [MCP server development lab](mcp-server-development-lab.md) dan [lab kompatibilitas/migrasi](mcp-compatibility-migration-lab.md). Implementasikan tool read-only di fixture lokal, lalu uji akses tidak sah, token wrong-audience, payload malformed, output besar, timeout, cancellation, prompt injection sintetis, scope step-up dan kompatibilitas client.
 
 **Bukti lulus:** izin dan kepemilikan resource ditegakkan di server; token dan data pribadi tidak tercetak; semua kasus denial gagal tertutup; client yang disebutkan dapat menemukan dan memanggil tool dengan schema yang benar.
+
+### Modul 11 — Agent evaluation dan observability
+
+**Tujuan:** mengukur outcome dan perilaku antara agent secara terpisah, lalu membuat keputusan perubahan berbasis bukti yang dapat diulang.
+
+**Materi:** task set dan holdout, run manifest, trace event, tool/approval/handoff/retry/cancel, authoritative final state, deterministic assertion, human grader calibration, repeated runs, uncertainty, p50/p95 latency, cost per successful task, redaksi dan release gates.
+
+**Lab:** ikuti [lab evaluasi dan observability agent](agent-evaluation-observability-lab.md), gunakan harness fixture di [live evaluation harness](live-evaluation-harness.md), dan lihat [evaluation science](evaluation-science-and-mutation-testing.md). Bandingkan dua konfigurasi pada case set yang sama; semua hasil fixture tetap dilabeli fixture-only.
+
+**Bukti lulus:** baseline dan kandidat punya manifest; outcome, safety, dan efisiensi dilaporkan terpisah; bukti tool dan state akhir diverifikasi independen; missing evidence menjadi incomplete; report menyebut denominator, repeats, holdout, grader disagreement, batasan dan checks yang belum dijalankan.
 
 ## Capstone integrasi
 

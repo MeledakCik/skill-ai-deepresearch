@@ -1,11 +1,11 @@
 ---
 name: debugging-and-observability
 description: >-
-  Finds runtime root causes with hypotheses, logs, metrics, traces and profiling. Use for production-like defects, latency, races or memory leaks. Test authoring and flaky-test diagnosis belong to software-testing.
+  Finds runtime root causes with hypotheses, logs, metrics, traces and profiling. Use for production-like defects, latency, races or memory leaks. Agent evaluation programs and version comparisons belong to agent-evaluation-observability; test authoring and flaky-test diagnosis belong to software-testing.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.36.0"
+  version: "17.37.0"
   source: deep-research-domain-council
 ---
 

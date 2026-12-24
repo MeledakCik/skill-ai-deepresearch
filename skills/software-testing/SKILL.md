@@ -1,11 +1,11 @@
 ---
 name: software-testing
 description: >-
-  Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers. Use for test strategy, test implementation or flaky-test diagnosis. Skill routing/evaluation belongs to skill-development-and-evaluation; live computer/phone operation belongs to mcp-workspace.
+  Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers. Use for test strategy, test implementation or flaky-test diagnosis. Agent benchmark and trace programs belong to agent-evaluation-observability; skill routing/evaluation to skill-development-and-evaluation; live computer/phone operation to mcp-workspace.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.36.0"
+  version: "17.37.0"
   source: deep-research-domain-council
 ---
 

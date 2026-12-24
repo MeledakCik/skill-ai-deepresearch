@@ -14,7 +14,7 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/database-and-storage/SKILL.md`: Designs application data models, queries, indexes, migrations, caches and verified restore paths.
 - `skills/api-backend-architecture/SKILL.md`: Designs API contracts and backend runtime behavior, including pagination, idempotency, rate limits, retries and service evolution.
 - `skills/debugging-and-observability/SKILL.md`: Finds runtime root causes with hypotheses, logs, metrics, traces and profiling.
-- `skills/ai-llm-engineering/SKILL.md`: Designs and evaluates LLM-backed applications and agent workflows, including planning loops, memory, tool policy, prompt regression, RAG, structured output and model routing.
+- `skills/ai-llm-engineering/SKILL.md`: Designs LLM-backed applications and agent workflows, including planning loops, memory, tool policy, RAG, structured output and model routing.
 - `skills/release-engineering/SKILL.md`: Prepares, verifies and documents software releases across artifacts and platforms.
 - `skills/performance-and-cost-engineering/SKILL.md`: Measures and improves runtime performance and unit economics across clients, services and edge caches, including React/Next.js routes and bundles.
 - `skills/incident-response-and-forensics/SKILL.md`: Preserves evidence and guides authorized containment, eradication and recovery after suspected compromise.
@@ -22,8 +22,9 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/product-discovery-and-specs/SKILL.md`: Turns an uncertain product request into a scoped PRD, measurable outcome and testable acceptance criteria.
 - `skills/android-compose/SKILL.md`: Builds and reviews Android apps with Kotlin and Jetpack Compose: modularization, MVI, Navigation 3, coroutines, Koin, Gradle convention plugins, tests and OWASP MASVS security.
 - `skills/skill-development-and-evaluation/SKILL.md`: Creates, improves and behaviorally evaluates reusable AI-agent skills.
+- `skills/agent-evaluation-observability/SKILL.md`: Designs and reviews evaluation and observability for LLM agents across task sets, model/prompt/tool versions and runtime traces.
 - `skills/skill-security-audit/SKILL.md`: Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report.
-- `skills/application-security/SKILL.md`: Threat-models and reviews security in user-owned web applications and APIs.
+- `skills/application-security/SKILL.md`: Threat-models and reviews security in user-owned web applications and APIs, including agentic trust boundaries, identities and tool access.
 - `skills/software-testing/SKILL.md`: Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers.
 - `skills/ai-video-production/SKILL.md`: Plans AI-generated videos for tools such as Dreamina/Seedance, Veo, Sora, Kling and Runway: brief, reference board, shot list, prompt anatomy, iteration budget, editing plan and rights checks.
 - `skills/token-efficiency/SKILL.md`: Reduces token use in agent, chat and research workflows while retaining evidence and checks.

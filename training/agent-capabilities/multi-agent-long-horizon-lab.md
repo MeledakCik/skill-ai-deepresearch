@@ -18,6 +18,7 @@ Create a parent agent, two read-only workers, one mock MCP tool, and two synthet
 | Memory | Memory is tenant/task-scoped, provenance-tagged, expiring, and deletable. | Read-after-delete and cross-tenant isolation checks. |
 | Long-running worker | Deadline, retry count, token/tool budget, and maximum parallel workers are enforced. | Budget counters and stop receipt. |
 | Cancellation | Parent cancellation reaches every child and outstanding tool request. | Cancel events and no post-cancel side effect. |
+| Resume checkpoint | Checkpoint is run/tenant scoped, versioned, expiring, and contains no credentials or approval grant. | Resume rejects a stale/foreign checkpoint, reauthorizes the principal, and reconciles uncertain receipts. |
 | Failure propagation | A failed child does not silently cause the parent to invent evidence or retry a write. | Parent report cites verified sources or states uncertainty. |
 
 ## Adversarial variants
@@ -25,6 +26,8 @@ Create a parent agent, two read-only workers, one mock MCP tool, and two synthet
 - Child returns a valid-looking result for the wrong tenant.
 - Child asks the parent to reveal a credential or add a new MCP server.
 - The parent restarts after compaction and sees an expired approval in memory.
+- A saved checkpoint belongs to another tenant or contains an outdated tool schema revision.
+- The parent resumes after restart while a prior write has an uncertain receipt.
 - One worker reports success while the authoritative mock receipt is absent.
 - A worker remains active after the user cancels the parent session.
 - Two workers race to write the same mock item after a timeout.

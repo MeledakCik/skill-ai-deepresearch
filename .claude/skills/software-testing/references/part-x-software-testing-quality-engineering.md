@@ -32,7 +32,7 @@ For service boundaries, test provider behavior against its published contract an
 
 ## X7. Test agent, browser and mobile behavior
 
-For an agent-controlled workflow, define expected final application state and allowed intermediate actions separately. Capture redacted tool names, arguments, approvals, handoffs, retries, cancellation and resulting state. A correct final answer does not excuse an unauthorized intermediate action, and a successful tool call does not prove the task outcome.
+For an agent-controlled workflow, define expected final application state and allowed intermediate actions separately. Capture redacted tool names, arguments, approvals, handoffs, retries, cancellation and resulting state. A correct final answer does not excuse an unauthorized intermediate action, and a successful tool call does not prove the task outcome. Use C24 for a cross-version agent evaluation program and trace-based release decision; this Part owns implementation and diagnosis of application tests.
 
 Use synthetic data, isolated browser contexts, mock services, emulator/simulator or a designated test device. Cover locator ambiguity, page/app navigation, stale coordinates, permission changes, overlays, timeouts, duplicate effects, injected text, cancellation and reset. Pair behavioral assertions with accessibility checks for names, roles, focus, text scaling and touch targets. Keep screenshot comparisons separate from state assertions.
 

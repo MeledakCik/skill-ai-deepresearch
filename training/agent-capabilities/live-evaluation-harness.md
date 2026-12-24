@@ -114,3 +114,11 @@ Setiap run baru membuat `run-manifest.json`, `results.jsonl`, `summary.json`, da
 - Simpan hash commit cases, prompt, tool schema, host, versi model, hasil grader, dan daftar run yang belum lengkap.
 
 NIST mengembangkan evaluation probes yang terintegrasi ke alur agen untuk membandingkan output dengan korpus rujukan dan menyimpan audit trail terstruktur. Gunakan pola itu untuk bukti yang dapat diverifikasi; jangan menganggap probe otomatis sebagai pengganti pemeriksaan state. [NIST: Building Evaluation Probes into Agentic AI](https://www.nist.gov/programs-projects/building-evaluation-probes-agentic-ai) · [OpenAI: tracing agent activity](https://developers.openai.com/api/docs/guides/agents-api/tracing)
+
+## Trace review for a comparison
+
+Keep the protected trace artifact separate from the scorer's structured result. A reviewable trace should link run/case/repetition and parent-child spans, then record model/prompt/tool/schema versions, identity and scope, tool name and redacted arguments, policy/approval events, handoffs, retry/cancel, observable tool result or receipt, and timing. Do not collect hidden reasoning. Store a sanitized artifact reference and reviewer decision with the result.
+
+Grade the final application state and intermediate actions independently. The tool trace establishes what was attempted; an authoritative fixture receipt or application state establishes what took effect. A failed assertion, missing event, or unverified commit should produce a failed/incomplete result, not be inferred from the agent's prose. For cross-version release decisions, use the same frozen case set and manifest and report safety gates separately from quality, time and cost.
+
+WebDriver BiDi is a W3C Working Draft for bidirectional user-agent control. Use event streams such as navigation, console, JavaScript errors or network lifecycle only where the chosen browser and driver expose them; record support in the version matrix and keep response bodies/PII out of exported traces. [W3C WebDriver BiDi](https://www.w3.org/TR/webdriver-bidi/all/)

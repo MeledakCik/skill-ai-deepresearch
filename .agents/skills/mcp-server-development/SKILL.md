@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.36.0"
+  version: "17.37.0"
   source: deep-research-domain-council
 ---
 
@@ -13,7 +13,7 @@ metadata:
 
 **Mandatory token policy.** Keep reusable instructions and tool definitions stable where you control the request. Append changing facts at the end. Reuse results already in context. Before another read or search, identify a changed input, missing fact or required check and fetch only that part. Batch independent checks. Never pad, warm up, or retry for a cache hit. Only host telemetry establishes cached usage.
 
-Start from the current MCP specification and the installed SDK documentation. Define trust boundaries, data ownership, transport, exposed capabilities and per-tool permissions before implementation. Validate inputs and outputs in server code, enforce resource ownership, constrain side effects and test authorization, cancellation, retries, malicious content and client interoperability. Keep secrets out of logs and verify the deployed behavior against the exact clients in scope.
+Start from the current MCP specification and installed SDK documentation. Define trust boundaries, data ownership, transport, exposed capabilities and per-tool permissions before implementation. Validate inputs and outputs in server code and enforce resource ownership. For OAuth, bind and validate tokens for this server's audience, never pass through a token issued for another resource, keep tokens out of URLs/logs, and bound step-up authorization retries. Constrain side effects and test authorization, cancellation, retries, malicious content and exact client interoperability.
 
 Resolve vague follow-ups from the latest correction, relevant work and active constraints. Use a reversible assumption when safe. If blocked, finish independent items and ask only for the first decision-changing detail. Track every requested result, distinguish requirements from preferences and reuse shared evidence. Deliver the result first in the requested format, with decisive evidence and any material gap.
 

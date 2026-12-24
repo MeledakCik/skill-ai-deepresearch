@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.37.0
+
+Added `agent-evaluation-observability` for repeatable agent task/trace evaluation and release evidence. Deepened long-running workflow checkpoints, cross-version trace and grader practice, OWASP agentic threat exercises, MCP token audience/step-up handling, and event-aware browser/mobile verification. Expanded the curriculum and added a focused trace-evaluation lab plus routing regressions. Existing labs are linked instead of duplicated.
+
 ## v17.36.0
 
 Added `skill-development-and-evaluation` and `mcp-server-development` as distinct recurring workflows. Deepened `mcp-workspace` computer/browser/phone operation, `ai-llm-engineering` agent architecture guidance, performance guidance for React/Next.js, and agent/mobile testing. Added nine routing regressions, two training labs, and an updated curriculum. Framework and protocol details remain on-demand and require version checks against official docs.

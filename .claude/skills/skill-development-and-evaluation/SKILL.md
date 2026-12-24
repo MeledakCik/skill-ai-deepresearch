@@ -1,11 +1,11 @@
 ---
 name: skill-development-and-evaluation
 description: >-
-  Creates, improves and behaviorally evaluates reusable AI-agent skills. Use for skill briefs, trigger routing, baseline comparisons and regression packs. Application code tests belong to software-testing; script and supply-chain security audits belong to skill-security-audit.
+  Creates, improves and behaviorally evaluates reusable AI-agent skills. Use for skill briefs, trigger routing, baseline comparisons and regression packs. Runtime agent trace evaluation belongs to agent-evaluation-observability; application code tests belong to software-testing; script and supply-chain security audits belong to skill-security-audit.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.36.0"
+  version: "17.37.0"
   source: deep-research-domain-council
 ---
 

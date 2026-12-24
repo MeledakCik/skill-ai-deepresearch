@@ -9,7 +9,7 @@ import sync
 
 class Distribution(unittest.TestCase):
     def test_skill_catalog_and_verified_reference_metadata(self):
-        self.assertEqual(len(sync.SKILLS), 30)
+        self.assertEqual(len(sync.SKILLS), 31)
         body, _ = sync.frontmatter(sync.SRC.read_text(encoding="utf-8"))
         sections = sync.sections(body)
         for name, spec in sync.SKILLS.items():

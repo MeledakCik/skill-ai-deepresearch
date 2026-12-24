@@ -16,7 +16,7 @@ def jsonl(name):
 
 class SkillRoutingTests(unittest.TestCase):
     def test_catalog_size_and_descriptions(self):
-        self.assertEqual(len(sync.SKILLS), 30)
+        self.assertEqual(len(sync.SKILLS), 31)
         for name, spec in sync.SKILLS.items():
             with self.subTest(skill=name):
                 self.assertLessEqual(len(spec["description"]), sync.DESC_LIMIT)

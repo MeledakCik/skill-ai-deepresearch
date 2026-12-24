@@ -1,11 +1,11 @@
 ---
 name: application-security
 description: >-
-  Threat-models and reviews security in user-owned web applications and APIs. Use for secure implementation, code review and local verification. Not for auditing agent skills/plugins, IaC or Android-only security reviews.
+  Threat-models and reviews security in user-owned web applications and APIs, including agentic trust boundaries, identities and tool access. Use for secure implementation, code review and local verification. Agent runtime evaluation belongs to agent-evaluation-observability; skill/plugin audits, IaC and Android-only reviews have their own skills.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.36.0"
+  version: "17.37.0"
   source: deep-research-domain-council
 ---
 
