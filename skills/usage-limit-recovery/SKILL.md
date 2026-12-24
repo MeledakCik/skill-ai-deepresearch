@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 
@@ -45,5 +45,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-t-usage-limit-recovery.md` | Save and resume a partial deliverable, including a local checkpoint example |
+| `references/part-c19-compress-the-context-or-write-a-checkpoi.md` | Decide between trimming context and saving a checkpoint |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

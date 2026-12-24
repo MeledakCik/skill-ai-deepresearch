@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 
@@ -39,5 +39,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-v-application-security.md` | Threat model, review and verify application security in web and API code |
+| `references/part-c14-api-security-supply-chain-sign-in-and-cr.md` | OWASP API Top 10, dependencies and SBOM, OAuth/OIDC/JWT, cryptography pitfalls |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

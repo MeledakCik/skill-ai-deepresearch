@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 
@@ -30,3 +30,4 @@ Resolve vague follow-ups from the latest correction, relevant work and active co
 |:---|:---|
 | `references/part-f-web-design-deep-module.md` | Design routes, materials (F2.5), responsive charts (F3), states (F4), motion/canvas (F8), browser QA (F9) |
 | `references/part-u4-adaptive-layouts-and-translucent-surface.md` | Choose page regions, size a reusable component by its contents and measure contrast on glass |
+| `references/part-c18-measured-web-performance-container-layou.md` | LCP/INP/CLS, container queries, keyboard, screen reader and reduced motion |

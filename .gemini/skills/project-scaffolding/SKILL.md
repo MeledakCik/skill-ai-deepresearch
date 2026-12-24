@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 
@@ -47,5 +47,6 @@ Full checklist: `references/part-n-pre-delivery-error-handling.md` (open only fo
 | `references/part-c5-full-stack-60fps-motion-distributed-back.md` | Full-stack, 60 fps motion and back-end patterns |
 | `references/part-n-pre-delivery-error-handling.md` | Pre-delivery error handling (full) |
 | `references/part-h-token-economy.md` | Token economy, caching, model-class profiles (H9) |
+| `references/part-c22-ide-jadi-rancangan.md` | Turn a rough idea into a short design and checkable steps (Indonesian) |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

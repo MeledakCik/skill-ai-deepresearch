@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.36.0
+
+Added five focused skills: database-and-storage, api-backend-architecture, debugging-and-observability, ai-llm-engineering and release-engineering. The set now holds 24 skills. Further topics are on-demand references inside a parent skill: document generation, API and supply-chain security, Android offline and release hardening, contract/load/property tests, least privilege and confirmation, measured web performance, compress-or-checkpoint, React speed, interface hardening and eleven Indonesian guides for everyday work. Trigger tests now include prompts that must select a neighbouring skill or none. Adapted sources are listed in THIRD_PARTY_NOTICES.md.
+
 ## v17.35.0
 
 Added Z4 to mcp-workspace for target selection, focus changes, and verification on computers and phones. Bundling skips nested archives, linked files and local build outputs. Regeneration preserves the repository publishing preference.

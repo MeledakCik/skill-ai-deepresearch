@@ -5,7 +5,7 @@ Skill agent AI untuk **riset mendalam setingkat peneliti senior**, dilengkapi de
 | | |
 |:---|:---|
 | **Versi** | 17.35.0 |
-| **Format** | 19 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
+| **Format** | 24 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
 | **Kompatibel** | Claude Code, Claude.ai, OpenAI Codex, ChatGPT, Gemini CLI, Gemini app, GitHub Copilot, OpenCode, Hermes Agent (paket skill), Cursor, Windsurf, Cline, Roo Code, DeepSeek, API LLM apa pun |
 | **Lisensi** | MIT |
 | **Penulis** | kasyaf-anugrah |
@@ -36,6 +36,11 @@ Pilih skill berdasarkan hasil yang ingin dibuat. Panduan inti cukup untuk memula
 | `usage-limit-recovery` | Menyimpan hasil teruji saat kuota sesi, mingguan, atau paket gratis menipis dan melanjutkan pekerjaan dari checkpoint |
 | `mcp-workspace` | Memilih tool MCP, CLI, browser, desktop, HP atau file, memastikan target yang benar dan memeriksa hasilnya |
 | `codebase-memory` | Menyimpan pengetahuan proyek lintas chat dan mendeteksi perubahan pada file yang menjadi bukti |
+| `database-and-storage` | Skema, indeks, query lambat, migrasi tanpa downtime, cache dan uji restore |
+| `api-backend-architecture` | Kontrak API, pagination, idempotency, retry, versi, fallback, serta pembuatan dokumen |
+| `debugging-and-observability` | Akar masalah error, lambat, memory leak dan race condition, plus postmortem |
+| `ai-llm-engineering` | Fitur berbasis LLM: evaluasi, RAG, validasi output, routing dan pertahanan prompt injection |
+| `release-engineering` | Review, versi, changelog, cek bundle rilis dan rencana rollback |
 | `hermes-agent` | Menyiapkan dan mendiagnosis profile, skill, memori, toolset dan koneksi MCP di Hermes Agent dari Nous Research |
 
 Setiap skill memiliki contoh permintaan untuk menguji kapan ia aktif. Lihat [uji pemicu dan skenario perilaku](evals/trigger-tests.md).

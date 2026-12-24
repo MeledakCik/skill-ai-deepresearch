@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 
@@ -40,6 +40,8 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 
 | File | Read when |
 |:---|:---|
+| `references/part-c30-belajar-lewat-praktik.md` | Turn learning material into small practice rounds (Indonesian) |
+| `references/part-c31-modul-ajar-dan-soal.md` | Lesson plans, question sets and rubrics (Indonesian) |
 | `references/part-c2-claim-evidence-research-writing-s1-s3-th.md` | Academic writing engine and Bab I-V details |
 | `references/part-a-research-cognition-core.md` | Research method library: laws, lifecycle, tiers, ACH, claim ledger, report shape |
 | `references/part-k-expert-field-council.md` | 14 field-specialist personas |
