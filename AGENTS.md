@@ -14,18 +14,20 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/database-and-storage/SKILL.md`: Designs application data models, queries, indexes, migrations, caches and verified restore paths.
 - `skills/api-backend-architecture/SKILL.md`: Designs API contracts and backend runtime behavior, including pagination, idempotency, rate limits, retries and service evolution.
 - `skills/debugging-and-observability/SKILL.md`: Finds runtime root causes with hypotheses, logs, metrics, traces and profiling.
-- `skills/ai-llm-engineering/SKILL.md`: Builds and evaluates LLM-backed product features, including prompt regression, RAG, structured output and model routing.
+- `skills/ai-llm-engineering/SKILL.md`: Designs and evaluates LLM-backed applications and agent workflows, including planning loops, memory, tool policy, prompt regression, RAG, structured output and model routing.
 - `skills/release-engineering/SKILL.md`: Prepares, verifies and documents software releases across artifacts and platforms.
-- `skills/performance-and-cost-engineering/SKILL.md`: Measures and improves runtime performance and unit economics across clients, services and edge caches.
+- `skills/performance-and-cost-engineering/SKILL.md`: Measures and improves runtime performance and unit economics across clients, services and edge caches, including React/Next.js routes and bundles.
 - `skills/incident-response-and-forensics/SKILL.md`: Preserves evidence and guides authorized containment, eradication and recovery after suspected compromise.
 - `skills/technical-docs-and-adr/SKILL.md`: Creates and maintains engineering ADRs, RFCs, architecture diagrams, runbooks and onboarding docs.
 - `skills/product-discovery-and-specs/SKILL.md`: Turns an uncertain product request into a scoped PRD, measurable outcome and testable acceptance criteria.
 - `skills/android-compose/SKILL.md`: Builds and reviews Android apps with Kotlin and Jetpack Compose: modularization, MVI, Navigation 3, coroutines, Koin, Gradle convention plugins, tests and OWASP MASVS security.
+- `skills/skill-development-and-evaluation/SKILL.md`: Creates, improves and behaviorally evaluates reusable AI-agent skills.
 - `skills/skill-security-audit/SKILL.md`: Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report.
 - `skills/application-security/SKILL.md`: Threat-models and reviews security in user-owned web applications and APIs.
-- `skills/software-testing/SKILL.md`: Plans, writes, reviews and debugs tests for existing software across unit, integration, API and browser layers.
+- `skills/software-testing/SKILL.md`: Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers.
 - `skills/ai-video-production/SKILL.md`: Plans AI-generated videos for tools such as Dreamina/Seedance, Veo, Sora, Kling and Runway: brief, reference board, shot list, prompt anatomy, iteration budget, editing plan and rights checks.
 - `skills/token-efficiency/SKILL.md`: Reduces token use in agent, chat and research workflows while retaining evidence and checks.
+- `skills/mcp-server-development/SKILL.md`: Designs, implements and reviews MCP servers, tools, resources, prompts, transports and authorization.
 - `skills/mcp-workspace/SKILL.md`: Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks.
 - `skills/codebase-memory/SKILL.md`: Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree.
 - `skills/hermes-agent/SKILL.md`: Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections.

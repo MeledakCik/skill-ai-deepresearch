@@ -1,11 +1,11 @@
 ---
 name: software-testing
 description: >-
-  Plans, writes, reviews and debugs tests for existing software across unit, integration, API and browser layers. Use for test strategy, test implementation or flaky-test diagnosis. Not for project scaffolding, visual design QA or security-only reviews.
+  Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers. Use for test strategy, test implementation or flaky-test diagnosis. Skill routing/evaluation belongs to skill-development-and-evaluation; live computer/phone operation belongs to mcp-workspace.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 

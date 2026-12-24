@@ -1,11 +1,11 @@
 ---
 name: performance-and-cost-engineering
 description: >-
-  Measures and improves runtime performance and unit economics across clients, services and edge caches. Use for workload, latency, bundle, memory or cost optimization. AI context efficiency belongs to token-efficiency.
+  Measures and improves runtime performance and unit economics across clients, services and edge caches, including React/Next.js routes and bundles. Use for workload, latency, memory or cost optimization. AI context efficiency belongs to token-efficiency.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 

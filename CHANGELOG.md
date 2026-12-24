@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.36.0
+
+Added `skill-development-and-evaluation` and `mcp-server-development` as distinct recurring workflows. Deepened `mcp-workspace` computer/browser/phone operation, `ai-llm-engineering` agent architecture guidance, performance guidance for React/Next.js, and agent/mobile testing. Added nine routing regressions, two training labs, and an updated curriculum. Framework and protocol details remain on-demand and require version checks against official docs.
+
 ## v17.35.0
 
 Added Z4 to mcp-workspace for target selection, focus changes, and verification on computers and phones. Bundling skips nested archives, linked files and local build outputs. Regeneration preserves the repository publishing preference.

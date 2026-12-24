@@ -1,11 +1,11 @@
 ---
 name: ai-llm-engineering
 description: >-
-  Builds and evaluates LLM-backed product features, including prompt regression, RAG, structured output and model routing. Use for application behavior. Agent runtime setup belongs to hermes-agent; MCP operations belong to mcp-workspace.
+  Designs and evaluates LLM-backed applications and agent workflows, including planning loops, memory, tool policy, prompt regression, RAG, structured output and model routing. Use for AI product behavior; Hermes profile configuration belongs to hermes-agent.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 

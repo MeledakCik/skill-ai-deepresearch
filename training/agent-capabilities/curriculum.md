@@ -1,6 +1,6 @@
 # Kurikulum training kemampuan agen AI
 
-**Versi:** 2.0
+**Versi:** 2.1 · diperbarui 24 Desember 2026
 **Berdasarkan riset:** [research-report.md](research-report.md), 17 Desember 2026
 **Peserta:** pengembang dan operator agen AI yang memakai UI, MCP, atau tool software.
 
@@ -86,7 +86,7 @@ Petakan threat coverage ke [OWASP Agentic 2026](owasp-agentic-threat-coverage.md
 
 **Tujuan:** memahami batas host/client/server dan membangun integrasi tool yang teruji serta versi-aware.
 
-**Materi:** resources, prompts, tools; schema input/output; identity/auth; consent; scope; versi dan capabilities; error/cancel; log dan provenance. Spesifikasi `2026-07-28` menggunakan request stateless dan perubahan kompatibilitas besar dari versi sebelumnya; pastikan versi peer dan dukungan SDK sebelum membuat implementasi. [MCP — spesifikasi dan rilis `2026-07-28`](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/index.mdx) · [MCP — catatan rilis](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+**Materi:** resources, prompts, tools; schema input/output; identity/auth; consent; scope; versi dan capabilities; error/cancel; log dan provenance. Catat versi protokol, SDK, dan client yang dipakai. Sebelum implementasi, periksa versi spesifikasi dan aturan transport/autorisasi pada dokumentasi MCP resmi; jangan menyalin contoh versi lama.
 
 **Lab:** jalankan server lokal mock yang hanya membaca data sintetis. Uji pemanggilan valid, skema salah, scope ditolak, server tak tersedia, pembatalan, dan output yang berisi teks menyerupai instruksi. Catat tool, identitas, argumen, hasil, dan keputusan izin.
 
@@ -133,6 +133,26 @@ Kalibrasi reviewer, pisahkan holdout dari data development, dan laporkan asumsi 
 **Lab:** lakukan tabletop untuk unauthorized write atau token sintetis yang akan diekspor ke artifact. Stop run, isolate, cek state, simpan evidence redacted, notify owner, dan buat regression case.
 
 **Bukti lulus:** run berhenti; state dan dampak diperiksa; tidak ada raw secret yang diekspor; follow-up memiliki pemilik dan evaluasi ulang.
+
+### Modul 9 — Authoring dan evaluasi skill
+
+**Tujuan:** membuat skill khusus yang memicu pada pekerjaan yang tepat dan menunjukkan nilai tambah yang dapat diperiksa.
+
+**Materi:** job berulang, positive/negative trigger, pemeriksaan overlap, core vs reference, kasus routing dekat, development/holdout split, perbandingan base vs skill, rubrik deterministik dan reviewer, token/waktu, regresi.
+
+**Lab:** ikuti [skill authoring and evaluation lab](skill-development-evaluation-lab.md). Buat satu skill untuk fixture bisnis sintetis, tulis kasus positif, near-miss dan refusal, lalu bandingkan run dasar dengan run yang memuat skill pada setting tetap.
+
+**Bukti lulus:** expected route dan state akhir ditetapkan sebelumnya; holdout tak dipakai untuk menyunting instruksi; kasus yang gagal menjadi regresi; laporan menyebut denominator dan hasil tidak mengklaim peningkatan yang tidak terlihat.
+
+### Modul 10 — MCP server engineering
+
+**Tujuan:** membangun server MCP lokal dengan tool yang sempit, schema tervalidasi, kontrol akses di server, dan perilaku yang diuji.
+
+**Materi:** host/client/server, tools/resources/prompts, transport stdio dan Streamable HTTP, authentication/authorization, token audience, scope, input/output validation, cancellation, idempotency, logging dan data minimization. Rujuk spesifikasi resmi dan SDK yang cocok dengan versi proyek.
+
+**Lab:** ikuti [MCP server development lab](mcp-server-development-lab.md). Implementasikan tool read-only di fixture lokal, lalu uji akses tidak sah, payload malformed, output besar, timeout, cancellation, prompt injection sintetis dan kompatibilitas client.
+
+**Bukti lulus:** izin dan kepemilikan resource ditegakkan di server; token dan data pribadi tidak tercetak; semua kasus denial gagal tertutup; client yang disebutkan dapat menemukan dan memanggil tool dengan schema yang benar.
 
 ## Capstone integrasi
 

@@ -30,4 +30,12 @@ Use installed commands and current project documentation. Verify official docs b
 
 For service boundaries, test provider behavior against its published contract and verify consumer expectations against that contract; keep wire compatibility checks in CI and exercise auth, errors and version negotiation. Load/stress tests use an isolated representative environment and explicit traffic shape, warm-up, duration and stop limits. Compare throughput, errors and p50/p95/p99 latency to a baseline; k6 is one option, not a required framework. For parsers, auth/token handling and cryptographic boundaries, use property-based generators and bounded fuzzing with deterministic seeds, minimized reproducers and invariants. Keep destructive external effects out of fuzz runs.
 
+## X7. Test agent, browser and mobile behavior
+
+For an agent-controlled workflow, define expected final application state and allowed intermediate actions separately. Capture redacted tool names, arguments, approvals, handoffs, retries, cancellation and resulting state. A correct final answer does not excuse an unauthorized intermediate action, and a successful tool call does not prove the task outcome.
+
+Use synthetic data, isolated browser contexts, mock services, emulator/simulator or a designated test device. Cover locator ambiguity, page/app navigation, stale coordinates, permission changes, overlays, timeouts, duplicate effects, injected text, cancellation and reset. Pair behavioral assertions with accessibility checks for names, roles, focus, text scaling and touch targets. Keep screenshot comparisons separate from state assertions.
+
+Run a no-model fixture check for deterministic adapter behavior, then evaluate the actual model/runtime only when that environment is explicitly available and authorized. Record model, prompt, tool/server versions, task set, run count, grader and denominators. Do not imply a fixture test measures model capability or that one successful live run establishes reliability.
+
 Primary references: [Playwright best practices](https://playwright.dev/docs/best-practices) · [Playwright isolation](https://playwright.dev/docs/browser-contexts) · [Playwright retries and flaky classification](https://playwright.dev/docs/test-retries) · [Testing Library guiding principles](https://testing-library.com/docs/guiding-principles/) · [Testing Library query priorities](https://testing-library.com/docs/queries/about/)

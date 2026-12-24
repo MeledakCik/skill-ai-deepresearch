@@ -244,7 +244,7 @@ Principles: everything as code; remote locked state; least privilege with short-
         "refs": ["C9"],
     },
     "ai-llm-engineering": {
-        "description": "Builds and evaluates LLM-backed product features, including prompt regression, RAG, structured output and model routing. Use for application behavior. Agent runtime setup belongs to hermes-agent; MCP operations belong to mcp-workspace.",
+        "description": "Designs and evaluates LLM-backed applications and agent workflows, including planning loops, memory, tool policy, prompt regression, RAG, structured output and model routing. Use for AI product behavior; Hermes profile configuration belongs to hermes-agent.",
         "title": "AI and LLM Application Engineering",
         "core": "Define a versioned quality set before model or prompt changes. Validate outputs and permissions in application code, evaluate retrieval and injection resistance, and measure cost per successful task.",
         "refs": ["C10"],
@@ -256,7 +256,7 @@ Principles: everything as code; remote locked state; least privilege with short-
         "refs": ["C11", "C17"],
     },
     "performance-and-cost-engineering": {
-        "description": "Measures and improves runtime performance and unit economics across clients, services and edge caches. Use for workload, latency, bundle, memory or cost optimization. AI context efficiency belongs to token-efficiency.",
+        "description": "Measures and improves runtime performance and unit economics across clients, services and edge caches, including React/Next.js routes and bundles. Use for workload, latency, memory or cost optimization. AI context efficiency belongs to token-efficiency.",
         "title": "Performance and Cost Engineering",
         "core": "Set workload and baseline, locate the bottleneck, compare tails and cost per meaningful unit, then rerun the same workload. State device, region, assumptions and regressions.",
         "refs": ["C12", "F7", "C16"],
@@ -295,8 +295,14 @@ Principles: everything as code; remote locked state; least privilege with short-
 Verify library versions against current official docs before using version-specific APIs.""",
         "refs": ["C4", "N"],
     },
+    "skill-development-and-evaluation": {
+        "description": "Creates, improves and behaviorally evaluates reusable AI-agent skills. Use for skill briefs, trigger routing, baseline comparisons and regression packs. Application code tests belong to software-testing; script and supply-chain security audits belong to skill-security-audit.",
+        "title": "Skill Development and Evaluation",
+        "core": """Define one repeated job and confirm the trigger is distinct from existing skills. Draft a concise skill with explicit positive and negative triggers, then build representative and near-miss cases. Compare the same task with and without the skill under matched settings. Score the outcome, tool trace, safety, routing, time and token use when observable. Keep holdouts separate, calibrate human graders, preserve regressions, and report limitations instead of claiming a win from a handful of examples.""",
+        "refs": ["C22"],
+    },
     "skill-security-audit": {
-        "description": "Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report. Use before installing/publishing a skill or reviewing its scripts. Application-code vulnerabilities belong to application-security. Defensive use only.",
+        "description": "Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report. Use before installing/publishing a skill or reviewing its scripts. Skill design/evaluation belongs to skill-development-and-evaluation; application-code vulnerabilities belong to application-security. Defensive use only.",
         "title": "Skill & Script Security Audit",
         "core": """## Workflow
 
@@ -323,7 +329,7 @@ Open Part V for the review checklist and current primary references.""",
         "refs": ["V", "C16", "C17", "C20"],
     },
     "software-testing": {
-        "description": "Plans, writes, reviews and debugs tests for existing software across unit, integration, API and browser layers. Use for test strategy, test implementation or flaky-test diagnosis. Not for project scaffolding, visual design QA or security-only reviews.",
+        "description": "Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers. Use for test strategy, test implementation or flaky-test diagnosis. Skill routing/evaluation belongs to skill-development-and-evaluation; live computer/phone operation belongs to mcp-workspace.",
         "title": "Software Testing & Quality Engineering",
         "core": """Choose the test mode: strategy, author/review, or failure triage. Read the repo's test commands and conventions first. Tie each check to user-visible behavior or a concrete risk, and choose the smallest level that proves it.
 
@@ -366,8 +372,14 @@ Rights: no real person's face or voice without consent, no copyrighted character
 - On an observed miss, inspect the existing request shape once. Keep timestamps, per-task IDs and changing results after reusable instructions. Continue required work from verified evidence. If telemetry is absent, record cache status as unknown. Use H3 to interpret partial hits and cold starts. A host limit invokes Part T.""",
         "refs": ["H", "B", "C1"],
     },
+    "mcp-server-development": {
+        "description": "Designs, implements and reviews MCP servers, tools, resources, prompts, transports and authorization. Use for server-side protocol work. Connecting to or operating an existing MCP belongs to mcp-workspace; application agent architecture belongs to ai-llm-engineering.",
+        "title": "MCP Server Development",
+        "core": """Start from the current MCP specification and the installed SDK documentation. Define trust boundaries, data ownership, transport, exposed capabilities and per-tool permissions before implementation. Validate inputs and outputs in server code, enforce resource ownership, constrain side effects and test authorization, cancellation, retries, malicious content and client interoperability. Keep secrets out of logs and verify the deployed behavior against the exact clients in scope.""",
+        "refs": ["C23"],
+    },
     "mcp-workspace": {
-        "description": "Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state. Hermes profile setup belongs to hermes-agent; application feature coding belongs to its domain skill.",
+        "description": "Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state. MCP server design/implementation belongs to mcp-server-development; Hermes profile setup belongs to hermes-agent.",
         "title": "MCP and workspace operations",
         "core": """Start from the requested effect and exact target. Inspect the tools exposed in this session and their input schemas. Prefer a scoped file API for file changes, CLI for a documented local command, browser controls for a web flow and desktop controls for a native dialog. A skill supplies instructions. Tool availability comes from the host.
 
@@ -438,6 +450,8 @@ WHEN = {
     "C19": "ETL/ELT, CDC, idempotent backfill and data quality contracts",
     "C20": "Privacy data flows, retention/deletion and dependency licensing",
     "C21": "Source-to-PDF production, accessibility and exported-artifact verification",
+    "C22": "Skill authoring, trigger routing, baseline comparison and evaluation",
+    "C23": "MCP server design, implementation, authorization and security",
     "D": "Model routing, effort, verified model names (D4)",
     "E": "All delivery gates E1-E20 (Deep tier or high stakes)",
     "F": "Design routes, materials (F2.5), responsive charts (F3), states (F4), motion/canvas (F8), browser QA (F9)",

@@ -1,11 +1,11 @@
 ---
 name: skill-security-audit
 description: >-
-  Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report. Use before installing/publishing a skill or reviewing its scripts. Application-code vulnerabilities belong to application-security. Defensive use only.
+  Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report. Use before installing/publishing a skill or reviewing its scripts. Skill design/evaluation belongs to skill-development-and-evaluation; application-code vulnerabilities belong to application-security. Defensive use only.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.35.0"
+  version: "17.36.0"
   source: deep-research-domain-council
 ---
 
