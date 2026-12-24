@@ -2,7 +2,11 @@
 
 ## v17.36.0
 
-Added five focused skills: database-and-storage, api-backend-architecture, debugging-and-observability, ai-llm-engineering and release-engineering. The set now holds 24 skills. Further topics are on-demand references inside a parent skill: document generation, API and supply-chain security, Android offline and release hardening, contract/load/property tests, least privilege and confirmation, measured web performance, compress-or-checkpoint, React speed, interface hardening and eleven Indonesian guides for everyday work. Trigger tests now include prompts that must select a neighbouring skill or none. Adapted sources are listed in THIRD_PARTY_NOTICES.md.
+Added nine focused skills, for 28 in total: database-and-storage, api-backend-architecture, debugging-and-observability, ai-llm-engineering, release-engineering, code-refactoring-and-legacy, performance-and-cost-engineering, incident-response-and-forensics and technical-docs-and-adr.
+
+Networking and edge, data pipelines, privacy and licences, product specs, documents, desktop apps, accessibility and languages, engine and stack notes, and eleven Indonesian everyday guides are on-demand references inside existing skills. Existing skills gained only the parts they lacked. Three playbooks chain skills for shipping a feature, a full security review and research to paper.
+
+Neighboring skills now name each other's limits. Trigger tests cover near-miss pairs, `evals/test_skill_catalog.py` checks the catalog, and CI runs every Python eval. AGENTS.md has a growth policy, and sections with changeable facts carry `last_verified`. Adapted sources are listed in THIRD_PARTY_NOTICES.md.
 
 ## v17.35.0
 

@@ -1,5 +1,7 @@
 ## C18. Measured web performance, container layout and accessibility checks
 
+last_verified: 2026-12-24
+
 **Core Web Vitals.** Judge field data at the 75th percentile, mobile and desktop separately. Good means LCP at most 2.5 s, INP at most 200 ms and CLS at most 0.1. Lab tools help find causes; they cannot measure real INP without interaction.
 
 | Metric | Look first at |

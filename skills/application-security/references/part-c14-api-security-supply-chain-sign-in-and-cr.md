@@ -1,5 +1,7 @@
 ## C14. API security, supply chain, sign-in and cryptography
 
+last_verified: 2026-12-24
+
 **OWASP API Security Top 10 (2023 edition, the latest on 2026-12-24).** For each endpoint ask:
 
 | Risk | Check |

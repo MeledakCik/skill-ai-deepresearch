@@ -1,7 +1,7 @@
 ---
 name: usage-limit-recovery
 description: >-
-  Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion. Use for graceful handoff, failed rate-limited calls and recovery after a cutoff.
+  Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion. Use for graceful handoff, failed rate-limited calls and recovery after a cutoff. Not for trimming a session that can still continue or for saving lasting project knowledge.
 license: MIT
 metadata:
   author: kasyaf-anugrah

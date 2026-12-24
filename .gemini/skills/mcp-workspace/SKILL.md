@@ -1,7 +1,7 @@
 ---
 name: mcp-workspace
 description: >-
-  Operates available MCP, CLI, file, browser, computer use and phone use tools for authorized tasks. Use to choose the right surface, inspect a Windows window or Android screen, act on a specific control and verify the result.
+  Operates available MCP, CLI, file, browser, computer use and phone use tools for authorized tasks. Use to choose the right surface, inspect a Windows window or Android screen, act on a specific control and verify the result. Not for designing tools or prompts inside a product.
 license: MIT
 metadata:
   author: kasyaf-anugrah

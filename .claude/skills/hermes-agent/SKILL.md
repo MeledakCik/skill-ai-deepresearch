@@ -1,7 +1,7 @@
 ---
 name: hermes-agent
 description: >-
-  Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections. Use for Hermes CLI workflows and validating the active profile.
+  Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections. Use for Hermes CLI workflows and validating the active profile. Not for building an LLM feature in another product.
 license: MIT
 metadata:
   author: kasyaf-anugrah

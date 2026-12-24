@@ -45,6 +45,72 @@ Run each prompt in a fresh chat and note which skill loaded. Target: >= 9 of 10 
 | Padatkan konteks riset panjang tanpa kehilangan asal data atau bukti yang membantah | token-efficiency |
 | Kuota mingguan hampir habis. Simpan bagian yang sudah teruji supaya bisa lanjut besok | usage-limit-recovery |
 | Sesi gratis terputus waktu menyimpan. Lanjutkan dari checkpoint, cek dulu apakah penulisannya berhasil | usage-limit-recovery |
+| Query daftar pesanan ini 4 detik di 2 juta baris; baca EXPLAIN-nya dan usulkan indeks | database-and-storage |
+| Tambah kolom wajib ke tabel orders yang sedang dipakai tanpa downtime | database-and-storage |
+| Atur TTL dan invalidasi cache Redis untuk halaman produk | database-and-storage |
+| Backfill data penjualan dua tahun ke tabel ringkasan, harus aman kalau diulang | database-and-storage |
+| Rancang endpoint pembayaran yang aman kalau client mengirim ulang request | api-backend-architecture |
+| Ubah pagination offset API ini ke cursor tanpa merusak aplikasi lama | api-backend-architecture |
+| Kalau provider ongkir mati, bagaimana service kita pindah ke provider lain? | api-backend-architecture |
+| Server Node ini memorinya naik terus sampai mati tiap dua hari, cari penyebabnya | debugging-and-observability |
+| Kadang dua pesanan dapat nomor yang sama. Telusuri race condition-nya | debugging-and-observability |
+| Buat postmortem dari gangguan checkout kemarin | debugging-and-observability |
+| Buat dataset evaluasi supaya perubahan prompt chatbot toko ini tidak memperburuk jawaban | ai-llm-engineering |
+| Jawaban RAG kami sering salah dokumen; perbaiki chunking dan pencariannya | ai-llm-engineering |
+| Pastikan output JSON dari model di aplikasi ini selalu tervalidasi | ai-llm-engineering |
+| Siapkan rilis 2.4.0: cek perubahan, changelog, isi installer dan cara rollback | release-engineering |
+| Tentukan versi berikutnya dari commit sejak tag terakhir dan tulis catatan rilis | release-engineering |
+| Review diff ini sebagai checklist sebelum dirilis | release-engineering |
+| File service.ts ini 3.000 baris; pecah bertahap tanpa mengubah perilaku | code-refactoring-and-legacy |
+| Ganti pola callback lama ke async di 200 file dengan codemod | code-refactoring-and-legacy |
+| Cari kode mati dan circular dependency di repo ini lalu bersihkan dengan aman | code-refactoring-and-legacy |
+| Hitung biaya per 1.000 request aplikasi ini dan bagian mana yang paling mahal | performance-and-cost-engineering |
+| Cold start fungsi serverless kami 6 detik, turunkan | performance-and-cost-engineering |
+| Tagihan egress cloud naik tiga kali; rancang cache CDN dan estimasi hematnya | performance-and-cost-engineering |
+| Ada login asing di server kami tadi malam. Apa yang harus diamankan dulu? | incident-response-and-forensics |
+| Ekstrak IOC dari log akses ini dan susun langkah containment | incident-response-and-forensics |
+| Periksa APK mencurigakan ini dengan aman tanpa menjalankannya di HP saya | incident-response-and-forensics |
+| Tulis ADR kenapa kita memilih SQLite dibanding Postgres | technical-docs-and-adr |
+| Buat runbook untuk antrean yang macet dan diagram C4 container-nya | technical-docs-and-adr |
+| Susun RFC untuk memindahkan notifikasi ke service terpisah | technical-docs-and-adr |
+| Aplikasi web kasir kami mau punya versi Android; cek kelayakan dan fitur mana yang harus beda | platform-migration |
+| Bikin offline sync Room dengan resolusi konflik di aplikasi Kotlin ini | android-compose |
+| Cek skill dari internet ini, ada perintah tersembunyi atau pembacaan secret tidak? | skill-security-audit |
+| Video AI ini tangannya aneh dan wajah tokohnya berubah tiap shot, audit dan perbaiki rencananya | ai-video-production |
+
+## Near-miss pairs
+
+Neighboring skills share words. Each row names the skill that must load and the neighbor that must not.
+
+| Prompt | Expected skill | Must not trigger |
+|:---|:---|:---|
+| Rancang ulang tata letak dan tipografi halaman harga | web-ui-design | ui-component-motion |
+| Buat transisi accordion yang tetap benar saat diklik cepat berkali-kali | ui-component-motion | web-ui-design |
+| LCP halaman produk 5 detik di HP, perbaiki halamannya | web-ui-design | performance-and-cost-engineering |
+| Sesi ini masih jalan tapi output log bikin konteks penuh; ringkas | token-efficiency | usage-limit-recovery |
+| Limit sudah habis, lanjutkan pekerjaan kemarin dari catatan terakhir | usage-limit-recovery | token-efficiency |
+| Ingat untuk sesi berikutnya bahwa retry invoice ada di send_invoice | codebase-memory | usage-limit-recovery |
+| Catatan arsitektur yang tersimpan untuk repo ini masih berlaku tidak? | codebase-memory | technical-docs-and-adr |
+| Tulis property-based test untuk parser tanggal ini | software-testing | debugging-and-observability |
+| Aplikasi crash di produksi setelah update, belum tahu sebabnya | debugging-and-observability | software-testing |
+| Test ini lolos di laptop tapi gagal acak di CI | software-testing | debugging-and-observability |
+| Pilih indeks komposit untuk filter toko dan tanggal | database-and-storage | api-backend-architecture |
+| Tentukan kode error dan versi untuk API publik kami | api-backend-architecture | database-and-storage |
+| Buat Terraform untuk instance Postgres terkelola dengan backup | infrastructure-iac | database-and-storage |
+| Perkirakan biaya bulanan kalau request naik sepuluh kali | performance-and-cost-engineering | infrastructure-iac |
+| Pipeline CDC dari Postgres ke gudang data dobel barisnya | database-and-storage | infrastructure-iac |
+| Bangun fitur ringkasan ulasan pakai LLM lengkap dengan evalnya | ai-llm-engineering | mcp-workspace |
+| Buka browser lewat MCP dan unduh laporan dari dashboard | mcp-workspace | ai-llm-engineering |
+| Tambahkan MCP server ke profil Hermes Agent saya | hermes-agent | ai-llm-engineering |
+| Cek kode login ini rentan session fixation atau tidak | application-security | incident-response-and-forensics |
+| Token admin kami bocor dan sudah dipakai orang lain | incident-response-and-forensics | application-security |
+| Atur mTLS dan rotasi sertifikat di reverse proxy | infrastructure-iac | application-security |
+| Tulis Bab III metodologi untuk skripsi sistem antrean | academic-writing | technical-docs-and-adr |
+| Halusin bahasa email penawaran ini | natural-writing | technical-docs-and-adr |
+| Dokumentasikan keputusan memakai antrean pesan, termasuk opsi yang ditolak | technical-docs-and-adr | academic-writing |
+| Rapikan modul lama ini, hasilnya harus sama persis | code-refactoring-and-legacy | debugging-and-observability |
+| Pindahkan aplikasi web ini menjadi aplikasi desktop | platform-migration | code-refactoring-and-legacy |
+| Mulai repo baru untuk API inventori lengkap dengan lint dan CI | project-scaffolding | api-backend-architecture |
 
 ## Should NOT trigger any skill
 
@@ -55,6 +121,16 @@ Run each prompt in a fresh chat and note which skill loaded. Target: >= 9 of 10 
 | Fix typo di fungsi ini | Small code edit |
 | Tambah pesan validasi bila judul artikel melebihi limit 80 karakter | Ordinary form validation |
 | Hai, apa kabar? | Chat |
+| Apa itu database? | Short definition |
+| API kepanjangannya apa? | Short definition |
+| Ganti warna tombol ini jadi biru | One-line edit |
+| Rename variabel `x` jadi `total` di file ini | One-line edit |
+| Commit perubahan ini | Single Git command |
+| Jam berapa sekarang di Tokyo? | Simple fact |
+| HP saya lemot, capek banget rasanya | Venting, no request |
+| Hitung 15% dari 240.000 | Arithmetic |
+| Jalankan npm install | Single command |
+| Makasih ya, sudah beres | Chat |
 
 ## Results log
 
@@ -62,6 +138,7 @@ Run each prompt in a fresh chat and note which skill loaded. Target: >= 9 of 10 
 |:---|:---|:---|:---|:---|
 | 2026-11-19 | 17.0.0 | Claude Haiku (routing only, all real skills visible incl. built-ins) | 24/24 | 16 expected skills, 4 "none", 4 extra prompts routed sensibly (investor market report -> deep-research-council; slides -> pptx) |
 | 2026-11-19 | 17.0.0 | Claude Sonnet (same) | 24/24 | Same choices as Haiku |
+| 2026-12-24 | 17.36.0 | not run | - | Nine new skills and 27 near-miss pairs added. Catalog checks passed; model routing still has to be measured |
 
 Quality runs (2026-11-19, Sonnet): natural-writing caption rewrite passed (no invented facts, assumption flagged); deep-research-council Quick tier on "tarif PPN per November 2026" passed with 3 opened sources (2 T1), gaps reported. Gaps found in the skill text were fixed in 17.1.0.
 

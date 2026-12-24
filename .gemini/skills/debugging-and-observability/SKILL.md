@@ -1,7 +1,7 @@
 ---
 name: debugging-and-observability
 description: >-
-  Finds the root cause of runtime errors, crashes, slowness, memory leaks and race conditions with hypothesis-driven debugging, profiling, structured logs, metrics and OpenTelemetry traces, and writes blameless postmortems. Use when existing software misbehaves and the cause is unknown. Not for writing tests, a known small fix or an explanation of an error term.
+  Finds the root cause of runtime errors, crashes, slowness, memory leaks and race conditions with hypothesis-driven debugging, profiling, structured logs, metrics and OpenTelemetry traces, and writes blameless postmortems. Use when existing software misbehaves and the cause is unknown. Not for writing tests, an attack, a known small fix or an explanation of an error term.
 license: MIT
 metadata:
   author: kasyaf-anugrah
@@ -21,7 +21,7 @@ Evidence of the cause comes before a fix. If users are being harmed now, reduce 
 4. Fix the source, add a check that failed before, and rerun the original case and related tests.
 5. After three failed fixes, stop and question the design with the owner.
 
-Say "fixed" only after running the original case. Report cause, evidence, change, checks and what remains unproven. Open C10 for profiling, leaks, races, telemetry and the postmortem table. Use `software-testing` for test design and flaky tests.
+Say "fixed" only after running the original case. Report cause, evidence, change, checks and what remains unproven. Open C10 for profiling, leaks, races, telemetry and the postmortem table, and C53 for the tools of one stack. Use `software-testing` for test design and flaky tests.
 
 Resolve vague follow-ups from the latest correction, relevant work and active constraints. Use a reversible assumption when safe. If blocked, finish independent items and ask only for the first decision-changing detail. Track every requested result, distinguish requirements from preferences and reuse shared evidence. Deliver the result first in the requested format, with decisive evidence and any material gap.
 
@@ -40,5 +40,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-c10-runtime-debugging-and-observability.md` | Root cause, profiling, leaks, races, telemetry and postmortem |
+| `references/part-c53-diagnostic-tools-by-stack.md` | Profilers and dump tools for Node, Python, .NET, Rust, Android and PostgreSQL |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

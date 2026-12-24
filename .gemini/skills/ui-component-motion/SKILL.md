@@ -1,7 +1,7 @@
 ---
 name: ui-component-motion
 description: >-
-  Builds custom interactive web components and purposeful UI animations around a product workflow. Use for component behavior, microinteractions, state transitions and keyboard or reduced-motion equivalents.
+  Builds custom interactive web components and purposeful UI animations around a product workflow. Use for component behavior, microinteractions, state transitions and keyboard or reduced-motion equivalents. Not for whole pages, visual direction, color, typography or layout.
 license: MIT
 metadata:
   author: kasyaf-anugrah

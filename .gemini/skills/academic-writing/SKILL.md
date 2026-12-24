@@ -1,7 +1,7 @@
 ---
 name: academic-writing
 description: >-
-  Guides academic writing for skripsi, tesis and disertasi (S1-S3, Bab I-V), journal papers, research proposals and lab reports, with claim-evidence mapping and verified citations. Use when writing or reviewing thesis chapters, academic literature reviews or papers. Not for business research briefs or casual writing.
+  Guides academic writing for skripsi, tesis and disertasi (S1-S3, Bab I-V), journal papers, research proposals and lab reports, with claim-evidence mapping and verified citations. Use when writing or reviewing thesis chapters, academic literature reviews or papers. Not for business research briefs, technical project documents or casual writing.
 license: MIT
 metadata:
   author: kasyaf-anugrah
@@ -46,5 +46,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | `references/part-a-research-cognition-core.md` | Research method library: laws, lifecycle, tiers, ACH, claim ledger, report shape |
 | `references/part-k-expert-field-council.md` | 14 field-specialist personas |
 | `references/part-g-natural-writing.md` | Natural writing patterns and rewrite example |
+| `references/part-c43-screening-log-statistics-and-paraphrase.md` | PRISMA screening log, statistics reporting and paraphrase audit |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

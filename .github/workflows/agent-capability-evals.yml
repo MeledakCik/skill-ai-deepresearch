@@ -32,6 +32,15 @@ jobs:
           python scripts/test_distribution.py
           python evals/agent-capabilities/score_results.py --validate-cases
           python -m unittest discover -s evals/agent-capabilities -p 'test_*.py' -v
+      - name: Set up Node.js for plugin checks
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Check skill catalog, triggers, helpers and research evals
+        run: |
+          python -B -m unittest discover -s evals -p 'test_*.py' -v
+          python -B -m unittest discover -s evals/deep-research/scripts -p 'test_*.py' -v
+          git diff --exit-code
 
   browser-fixture:
     name: Playwright browser fixture contract

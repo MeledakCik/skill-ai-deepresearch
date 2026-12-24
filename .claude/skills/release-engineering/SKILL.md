@@ -40,5 +40,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-c13-release-engineering.md` | Git hygiene, review, version, changelog, bundle check and rollback |
+| `references/part-c39-privacy-duties-and-open-source-licences.md` | UU PDP and GDPR duties, deletion, anonymization, audit trail and open-source licences |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

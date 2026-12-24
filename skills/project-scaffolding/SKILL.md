@@ -1,7 +1,7 @@
 ---
 name: project-scaffolding
 description: >-
-  Sets up new software projects: stack research with versions verified from official registries, architecture decision records, repo structure, quality rails and one working vertical slice. Use for a genuinely new app, repo or monorepo. Not for migrating an existing product between platforms; use platform-migration first.
+  Sets up new software projects: stack research with versions verified from official registries, architecture decision records, repo structure, quality rails and one working vertical slice, plus short product specs. Use for a genuinely new app, repo or monorepo. Not for migrating an existing product between platforms; use platform-migration first.
 license: MIT
 metadata:
   author: kasyaf-anugrah
@@ -48,5 +48,7 @@ Full checklist: `references/part-n-pre-delivery-error-handling.md` (open only fo
 | `references/part-n-pre-delivery-error-handling.md` | Pre-delivery error handling (full) |
 | `references/part-h-token-economy.md` | Token economy, caching, model-class profiles (H9) |
 | `references/part-c22-ide-jadi-rancangan.md` | Turn a rough idea into a short design and checkable steps (Indonesian) |
+| `references/part-c40-product-discovery-and-short-specs.md` | Short product spec, scope cutting, RICE/MoSCoW and definition of done |
+| `references/part-c50-quality-rails-that-run-by-themselves.md` | Bootstrap/verify commands, env check, hooks, update bots, SBOM |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

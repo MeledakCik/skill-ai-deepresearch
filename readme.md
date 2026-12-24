@@ -5,7 +5,7 @@ Skill agent AI untuk **riset mendalam setingkat peneliti senior**, dilengkapi de
 | | |
 |:---|:---|
 | **Versi** | 17.35.0 |
-| **Format** | 24 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
+| **Format** | 28 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
 | **Kompatibel** | Claude Code, Claude.ai, OpenAI Codex, ChatGPT, Gemini CLI, Gemini app, GitHub Copilot, OpenCode, Hermes Agent (paket skill), Cursor, Windsurf, Cline, Roo Code, DeepSeek, API LLM apa pun |
 | **Lisensi** | MIT |
 | **Penulis** | kasyaf-anugrah |
@@ -41,6 +41,10 @@ Pilih skill berdasarkan hasil yang ingin dibuat. Panduan inti cukup untuk memula
 | `debugging-and-observability` | Akar masalah error, lambat, memory leak dan race condition, plus postmortem |
 | `ai-llm-engineering` | Fitur berbasis LLM: evaluasi, RAG, validasi output, routing dan pertahanan prompt injection |
 | `release-engineering` | Review, versi, changelog, cek bundle rilis dan rencana rollback |
+| `code-refactoring-and-legacy` | Merapikan kode lama tanpa mengubah perilaku, codemod dan penggantian bertahap |
+| `performance-and-cost-engineering` | Bundle, cold start, cache berlapis, memori dan biaya per 1.000 request |
+| `incident-response-and-forensics` | Triase serangan, bukti, containment, file mencurigakan dan pemulihan |
+| `technical-docs-and-adr` | ADR, RFC, diagram, runbook dan panduan onboarding |
 | `hermes-agent` | Menyiapkan dan mendiagnosis profile, skill, memori, toolset dan koneksi MCP di Hermes Agent dari Nous Research |
 
 Setiap skill memiliki contoh permintaan untuk menguji kapan ia aktif. Lihat [uji pemicu dan skenario perilaku](evals/trigger-tests.md).
@@ -287,6 +291,12 @@ Fakta OpenAI Deep Research yang **sudah diverifikasi**: HLE 26,6%, BrowseComp 51
 ---
 
 ## Riwayat versi
+
+### v17.36.0 — 28 skill
+
+- Sembilan skill baru untuk data, API, debugging, fitur LLM, rilis, refactoring, performa dan biaya, insiden keamanan, serta dokumen teknis.
+- Topik lain masuk sebagai referensi di skill induk, termasuk panduan harian berbahasa Indonesia.
+- Playbook lintas skill, tes salah pilih skill, tanggal `last_verified`, dan aturan pertumbuhan di AGENTS.md.
 
 ### v17.35.0
 

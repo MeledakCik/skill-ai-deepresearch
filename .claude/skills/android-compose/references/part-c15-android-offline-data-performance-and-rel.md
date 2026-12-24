@@ -1,5 +1,7 @@
 ## C15. Android offline data, performance and release hardening
 
+last_verified: 2026-12-24
+
 **Offline first.** Room is the source the UI observes. A repository writes locally, records a pending operation in the same transaction, and WorkManager sends it when the network returns.
 - Each operation has a client ID, base version and state: pending, sending, failed. The server treats the ID as idempotent.
 - Pull changes with a server cursor. Keep tombstones for deletes longer than the longest expected offline period.

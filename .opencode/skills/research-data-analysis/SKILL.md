@@ -41,5 +41,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | `references/part-w-research-data-analysis-and-statistics.md` | Inspect data, choose statistical methods and report reproducible uncertainty |
 | `references/part-c11-ukur-sebelum-dan-sesudah.md` | Prove a change is better with the same measure before and after (Indonesian) |
 | `references/part-c32-validasi-ide-usaha.md` | Test a business idea before spending on it (Indonesian) |
+| `references/part-c44-experiments-sample-size-and-causal-limit.md` | A/B test sample size, causal threats and a reproducible run |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

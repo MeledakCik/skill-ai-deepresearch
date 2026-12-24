@@ -1,7 +1,7 @@
 ---
 name: database-and-storage
 description: >-
-  Designs and fixes the data layer of an application: schema and normalization, indexes and query plans, N+1 queries, zero-downtime migrations, transactions, Redis or Upstash caching and TTLs, and verified backup and restore. Use for slow queries, schema changes and cache design. Not for analyzing a dataset, provisioning a database server or moving a product to another platform.
+  Designs and fixes the data layer of an application: schema and normalization, indexes and query plans, N+1 queries, zero-downtime migrations, transactions, Redis or Upstash caching and TTLs, and verified backup and restore. Use for slow queries, schema changes, cache design and data pipelines or backfills. Not for analyzing a dataset, provisioning a database server or moving a product to another platform.
 license: MIT
 metadata:
   author: kasyaf-anugrah
@@ -21,7 +21,7 @@ Read the real schema, the queries and the engine version first. Ask for row coun
 4. For a cache, state key, scope, TTL, invalidation and allowed staleness. The empty-cache path must be correct.
 5. A backup counts after a restore was tested and timed.
 
-Run destructive or production statements only with the owner's explicit approval for that statement. Open C7 for the index, lock, migration and restore details. Use `infrastructure-iac` to provision servers and `api-backend-architecture` for contracts above the data layer.
+Run destructive or production statements only with the owner's explicit approval for that statement. Open C7 for the index, lock, migration and restore details, C51 for the engine in use and C38 for pipelines. Use `infrastructure-iac` to provision servers and `api-backend-architecture` for contracts above the data layer.
 
 Resolve vague follow-ups from the latest correction, relevant work and active constraints. Use a reversible assumption when safe. If blocked, finish independent items and ask only for the first decision-changing detail. Track every requested result, distinguish requirements from preferences and reuse shared evidence. Deliver the result first in the requested format, with decisive evidence and any material gap.
 
@@ -40,5 +40,7 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-c7-database-and-storage.md` | Schema, indexes, migrations without downtime, cache and restore checks |
+| `references/part-c38-data-pipelines-and-backfills.md` | ETL, CDC, idempotent loads, data contracts, schema changes and backfills |
+| `references/part-c51-database-engine-notes.md` | SQLite, Turso, PostgreSQL, Redis/Upstash and ORM traps |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.
