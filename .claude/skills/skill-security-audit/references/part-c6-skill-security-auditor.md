@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 ## C6. Skill Security Auditor (`dabit3/skill-audit`) & Cryptographic Vault
 
 **Part A, audit scoring (security starts at 100):**

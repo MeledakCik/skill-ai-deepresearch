@@ -8,6 +8,21 @@ import sync
 
 
 class Distribution(unittest.TestCase):
+    def test_skill_catalog_and_verified_reference_metadata(self):
+        self.assertEqual(len(sync.SKILLS), 28)
+        body, _ = sync.frontmatter(sync.SRC.read_text(encoding="utf-8"))
+        sections = sync.sections(body)
+        for name, spec in sync.SKILLS.items():
+            skill = (sync.ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertLessEqual(len(spec["description"]), sync.DESC_LIMIT)
+                self.assertEqual(skill.splitlines()[1], f"name: {name}")
+                for key in spec["refs"]:
+                    reference = sync.ROOT / "skills" / name / "references" / sync.ref_filename(key, sections[key])
+                    content = reference.read_text(encoding="utf-8")
+                    if key in sync.LAST_VERIFIED:
+                        self.assertTrue(content.startswith(f"---\nlast_verified: {sync.LAST_VERIFIED[key]}\n---\n\n"))
+
     def test_bundles(self):
         with TemporaryDirectory() as tmp:
             for target in sync.PLATFORM_ARCHIVES:

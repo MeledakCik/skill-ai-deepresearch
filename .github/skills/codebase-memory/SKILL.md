@@ -1,7 +1,7 @@
 ---
 name: codebase-memory
 description: >-
-  Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree. Use for architecture maps, decisions, entry points and stale project notes.
+  Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree. Use for source-anchored architecture, decisions and entry points. Active-session compaction belongs to token-efficiency; task cutoff recovery belongs to usage-limit-recovery.
 license: MIT
 metadata:
   author: kasyaf-anugrah
@@ -32,5 +32,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-z2-worktree-memory.md` | Store, recall, refresh or remove a source-anchored project note |
+| `references/part-h-token-economy.md` | Token economy, caching, model-class profiles (H9) |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

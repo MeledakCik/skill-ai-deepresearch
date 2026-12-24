@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 ## M2. Dreamina (CapCut / ByteDance) — AI Video Research & Production Mode
 
 **What is public:** Dreamina offers text-to-video, image-to-video, AI image generation and avatar tools, using its Seedance video models (⚠ model names/versions change), with multimodal references and controls for style, motion and scenes, plus a path into CapCut for editing.
@@ -42,3 +46,7 @@ Example: "Elderly street vendor in a batik shirt flips a martabak on an iron gri
 - No copyrighted characters, logos or brand mascots unless you hold rights.
 - Label AI-generated content where platforms or law require it.
 - Check the tool's terms for commercial use of outputs (⚠ varies by plan).
+
+### M2.5 Continuity and export QA
+
+Lock character, wardrobe, palette, lighting and camera language in a compact continuity sheet; carry the same references and identifiers across shots, and record intentional changes. Specify aspect ratio, duration, safe areas and export frame rate per destination, then verify current platform limits before generation. Review every selected frame and the final encode for flicker, face/hand changes, warped text/logos, unwanted objects, temporal jumps, clipping, caption-safe area and audio/video sync. Re-render or cut a flawed shot; do not assume a prompt fixed the artifact. Check audio rights and sync after editing.

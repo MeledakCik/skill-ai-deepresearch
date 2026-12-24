@@ -1,7 +1,7 @@
 ---
 name: usage-limit-recovery
 description: >-
-  Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion. Use for graceful handoff, failed rate-limited calls and recovery after a cutoff.
+  Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier limits approach or a host reports quota exhaustion. Use for cutoffs, rate limits and durable handoff. Routine active-session compression belongs to token-efficiency; repository knowledge belongs to codebase-memory.
 license: MIT
 metadata:
   author: kasyaf-anugrah
@@ -45,5 +45,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-t-usage-limit-recovery.md` | Save and resume a partial deliverable, including a local checkpoint example |
+| `references/part-h-token-economy.md` | Token economy, caching, model-class profiles (H9) |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

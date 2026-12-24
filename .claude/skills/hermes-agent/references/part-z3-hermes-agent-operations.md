@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 ## Z3. Hermes Agent operations
 
 This section concerns Nous Research Hermes Agent. Identify the selected profile, active Hermes home and terminal environment before editing configuration. Start with `hermes --help` and, for the relevant command, its local help. Use `hermes status` for a runtime overview and `hermes doctor` when diagnosing a failure. The repair variant changes state and needs a diagnosed reason. Redact credentials and private configuration before sharing command output. [Hermes CLI reference](https://hermesagent.com/docs/reference/cli-commands)

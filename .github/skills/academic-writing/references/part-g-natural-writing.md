@@ -40,3 +40,7 @@ Applies to reports, docs, emails, captions, chat replies and UI copy.
 3. Any word from the G1 list? Replace it.
 4. Is every number sourced and dated?
 5. Read it aloud: would a competent human say it this way?
+
+## G5. Indonesian register and terminology
+
+Choose the register from audience and surface: semi-formal academic prose for thesis/report, direct conversational language for product help, and short action/result language for UI microcopy. Remove English word order and literal idioms after translating; keep technical terms in English only when the audience uses them, and define them once otherwise. Maintain a small glossary for repeated technical terms, capitalization, acronyms and Indonesian equivalents. Do not “naturalize” a quoted source or change the meaning of evidence.

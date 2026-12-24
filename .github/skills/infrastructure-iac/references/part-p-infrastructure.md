@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 # PART P — INFRASTRUCTURE (Claude Opus 5.5 max + Claude Fable 5.2 max)
 
 Infrastructure mistakes are the most expensive kind: outages, data loss, security holes, surprise bills. So infra work uses two strong models in **author/reviewer** roles, and nothing touches production without a plan, a review and a human approval.
@@ -83,3 +87,7 @@ Output format: findings with severity (blocker/major/minor), evidence (file/line
 5. Rollback plan with commands.
 6. Runbook: how to operate, alerts and what to do when each fires.
 7. Cost estimate with assumptions.
+
+## P8. Drift, policy and recovery drills
+
+Run drift detection on a schedule and before promotion; compare the plan with observed state and assign an owner to reconcile it. Enforce policy-as-code on plans and manifests with reviewed, tested rules (for example OPA/Conftest); exceptions need scope, owner and expiry. Promote the same immutable artifact through dev, staging and prod while injecting environment-specific secret references at each stage; never copy secret values between environments. A DR drill records measured recovery point and recovery time against explicit RPO/RTO targets, restored dependencies, data integrity checks, and follow-up owners. [OPA policy testing](https://www.openpolicyagent.org/docs/policy-testing)

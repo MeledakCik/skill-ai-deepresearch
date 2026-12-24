@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 # PART X — SOFTWARE TESTING & QUALITY ENGINEERING
 
 Use for test strategy, writing or reviewing tests, and debugging failed or flaky tests in an existing codebase. It complements product-design screenshot checks and security-specific verification; it does not replace either one.
@@ -21,5 +25,9 @@ For a failure, separate product defect, test defect and environment/tool failure
 ## X5. Respect run scope and report evidence
 
 Use installed commands and current project documentation. Verify official docs before adding a framework or relying on version-specific behavior. Run tests only when requested or required by applicable repository/task instructions; follow the user's authorized target and do not launch production checks by implication. When running is authorized, start with the narrowest relevant command, then expand only as appropriate. Report exact commands, environment, passed/failed/skipped/flaky counts, material failures and checks not run. Never imply a test passed if it was not executed.
+
+## X6. Contracts, load and generated inputs
+
+For service boundaries, test provider behavior against its published contract and verify consumer expectations against that contract; keep wire compatibility checks in CI and exercise auth, errors and version negotiation. Load/stress tests use an isolated representative environment and explicit traffic shape, warm-up, duration and stop limits. Compare throughput, errors and p50/p95/p99 latency to a baseline; k6 is one option, not a required framework. For parsers, auth/token handling and cryptographic boundaries, use property-based generators and bounded fuzzing with deterministic seeds, minimized reproducers and invariants. Keep destructive external effects out of fuzz runs.
 
 Primary references: [Playwright best practices](https://playwright.dev/docs/best-practices) · [Playwright isolation](https://playwright.dev/docs/browser-contexts) · [Playwright retries and flaky classification](https://playwright.dev/docs/test-retries) · [Testing Library guiding principles](https://testing-library.com/docs/guiding-principles/) · [Testing Library query priorities](https://testing-library.com/docs/queries/about/)

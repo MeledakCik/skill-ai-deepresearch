@@ -44,5 +44,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | `references/part-a-research-cognition-core.md` | Research method library: laws, lifecycle, tiers, ACH, claim ledger, report shape |
 | `references/part-k-expert-field-council.md` | 14 field-specialist personas |
 | `references/part-g-natural-writing.md` | Natural writing patterns and rewrite example |
+| `references/part-c21-document-and-pdf-engineering-reference.md` | Source-to-PDF production, accessibility and exported-artifact verification |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

@@ -1,7 +1,7 @@
 ---
 name: mcp-workspace
 description: >-
-  Operates available MCP, CLI, file, browser, computer use and phone use tools for authorized tasks. Use to choose the right surface, inspect a Windows window or Android screen, act on a specific control and verify the result.
+  Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state. Hermes profile setup belongs to hermes-agent; application feature coding belongs to its domain skill.
 license: MIT
 metadata:
   author: kasyaf-anugrah

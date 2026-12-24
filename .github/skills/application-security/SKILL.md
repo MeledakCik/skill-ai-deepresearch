@@ -39,5 +39,8 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-v-application-security.md` | Threat model, review and verify application security in web and API code |
+| `references/part-c16-networking-and-edge-reference.md` | DNS, TLS, proxy/CDN and edge behavior within the owning domain skill |
+| `references/part-c17-cross-skill-playbooks.md` | Cross-skill handoffs for feature releases, security reviews and research papers |
+| `references/part-c20-privacy-compliance-and-licensing-referen.md` | Privacy data flows, retention/deletion and dependency licensing |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

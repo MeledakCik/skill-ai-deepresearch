@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 # PART F — WEB & DESIGN DEEP MODULE
 
 **Transform.** When a supplied screenshot or mockup defines the UI to reproduce or adapt, start at U5. Use the pictured state as the source baseline. If the image is only mood or art direction for an original design, use Full and follow the brief about what to borrow.
@@ -263,6 +267,11 @@ If an original bitmap is necessary, generate one isolated element and compose it
 - Motion respects `prefers-reduced-motion`; nothing flashes >3 times/second.
 - Check text resizing to 200%. For horizontal writing, test reflow at 320 CSS px. Keep two-dimensional content that needs both axes, such as a wide comparison table, within its own scrollable region. [W3C reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - Test: keyboard-only run, screen reader spot check (NVDA/VoiceOver), automated axe/Lighthouse (automation catches only part of the issues; manual checks are required).
+- Name the conformance target and scope. Use WCAG 2.2 AA as the usual product baseline when applicable; AAA is a set of additional criteria to select where user needs justify it, not a blanket claim. Check 2.2 additions such as focus not obscured, target size, dragging alternatives and redundant entry when those interactions exist. A screen-reader smoke check must include landmark/heading navigation, field name/error association, status announcements and focus after dialogs or route changes. [WCAG 2.2 Recommendation](https://www.w3.org/TR/WCAG22/)
+
+### F6.1 Localization and language behavior
+
+Set the document language and language changes correctly. Keep strings outside layout assumptions; test long translations, plural/select rules, bidirectional text and mixed-direction identifiers. Format date, time, number, currency and measurement using the intended locale rather than string concatenation. Preserve keyboard input and expected reading order in RTL layouts. Test a representative screen at the largest supported text scale with translated labels, validation messages and dynamic status text; do not treat translation completeness as accessibility conformance.
 
 ## F7. Web Performance (Measured, Not Claimed)
 
@@ -280,6 +289,8 @@ If an original bitmap is necessary, generate one isolated element and compose it
 | Caching | Immutable hashed assets with long cache; HTML short cache; CDN edge |
 
 Measure with field data (CrUX / RUM) when available, lab data (Lighthouse, WebPageTest) otherwise. Report the numbers, device class and network profile.
+
+Keep LCP, INP and CLS measured at the 75th percentile; name the source, population, device and time window. Do not combine lab scores with field thresholds. Use container queries when component layout depends on its available slot rather than the viewport; test nested and narrow slots, zoom/reflow, and fallback behavior. [Core Web Vitals](https://web.dev/articles/vitals) · [CSS container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries)
 
 ## F8. Motion With Purpose
 

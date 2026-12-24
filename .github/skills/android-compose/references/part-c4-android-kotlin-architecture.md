@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 ## C4. Android & Kotlin Architecture (`javiercamarenatriguero/android-skills`)
 
 1. **android-modularization:** `:app` (entry + DI), `:feature:*` (MVI ViewModel), `:component:*` (use cases/repos/data), `:common:*` (design system/nav keys). Features never depend on features.
@@ -12,3 +16,9 @@
 10. **android-permissions-editor:** `Unrequested` / `Granted` / `DeniedShouldShowRationale` / `PermanentlyDenied` → Compose rationale + MVI events.
 11. **unit tests + paparazzi:** MockK + Turbine + `runTest(StandardTestDispatcher)`, GIVEN/WHEN/THEN; Paparazzi snapshots (light/dark, font scales, device sizes) without emulator.
 12. **github-action + review-owasp-security:** cached Gradle matrix; OWASP MASVS pass (Keystore storage, TLS pinning, biometrics, deep links, zero hardcoded secrets).
+
+### C4.1 Offline-first state and release performance
+
+For a feature that must work offline, define the local database as the immediate read source, a durable queue for pending writes, retry/backoff and conflict ownership. Specify which fields are server-authoritative, how deletes/tombstones sync, and what the UI shows while stale or unsynced. Test process death, duplicate replay, partial sync and conflict resolution with synthetic data. Room/SQLite is a persistence choice, not a conflict policy. [Android offline-first guide](https://developer.android.com/topic/architecture/data-layer/offline-first)
+
+Use Baseline Profiles and Macrobenchmark on critical user journeys when startup or interaction jank is material. Capture profiles from a non-obfuscated build, then verify a minified release build with R8 and inspect mapping/keep rules for reflection, serialization and JNI. Exercise the actual APK/AAB, signing and install/update paths. Obfuscation is not encryption; do not ship secrets in the binary. [Baseline Profiles](https://developer.android.com/topic/performance/baselineprofiles/overview) · [Android app optimization](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization)

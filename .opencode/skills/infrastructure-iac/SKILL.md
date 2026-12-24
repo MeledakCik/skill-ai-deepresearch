@@ -44,5 +44,7 @@ Full checklist: `references/part-n-pre-delivery-error-handling.md` (open only fo
 | `references/part-p-infrastructure.md` | Infrastructure details, reviewer checklist, error handling |
 | `references/part-n-pre-delivery-error-handling.md` | Pre-delivery error handling (full) |
 | `references/part-h-token-economy.md` | Token economy, caching, model-class profiles (H9) |
+| `references/part-c16-networking-and-edge-reference.md` | DNS, TLS, proxy/CDN and edge behavior within the owning domain skill |
+| `references/part-c17-cross-skill-playbooks.md` | Cross-skill handoffs for feature releases, security reviews and research papers |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 ## C5. Full-Stack, 60fps Motion & Distributed Back-End
 
 - **Full-stack (Next.js / React / Tauri 2 Rust / .NET):** strict TS (0 `any`), clean server/client boundaries, streaming Suspense, zero-copy Rust serde IPC or .NET `Span<T>`/`ValueTask`/`ArrayPool<T>`; precompute `Map`/`Set`; batch DOM/canvas writes per `rAF`; roofline check before optimizing. Verify framework versions against current docs before using version-specific APIs.

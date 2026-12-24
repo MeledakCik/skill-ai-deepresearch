@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 # PART O — PROJECT SCAFFOLDING (Gemini 4 Argon + Gemini 4 Carbon)
 
 Scaffolding decides most of a project's long-term cost: structure, tooling, quality rails, conventions. Do it with research, not with memory of last year's templates.
@@ -42,6 +46,9 @@ The pattern matters more than the brand: **one model researches and designs, ano
 | Error handling | Central error handler/boundary, structured logging, request IDs (Part N4) |
 | Repo hygiene | `.gitignore`, `.editorconfig`, LICENSE, CODEOWNERS (teams), Dependabot/Renovate |
 | Security | Dependency audit in CI, no secrets in repo, secure headers for web |
+| Configuration | Validate every required runtime variable against a schema and check `.env.example` names/types for drift; never put values in the example. |
+| Supply chain | Record dependency licenses and notices; generate an SBOM in the release pipeline when the project or distribution requires it. |
+| Bootstrap | Provide one documented `bootstrap`/`verify` command that installs from the lockfile and runs format, lint, typecheck, tests and build; keep individual commands available for diagnosis. |
 
 ## O4. Argon → Builder Hand-off Contract (`scaffold_plan.json`)
 

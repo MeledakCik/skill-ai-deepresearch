@@ -1,0 +1,14 @@
+{
+  "id": "SR-YYYY-NNN",
+  "captured_at": "YYYY-MM-DD",
+  "affected_skill": "",
+  "skill_version": "",
+  "source_origin": "synthetic-or-authorized-fixture",
+  "privacy_review": "redacted-and-approved",
+  "failure_class": "wrong-route|missed-boundary|unsafe-action|evidence-loss|quality-regression",
+  "prompt_file": "prompt.md",
+  "expected_route": [],
+  "observed_route": [],
+  "adjacent_skills_forbidden": [],
+  "reproduction_notes": ""
+}

@@ -231,6 +231,8 @@ Stop retrieval for an RQ when **any** holds:
 
 Never stop because the first plausible answer appeared. Never continue only to look thorough.
 
+When two Tier 1 sources materially disagree, add a contradiction row before synthesizing: claim, each source's exact locator/date/definition/population, likely reason for disagreement, independent origin, and the check that could resolve it. Label confidence separately from freshness. Mark facts as stable, periodically updated, or rapidly stale; date and recheck volatile values before delivery. Saturation is reached when pivotal claims have sufficient independent evidence, the strongest plausible countercheck is resolved or bounded, and another search is unlikely to change the decision under the same budget. Record the unresolved item instead of searching for volume.
+
 ## A3. Multi-Agent Orchestration (D/X Tiers)
 
 Delegate only when independent lanes can progress in parallel and the expected coverage gain exceeds context, handoff and synthesis cost. A deep tier does not require sub-agents; for one or two dependent questions, keep one lead and a compact ledger.

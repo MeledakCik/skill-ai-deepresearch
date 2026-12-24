@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 # PART W — RESEARCH DATA ANALYSIS AND STATISTICS
 
 Use when a research or decision question requires inspecting a dataset, reproducing quantitative claims, comparing estimates or assessing statistical evidence. This skill supports method selection and reproducible analysis. Use a spreadsheet skill for workbook formatting and ordinary spreadsheet editing. Use academic-writing for thesis structure and prose.
@@ -21,5 +25,9 @@ When combining studies, compare their population, intervention or exposure, comp
 ## W4. Make the result reproducible
 
 Keep a runnable analysis script or notebook with the input identity, transformations, method, assumptions, software and relevant package versions, random seed when applicable, and a clear run command. Verify key totals with an independent calculation or invariant. Report sample size, missingness, exclusions, estimate, interval and limitations alongside charts. Do not write illustrative or synthetic values as if they came from the supplied data. Do not send private or identifying data to an external service without the user's authorization.
+
+## W5. Design an A/B experiment
+
+Before assignment, define the primary estimand, eligible population, randomization unit, baseline rate/variance, smallest effect worth detecting (MDE), type-I error, target power, allocation and planned duration. Calculate sample size from those assumptions with an appropriate test; account for clustering, repeated looks, attrition and planned multiple outcomes where relevant. Predefine guardrails and stopping rules. Do not stop when a p-value first crosses a threshold or present an underpowered null as evidence of no effect. Report intention-to-treat effect, confidence interval, sample size, exclusions and deviations. For non-randomized comparisons, label the result observational and address confounding/selection instead of calling it an experiment.
 
 Primary methods: [ASA p-value statement](https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf) · [Cochrane data analysis and meta-analysis](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10) · [Cochrane risk of bias](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08)

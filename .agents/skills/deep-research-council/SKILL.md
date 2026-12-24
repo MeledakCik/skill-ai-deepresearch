@@ -55,5 +55,6 @@ Full checklist: `references/part-n-pre-delivery-error-handling.md` (open only fo
 | `references/part-n-pre-delivery-error-handling.md` | Pre-delivery error handling (full) |
 | `references/part-h-token-economy.md` | Token economy, caching, model-class profiles (H9) |
 | `references/part-y-researching-cross-platform-product-migra.md` | Research and plan migrations across web, mobile, desktop and macOS platforms |
+| `references/part-c17-cross-skill-playbooks.md` | Cross-skill handoffs for feature releases, security reviews and research papers |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

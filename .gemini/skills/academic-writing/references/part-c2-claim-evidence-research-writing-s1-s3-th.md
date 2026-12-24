@@ -15,4 +15,6 @@
   - Bab III: formal methodology (DSR, CRISP-DM, NDLC, RUP), math, power/effect size, $O(n)$ bounds.
   - Bab IV: black-box + white-box testing (cyclomatic $V(G)=E-N+2P$), p50/p95/p99 with causal explanation, ablation.
   - Bab V: numbered answers to each RQ.
+  - For a systematic/scoping review, preserve the protocol and PRISMA screening flow: databases and dates, deduplication, title/abstract and full-text decisions, exclusion reasons, and included-study set. Never invent counts; reconcile the flow to the screened records. [PRISMA 2020](https://www.prisma-statement.org/prisma-2020)
+  - In results, report effect estimates and confidence intervals with p-values, sample sizes and analysis population. Explain multiplicity adjustments and distinguish planned from exploratory tests. Paraphrase against the cited primary passage, preserve qualifiers and scope, then compare the draft with the source for meaning and attribution; quotation is preferable when exact wording matters.
   - Lab report: Times New Roman 12 pt; margins top/left 4 cm, bottom/right 3 cm; correct cover year; legible enlarged screenshots.

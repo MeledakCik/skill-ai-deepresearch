@@ -1,23 +1,32 @@
 # Copilot instructions
 
-This project ships focused skills. Load only the one that matches the task, and inside it open only the reference file you need:
+This project ships focused skills. Load only the one that matches the task, and inside it open only the reference file you need. Add a new skill only for a recurring outcome with a distinct positive and negative trigger; keep stack/version/tool detail in on-demand references. When more than 40% of the trigger or workflow overlaps an existing skill, merge it into that skill's references and add a negative-routing regression case instead of duplicating it.
 
 - `skills/deep-research-council/SKILL.md`: Runs a rigorous, budget-aware research process and writes cited, calibrated reports.
 - `skills/platform-migration/SKILL.md`: Researches and plans migrations of existing products between web, Android, iOS, desktop and macOS.
 - `skills/research-data-analysis/SKILL.md`: Analyzes datasets and quantitative evidence reproducibly, including data quality, uncertainty, study design and sensitivity checks.
-- `skills/web-ui-design/SKILL.md`: Designs product UIs and adapts supplied screenshots across mobile and desktop.
+- `skills/web-ui-design/SKILL.md`: Designs page-level product UIs and adapts supplied screenshots across mobile and desktop.
 - `skills/ui-component-motion/SKILL.md`: Builds custom interactive web components and purposeful UI animations around a product workflow.
 - `skills/natural-writing/SKILL.md`: Drafts or rewrites prose so it reads like a skilled human instead of an AI.
 - `skills/academic-writing/SKILL.md`: Guides academic writing for skripsi, tesis and disertasi (S1-S3, Bab I-V), journal papers, research proposals and lab reports, with claim-evidence mapping and verified citations.
 - `skills/project-scaffolding/SKILL.md`: Sets up new software projects: stack research with versions verified from official registries, architecture decision records, repo structure, quality rails and one working vertical slice.
 - `skills/infrastructure-iac/SKILL.md`: Plans, writes and reviews cloud infrastructure and delivery pipelines (Terraform or OpenTofu, Kubernetes, CI/CD, observability, backups and DR) using an author/reviewer workflow with human approval before any production change.
+- `skills/database-and-storage/SKILL.md`: Designs application data models, queries, indexes, migrations, caches and verified restore paths.
+- `skills/api-backend-architecture/SKILL.md`: Designs API contracts and backend runtime behavior, including pagination, idempotency, rate limits, retries and service evolution.
+- `skills/debugging-and-observability/SKILL.md`: Finds runtime root causes with hypotheses, logs, metrics, traces and profiling.
+- `skills/ai-llm-engineering/SKILL.md`: Builds and evaluates LLM-backed product features, including prompt regression, RAG, structured output and model routing.
+- `skills/release-engineering/SKILL.md`: Prepares, verifies and documents software releases across artifacts and platforms.
+- `skills/performance-and-cost-engineering/SKILL.md`: Measures and improves runtime performance and unit economics across clients, services and edge caches.
+- `skills/incident-response-and-forensics/SKILL.md`: Preserves evidence and guides authorized containment, eradication and recovery after suspected compromise.
+- `skills/technical-docs-and-adr/SKILL.md`: Creates and maintains engineering ADRs, RFCs, architecture diagrams, runbooks and onboarding docs.
+- `skills/product-discovery-and-specs/SKILL.md`: Turns an uncertain product request into a scoped PRD, measurable outcome and testable acceptance criteria.
 - `skills/android-compose/SKILL.md`: Builds and reviews Android apps with Kotlin and Jetpack Compose: modularization, MVI, Navigation 3, coroutines, Koin, Gradle convention plugins, tests and OWASP MASVS security.
-- `skills/skill-security-audit/SKILL.md`: Audits AI agent skills, plugins and scripts for security risks (remote code execution, reading secrets, unsafe shell, path traversal, unverified downloads) and gives a scored report, plus safe secret-handling patterns.
+- `skills/skill-security-audit/SKILL.md`: Audits AI agent skills, plugins and scripts for remote execution, secret access, unsafe shell, path traversal and unverified downloads, with a scored report.
 - `skills/application-security/SKILL.md`: Threat-models and reviews security in user-owned web applications and APIs.
 - `skills/software-testing/SKILL.md`: Plans, writes, reviews and debugs tests for existing software across unit, integration, API and browser layers.
 - `skills/ai-video-production/SKILL.md`: Plans AI-generated videos for tools such as Dreamina/Seedance, Veo, Sora, Kling and Runway: brief, reference board, shot list, prompt anatomy, iteration budget, editing plan and rights checks.
 - `skills/token-efficiency/SKILL.md`: Reduces token use in agent, chat and research workflows while retaining evidence and checks.
-- `skills/mcp-workspace/SKILL.md`: Operates available MCP, CLI, file, browser, computer use and phone use tools for authorized tasks.
+- `skills/mcp-workspace/SKILL.md`: Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks.
 - `skills/codebase-memory/SKILL.md`: Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree.
 - `skills/hermes-agent/SKILL.md`: Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections.
-- `skills/usage-limit-recovery/SKILL.md`: Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier usage limits approach or a host reports quota exhaustion.
+- `skills/usage-limit-recovery/SKILL.md`: Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier limits approach or a host reports quota exhaustion.

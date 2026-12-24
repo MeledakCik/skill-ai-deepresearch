@@ -30,6 +30,14 @@ Repeated large inputs can dominate an agent loop. Use the host's reported usage 
 - **Lazy skill loading** (C1): frontmatter idle, body on demand, references only when needed. Keep `SKILL.md` lean and move rarely used detail to `references/*.md`.
 - Select the tools needed for the task when the host allows it. Keep the schema set and order stable across related calls. Change capabilities when the work requires it.
 
+| Situation | Active-session compression | Durable checkpoint |
+|:---|:---|:---|
+| Same task continues and the needed evidence is still in the current session | Keep goal, constraints, decisions, citations/file locators and next check; drop repeated background | Not required unless the task is long-running or the host warns of a cutoff |
+| New chat, likely session cutoff, weekly quota exhaustion, multi-day task or an uncertain write | Compression alone cannot preserve state reliably | Save verified result, evidence, pending work, uncertain side effects and one next action; reconcile state before replay |
+| Project fact that should survive unrelated tasks | Do not carry it in every prompt | Use source-anchored `codebase-memory`; do not put a temporary task plan there |
+
+Use `usage-limit-recovery` when a warning or expected interruption makes persistence necessary. Use `token-efficiency` for compacting a still-active task. Use `codebase-memory` for durable repository facts. These routes are distinct even when one task needs more than one.
+
 ## H3. Prompt Caching (Provider Features, ⚠ verify current pricing)
 
 - Anthropic: explicit cache breakpoints (`cache_control`); cached reads are billed at a small fraction of normal input price, cache writes at a premium; short TTL by default with a longer option.

@@ -1,7 +1,7 @@
 ---
 name: web-ui-design
 description: >-
-  Designs product UIs and adapts supplied screenshots across mobile and desktop. Use for screenshot-to-UI work, visual research, typography, grids, themes, component states, charts, usability and web performance.
+  Designs page-level product UIs and adapts supplied screenshots across mobile and desktop. Use for layout, visual direction, typography, grids, themes and page usability. Not for implementing custom component behavior or animation; use ui-component-motion.
 license: MIT
 metadata:
   author: kasyaf-anugrah

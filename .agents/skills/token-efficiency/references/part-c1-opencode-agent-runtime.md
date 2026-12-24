@@ -1,3 +1,7 @@
+---
+last_verified: 2026-12-24
+---
+
 ## C1. OpenCode / Agent Runtime (`opencode.ai/docs`)
 
 - **3-level lazy discovery:**

@@ -1,7 +1,7 @@
 ---
 name: token-efficiency
 description: >-
-  Reduces token use in agent, chat and research workflows while retaining evidence and checks. Use to audit expensive sessions, compact research notes or optimize prompts and tool output.
+  Reduces token use in agent, chat and research workflows while retaining evidence and checks. Use for active-session compression and prompt/tool-output efficiency. Quota exhaustion needs usage-limit-recovery; durable repository facts need codebase-memory.
 license: MIT
 metadata:
   author: kasyaf-anugrah

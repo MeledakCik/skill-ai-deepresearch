@@ -39,5 +39,7 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-x-software-testing-quality-engineering.md` | Plan, write, review and debug software tests and flaky-test behavior |
+| `references/part-c18-refactoring-and-legacy-code-reference.md` | Behavior-preserving refactors, characterization tests and safe codemods |
+| `references/part-c21-document-and-pdf-engineering-reference.md` | Source-to-PDF production, accessibility and exported-artifact verification |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

@@ -5,7 +5,7 @@ Skill agent AI untuk **riset mendalam setingkat peneliti senior**, dilengkapi de
 | | |
 |:---|:---|
 | **Versi** | 17.35.0 |
-| **Format** | 19 skill fokus di `skills/`, dibangun oleh `scripts/sync.py` untuk format Agent Skills |
+| **Format** | 28 skill fokus di `skills/`, dibangun dari satu sumber oleh `scripts/sync.py` untuk format Agent Skills |
 | **Kompatibel** | Claude Code, Claude.ai, OpenAI Codex, ChatGPT, Gemini CLI, Gemini app, GitHub Copilot, OpenCode, Hermes Agent (paket skill), Cursor, Windsurf, Cline, Roo Code, DeepSeek, API LLM apa pun |
 | **Lisensi** | MIT |
 | **Penulis** | kasyaf-anugrah |
@@ -28,6 +28,15 @@ Pilih skill berdasarkan hasil yang ingin dibuat. Panduan inti cukup untuk memula
 | `natural-writing` | Tulisan natural, membuang gaya "AI banget" |
 | `academic-writing` | Skripsi/tesis/disertasi (Bab I–V), paper, proposal |
 | `project-scaffolding` | Memulai proyek/repo baru dengan versi terverifikasi dan quality rails |
+| `database-and-storage` | Model data, query, indeks, migrasi, cache dan restore yang terverifikasi |
+| `api-backend-architecture` | Kontrak API, pagination, idempotency, rate limits dan evolusi layanan |
+| `debugging-and-observability` | Diagnosis akar masalah runtime dengan log, metrik, trace dan profiling |
+| `ai-llm-engineering` | Evaluasi fitur LLM, RAG, structured output dan model routing |
+| `release-engineering` | Verifikasi artefak, versi, changelog, rollout dan kesiapan rollback |
+| `performance-and-cost-engineering` | Pengukuran bottleneck runtime, latency ekor dan biaya per unit |
+| `incident-response-and-forensics` | Preservasi bukti, containment, analisis aman dan recovery insiden |
+| `technical-docs-and-adr` | ADR, RFC, diagram arsitektur, runbook dan dokumentasi teknis |
+| `product-discovery-and-specs` | PRD ringkas, pemotongan scope, metrik dan kriteria penerimaan |
 | `infrastructure-iac` | Terraform, Kubernetes, CI/CD, DR, dengan persetujuan manusia sebelum ke production |
 | `android-compose` | Android, Kotlin, Jetpack Compose |
 | `skill-security-audit` | Audit keamanan skill, plugin, dan skrip |

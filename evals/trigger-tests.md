@@ -3,6 +3,8 @@
 Use these to check that the right skill activates (and that none activates when it should not).
 Run each prompt in a fresh chat and note which skill loaded. Target: >= 9 of 10 correct per skill.
 
+The machine-readable positive/negative overlap cases and paired end-to-end plans are in [`skill-routing/`](skill-routing/README.md). Its CI check validates corpus structure and distribution wiring; model behavior still needs a reviewed harness run.
+
 | Prompt | Expected skill |
 |:---|:---|
 | deep research: dampak QRIS terhadap UMKM di Jawa Barat 2024-2026 | deep-research-council |

@@ -31,7 +31,9 @@ jobs:
           git diff --exit-code
           python scripts/test_distribution.py
           python evals/agent-capabilities/score_results.py --validate-cases
+          python -m unittest discover -s evals -p 'test_*.py' -v
           python -m unittest discover -s evals/agent-capabilities -p 'test_*.py' -v
+          python -m unittest discover -s evals/deep-research/scripts -p 'test_*.py' -v
 
   browser-fixture:
     name: Playwright browser fixture contract
