@@ -140,7 +140,7 @@ Kalibrasi reviewer, pisahkan holdout dari data development, dan laporkan asumsi 
 
 **Materi:** job berulang, positive/negative trigger, pemeriksaan overlap, core vs reference, kasus routing dekat, development/holdout split, perbandingan base vs skill, rubrik deterministik dan reviewer, token/waktu, regresi.
 
-**Lab:** ikuti [skill authoring and evaluation lab](skill-development-evaluation-lab.md). Buat satu skill untuk fixture bisnis sintetis, tulis kasus positif, near-miss dan refusal, lalu bandingkan run dasar dengan run yang memuat skill pada setting tetap.
+**Lab:** ikuti [skill authoring and evaluation lab](skill-development-evaluation-lab.md). Buat satu skill untuk fixture bisnis sintetis, tulis kasus positif, near-miss dan refusal, lalu bandingkan run dasar dengan run yang memuat skill pada setting tetap. Jalankan [routing holdout terpisah](../../evals/skill-routing/README.md#live-model-routing-against-a-separate-holdout) hanya setelah instruksi dibekukan; buat holdout baru untuk klaim independen berikutnya.
 
 **Bukti lulus:** expected route dan state akhir ditetapkan sebelumnya; holdout tak dipakai untuk menyunting instruksi; kasus yang gagal menjadi regresi; laporan menyebut denominator dan hasil tidak mengklaim peningkatan yang tidak terlihat.
 

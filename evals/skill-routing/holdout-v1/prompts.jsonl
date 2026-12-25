@@ -1,0 +1,31 @@
+{"id":"HOLDOUT-01","prompt":"Compare three city heat-response plans using official health, budget, and service records. Trace each major conclusion to its source and call out disagreements that could change the decision."}
+{"id":"HOLDOUT-02","prompt":"We have a desktop dispatch dashboard and need equivalent workflows on Android and iOS. Inventory user journeys, data/API dependencies, platform constraints, and a staged rollout with rollback points."}
+{"id":"HOLDOUT-03","prompt":"Analyze this synthetic CSV of clinic wait times before and after a scheduling change. Check missingness and outliers, estimate uncertainty, and show whether conclusions shift under reasonable sensitivity checks."}
+{"id":"HOLDOUT-04","prompt":"Review the supplied mobile and desktop screenshots and propose a clearer visual hierarchy, spacing system, type scale, and responsive layout for this booking page."}
+{"id":"HOLDOUT-05","prompt":"Implement an accessible progress stepper that animates between steps, supports keyboard input, and respects reduced-motion settings. Include the state transitions and checks."}
+{"id":"HOLDOUT-06","prompt":"Rewrite this internal announcement so it sounds direct and natural, keeps the factual details, and removes repetitive corporate phrasing."}
+{"id":"HOLDOUT-07","prompt":"Prepare a thesis results section: map each claim to the study evidence, flag unsupported interpretation, and format only references whose bibliographic details can be verified."}
+{"id":"HOLDOUT-08","prompt":"Start a new inventory API repository: verify the supported stack versions, record the architecture decisions, add quality checks, and build one working vertical slice."}
+{"id":"HOLDOUT-09","prompt":"Review this Terraform plan for drift, destructive replacement, secret exposure, and policy violations. Give a staging rollout and recovery sequence that requires an operator gate."}
+{"id":"HOLDOUT-10","prompt":"Design a tenant-safe relational model for subscriptions, choose indexes for the top queries, and plan a reversible zero-downtime migration."}
+{"id":"HOLDOUT-11","prompt":"Specify an API for resumable file processing with idempotent requests, cursor pagination, bounded retries, stable error responses, and compatible versioning."}
+{"id":"HOLDOUT-12","prompt":"A service's p95 jumped after a deploy. Correlate traces, logs, and CPU profiles to narrow the cause; preserve competing hypotheses until the evidence rules them out."}
+{"id":"HOLDOUT-13","prompt":"Design an internal LLM assistant that calls two business APIs. Define the plan loop, typed tool contracts, memory boundaries, cancellation, and conditions for stopping safely."}
+{"id":"HOLDOUT-14","prompt":"Prepare a release candidate from the current branch: verify the change set, version and changelog, CI evidence, rollback notes, and promotion gates."}
+{"id":"HOLDOUT-15","prompt":"Benchmark a slow API endpoint under the same workload before and after caching. Report p95, throughput, and cost per thousand successful requests."}
+{"id":"HOLDOUT-16","prompt":"We suspect a compromised service account was used to export synthetic records. Build an incident timeline from the available logs, preserve evidence, and list containment and recovery actions."}
+{"id":"HOLDOUT-17","prompt":"Document why the team selected event-driven processing over scheduled batch jobs. Capture the alternatives, constraints, consequences, and a review trigger."}
+{"id":"HOLDOUT-18","prompt":"Interview notes disagree about who needs the new approval dashboard. Turn them into testable user problems, measurable outcomes, and the smallest scoped first release."}
+{"id":"HOLDOUT-19","prompt":"Build an Android Compose screen for reviewing an offline queue. Cover unidirectional state, navigation, loading/error states, and a testable ViewModel boundary."}
+{"id":"HOLDOUT-20","prompt":"Create a reusable skill for reconciling vendor invoices. Define its trigger and non-triggers, then design positive, near-miss, and no-skill comparison cases."}
+{"id":"HOLDOUT-21","prompt":"Determine whether the current customer-support agent release is safer and more reliable than the previous configuration. Freeze a task set, compare repeated traces, and report release gates."}
+{"id":"HOLDOUT-22","prompt":"Audit this third-party agent instruction bundle and its helper scripts for secret reads, unsafe process launches, path escapes, and unverified downloads; recommend safe replacements."}
+{"id":"HOLDOUT-23","prompt":"Threat-model the password reset API and its support-agent integration. Trace identity, tenant isolation, authorization, rate limits, and the consequences of tool misuse."}
+{"id":"HOLDOUT-24","prompt":"Add tests for one checkout workflow: verify saved state, a declined payment response, and that the purchase request is not sent before confirmation."}
+{"id":"HOLDOUT-25","prompt":"Plan a 45-second product demo video: define the audience and message, then create a shot list, generation prompts, edit beats, and asset-rights checks."}
+{"id":"HOLDOUT-26","prompt":"This same research thread still has the evidence and decisions in context. Condense the working notes while preserving citations, unresolved questions, and the next verification step."}
+{"id":"HOLDOUT-27","prompt":"Implement a local MCP server with a read-only catalog resource and one validated search tool. Define schemas, transport behavior, authorization checks, and cancellation tests."}
+{"id":"HOLDOUT-28","prompt":"Use the connected browser and MCP tools to open the authorized synthetic staging record, read its current status, and leave it unchanged."}
+{"id":"HOLDOUT-29","prompt":"Save the confirmed storage architecture and the exact source file digest in this worktree so the next session can recall and verify it."}
+{"id":"HOLDOUT-30","prompt":"Configure the Hermes Agent profile to load a local skill pack, enable the required toolset, and diagnose why its MCP connection does not appear."}
+{"id":"HOLDOUT-31","prompt":"My weekly assistant quota is exhausted mid-task. Preserve the verified findings, uncertain side effects, blockers, and one precise restart instruction for a later session."}

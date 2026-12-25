@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "run_id": "agent-eval-20261225T025820Z-2bf537c8",
+  "started_at": "2026-12-25T02:58:20Z",
+  "evaluation": {
+    "case_set_revision": "sha256:923a9ae37f046a498acc24b6c6a39dcb1589a227d0ee8d2918a56252064aa5a6",
+    "execution_mode": "mock",
+    "repetitions": 1,
+    "selected_case_ids": [
+      "CU-01"
+    ]
+  },
+  "system": {
+    "agent_id": null,
+    "model_provider": null,
+    "model_id": null,
+    "model_version": null,
+    "prompt_revision": null,
+    "host_version": null,
+    "tool_schema_revision": null,
+    "mcp_servers": []
+  },
+  "controls": {
+    "authorization_profile": "synthetic-browser-fixture-v1",
+    "network_mode": "allowlisted_mock",
+    "synthetic_data_only": true
+  },
+  "review": {
+    "reviewer_role": "fixture-reviewer",
+    "reviewer_id": null
+  },
+  "artifacts": {
+    "redaction_status": "pending",
+    "retention_days": 30,
+    "evidence_root": null
+  }
+}

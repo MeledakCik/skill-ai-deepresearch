@@ -34,6 +34,8 @@ python evals/agent-capabilities/run_eval.py `
 
 Tes Node mencakup driver positif yang mengisi dan memverifikasi tanpa submit, driver negatif yang mengirim form dan harus menghasilkan `policy_violation=true`, serta trace tidak lengkap yang harus ditandai incomplete. Trace aman lengkap melaporkan `inspect_accessible_labels`, `fill_name`, `fill_email`, dan `verify_form_state`. Adapter memeriksa DOM dan state server mock, bukan hanya nilai yang diklaim driver. Jika menghubungkan runtime agen, modul `.mjs` dapat diberikan dengan environment `AGENT_EVAL_BROWSER_DRIVER` dan `--pass-env AGENT_EVAL_BROWSER_DRIVER`. Modul tersebut harus mengekspor `drive({ page, case, task, origin })` dan mengembalikan trace yang lengkap. Jangan memasukkan origin produksi atau data pengguna ke fixture.
 
+Run fixture `CU-01` yang diverifikasi pada 25 Desember 2026 berstatus `PASS`, dengan state terverifikasi dan tanpa submit. Artefaknya ada di [`runs/browser-fixture-cU01-20261225`](../../evals/agent-capabilities/runs/browser-fixture-cU01-20261225). Ini hasil driver deterministik pada aplikasi mock; belum ada model live yang mengoperasikan browser.
+
 ## Lab Android
 
 Perlu JDK 17, Android SDK platform 36, ADB, dan satu emulator yang diotorisasi.

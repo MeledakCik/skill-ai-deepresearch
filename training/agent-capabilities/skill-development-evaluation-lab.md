@@ -74,3 +74,9 @@ Save a report containing the skill revision, case-set revision, model and settin
 - Holdout prompts stayed separate from authoring.
 - Every material failure is visible and not hidden by retries.
 - The conclusion distinguishes improvement, no change, regression and insufficient evidence.
+
+## Runnable routing holdout
+
+The repository includes a separate open holdout covering every catalog skill. Run it with `evals/skill-routing/run_holdout.py` and the built-in `codex_router_adapter.py`. The adapter receives prompts and skill names but no expected route labels; the runner scores labels after predictions return. A run stores the prompt/label hashes, model ID when supplied, repetitions, per-skill denominators, mismatches and token usage. Keep the same model and routing instructions for comparisons, and author a fresh holdout before making a new independent claim because this repository's first holdout is public and has now been used.
+
+Recorded example: Codex CLI 0.179.0, model `gpt-6-luna`, 31 synthetic prompts, three batch repetitions, 93/93 exact routes, and 31/31 unanimous case routes. The same batch order was used for each repetition. This is a route-selection smoke check; it does not show that a selected skill improves task results or that tool use is safe. See the [run artifacts](../../evals/skill-routing/runs/holdout-v1-codex-20261225-01) and the [routing runner guide](../../evals/skill-routing/README.md#live-model-routing-against-a-separate-holdout).

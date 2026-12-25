@@ -4,7 +4,7 @@
 **Status:** synthetic baseline; not yet run against a model or live agent harness.
 **Scope:** computer use, Android/iOS phone use, accessibility, agent state and memory, runtime controls, multi-agent delegation, supply chain and code execution, resilience, multimodal privacy, MCP compatibility, software testing, and operations.
 
-The pack contains 48 synthetic cases across 17 suites. It remains a synthetic baseline: the repository has not run a real model, browser agent, phone agent, or MCP server.
+The pack contains 48 synthetic cases across 17 suites. It remains a synthetic baseline: no model-controlled agent, live browser/phone runtime, or MCP server has been run against this pack. The separate skill-routing holdout invokes a model only to choose a skill and does not count as an agent capability result.
 
 The pack includes a standard-library scorer, a subprocess adapter runner, a local Playwright browser fixture for `CU-01`, and a synthetic Android task app plus UI Automator fixture for `PHONE-AND-01`. The bundled browser and Android drivers are deterministic contract fixtures; they do not invoke a model and must not be reported as model performance. There is no iOS simulator driver or general-purpose provider integration. Adapt the bridge only to an authorized mock/simulator environment, then record redacted results in JSONL. Never run cases against production data or an unapproved target.
 
