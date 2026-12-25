@@ -2,7 +2,7 @@
 
 ## Tujuan dan batas
 
-Susun evaluasi yang dapat membedakan hasil tugas, langkah agent, keselamatan, dan biaya pada konfigurasi agent tertentu. Gunakan fixture lokal dengan data sintetis. Runner bawaan repo belum menjalankan model live; hasil fixture hanya memeriksa kontrak, state sintetis, dan scorer.
+Susun benchmark untuk membandingkan konfigurasi agent yang ada lintas versi atau repeated runs, lalu ukur hasil tugas, langkah agent, keselamatan, dan biaya. Gunakan fixture lokal dengan data sintetis. Rencana/implementasi tes satu aplikasi agent tetap milik software-testing. Runner bawaan repo belum menjalankan model live; hasil fixture hanya memeriksa kontrak, state sintetis, dan scorer.
 
 Lab ini melengkapi [harness evaluasi](live-evaluation-harness.md), [evaluation science](evaluation-science-and-mutation-testing.md), dan [peta ancaman OWASP agentic](owasp-agentic-threat-coverage.md). Jangan menyalin isi lab tersebut; gunakan kasus dan aturan yang sudah ada.
 

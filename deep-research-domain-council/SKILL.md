@@ -687,7 +687,7 @@ The MCP architecture defines separate host, client and server roles, with protoc
 
 ## C24. Agent Evaluation and Observability
 
-Use this reference to design or review a repeatable evaluation and evidence system for an existing LLM agent. Application and integration test implementation belongs to `software-testing`; evaluating skill trigger quality belongs to `skill-development-and-evaluation`; ordinary runtime incident diagnosis belongs to `debugging-and-observability`.
+Use this reference to design or review a benchmark and observability program for existing LLM agent configurations across task sets, versions or repeated runs. A one-off test matrix or application/integration test implementation belongs to `software-testing`; evaluating skill trigger quality belongs to `skill-development-and-evaluation`; ordinary runtime incident diagnosis belongs to `debugging-and-observability`.
 
 1. State the decision and target configuration: model, prompt, tools, policy, SDK, environment, task population, baseline and release threshold. Freeze representative, boundary, adversarial, permission, interruption and recovery cases before comparison. Keep development and holdout sets separate.
 2. Define a trace contract that links run, workflow, agent, handoff and tool events. Record version IDs, timestamps, principal/scope, tool and schema, redacted arguments, policy and approval decisions, retries/cancellation, observable state/receipt, duration and cost source. Preserve provenance while excluding hidden reasoning, secrets and unnecessary personal data.

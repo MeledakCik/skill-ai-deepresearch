@@ -1,6 +1,6 @@
 # Skill expansion audit — v17.37.0
 
-**Reviewed:** 24 December 2026 (UTC)
+**Reviewed:** 25 December 2026 (UTC)
 **Repositories:** skill-ai-deepresearch and depup-studio
 **Outcome:** 30 → 31 catalog skills; the new skill covers cross-version evaluation and trace evidence for LLM agents.
 
@@ -48,9 +48,12 @@ The new agent-evaluation-observability skill owns frozen task sets, run manifest
 - Distribution checks: 3 tests passed.
 - Skill routing and other evals tests: 19 passed; the routing corpus validates 36 cases and five paired scenarios.
 - Agent capability tests: 27 passed; the synthetic case pack validates 48 cases across 17 suites.
+- Live routing smoke: Codex CLI 0.179.0 using its configured `gpt-6-luna` model classified all 36 synthetic routing prompts in one read-only batch; 36/36 matched the expected skill after a boundary clarification. The preceding batch was 35/36: `AGENT-TEST-01` was routed to the new evaluation skill. We clarified that the new skill owns cross-version/repeated agent benchmarks, while a one-application test matrix belongs to software-testing, and made that case explicit before rerunning the same 36 cases. A separate three-case smoke repeated three times matched 9/9 before this refinement.
+- The router received only case IDs and task prompts, not expected labels; the local scorer compared its JSON output with the labels afterward. No task prompt was executed and no tool call was part of the routing task. This is a small, same-corpus smoke check after an instruction change, not an unbiased estimate of routing quality; an independently authored holdout set is still needed.
+- The final 36-case call reported 16,494 input tokens and 1,027 output tokens; usage cost was not available.
 - Site: npm.cmd run typecheck passed; npm.cmd run build passed and generated 22/22 pages.
 - Diff whitespace check passed.
 
 ## Limits
 
-These checks verify the repository, skill routing data, synthetic fixtures and site build. They do not establish live-model behavior, production reliability, or security certification. No live model, production service, physical phone or production MCP server was tested. WebDriver BiDi support must be confirmed for the actual browser and driver; the W3C document is a Working Draft.
+The CLI smoke check exercises live model skill selection against synthetic prompts. It does not establish live agent tool behavior, production reliability, or security certification. No browser or phone runtime/driver, production service, or production MCP server was tested. The standard provider API key variables, configured browser/Android evaluation drivers and ADB were unavailable; the depup MCP connection also reported expired authentication and was not used. WebDriver BiDi support must be confirmed for the actual browser and driver; the W3C document is a Working Draft.

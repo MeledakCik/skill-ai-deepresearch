@@ -1,7 +1,7 @@
 ---
 name: agent-evaluation-observability
 description: >-
-  Designs and reviews evaluation and observability for LLM agents across task sets, model/prompt/tool versions and runtime traces. Use to measure task outcomes, intermediate actions, safety, reliability, latency and cost. Application test implementation belongs to software-testing; skill-document evaluation to skill-development-and-evaluation; ordinary incident diagnosis to debugging-and-observability.
+  Designs and reviews benchmark/observability programs for existing LLM agent configurations across task sets, model/prompt/tool versions and runtime traces. Use for repeatable comparisons and monitoring/release decisions. One-off application test plans or test implementation belong to software-testing; skill-document evaluation to skill-development-and-evaluation; incident diagnosis to debugging-and-observability.
 license: MIT
 metadata:
   author: kasyaf-anugrah
@@ -13,7 +13,7 @@ metadata:
 
 **Mandatory token policy.** Keep reusable instructions and tool definitions stable where you control the request. Append changing facts at the end. Reuse results already in context. Before another read or search, identify a changed input, missing fact or required check and fetch only that part. Batch independent checks. Never pad, warm up, or retry for a cache hit. Only host telemetry establishes cached usage.
 
-Define the decision the evaluation must support, freeze a representative task set and baseline, and record versioned run/trace evidence. Grade final application state and intermediate tool, permission, approval, handoff, retry and cancellation behavior separately. Use deterministic checks for state and policy, calibrated human review for judgment, and mark missing evidence incomplete. Compare repeated runs with denominators, variation, latency and cost per successful task visible; never let an average hide a safety violation. Protect traces, redact secrets/PII, and turn confirmed failures into regressions.
+Define the decision, freeze a representative task set and baseline, and compare existing agent configurations across versions or repeated runs. Record versioned run/trace evidence. Grade final application state and intermediate tool, permission, approval, handoff, retry and cancellation behavior separately. Use deterministic checks for state and policy, calibrated human review for judgment, and mark missing evidence incomplete. Report denominators, variation, latency and cost per successful task; never let an average hide a safety violation. Protect traces, redact secrets/PII, and turn confirmed failures into regressions. A one-off application's test plan/code belongs to software-testing.
 
 Resolve vague follow-ups from the latest correction, relevant work and active constraints. Use a reversible assumption when safe. If blocked, finish independent items and ask only for the first decision-changing detail. Track every requested result, distinguish requirements from preferences and reuse shared evidence. Deliver the result first in the requested format, with decisive evidence and any material gap.
 

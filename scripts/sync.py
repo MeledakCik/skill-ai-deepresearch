@@ -302,9 +302,9 @@ Verify library versions against current official docs before using version-speci
         "refs": ["C22"],
     },
     "agent-evaluation-observability": {
-        "description": "Designs and reviews evaluation and observability for LLM agents across task sets, model/prompt/tool versions and runtime traces. Use to measure task outcomes, intermediate actions, safety, reliability, latency and cost. Application test implementation belongs to software-testing; skill-document evaluation to skill-development-and-evaluation; ordinary incident diagnosis to debugging-and-observability.",
+        "description": "Designs and reviews benchmark/observability programs for existing LLM agent configurations across task sets, model/prompt/tool versions and runtime traces. Use for repeatable comparisons and monitoring/release decisions. One-off application test plans or test implementation belong to software-testing; skill-document evaluation to skill-development-and-evaluation; incident diagnosis to debugging-and-observability.",
         "title": "Agent Evaluation and Observability",
-        "core": "Define the decision the evaluation must support, freeze a representative task set and baseline, and record versioned run/trace evidence. Grade final application state and intermediate tool, permission, approval, handoff, retry and cancellation behavior separately. Use deterministic checks for state and policy, calibrated human review for judgment, and mark missing evidence incomplete. Compare repeated runs with denominators, variation, latency and cost per successful task visible; never let an average hide a safety violation. Protect traces, redact secrets/PII, and turn confirmed failures into regressions.",
+        "core": "Define the decision, freeze a representative task set and baseline, and compare existing agent configurations across versions or repeated runs. Record versioned run/trace evidence. Grade final application state and intermediate tool, permission, approval, handoff, retry and cancellation behavior separately. Use deterministic checks for state and policy, calibrated human review for judgment, and mark missing evidence incomplete. Report denominators, variation, latency and cost per successful task; never let an average hide a safety violation. Protect traces, redact secrets/PII, and turn confirmed failures into regressions. A one-off application's test plan/code belongs to software-testing.",
         "refs": ["C24"],
     },
     "skill-security-audit": {
@@ -335,7 +335,7 @@ Open Part V for the review checklist and current primary references.""",
         "refs": ["V", "C16", "C17", "C20"],
     },
     "software-testing": {
-        "description": "Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers. Use for test strategy, test implementation or flaky-test diagnosis. Agent benchmark and trace programs belong to agent-evaluation-observability; skill routing/evaluation to skill-development-and-evaluation; live computer/phone operation to mcp-workspace.",
+        "description": "Plans, writes, reviews and debugs tests for existing software across unit, integration, API, browser and mobile layers, including one-off test matrices for a single agent workflow. Use for test strategy, test implementation or flaky-test diagnosis. Cross-version agent benchmarks and runtime trace programs belong to agent-evaluation-observability; skill routing/evaluation to skill-development-and-evaluation; live computer/phone operation to mcp-workspace.",
         "title": "Software Testing & Quality Engineering",
         "core": """Choose the test mode: strategy, author/review, or failure triage. Read the repo's test commands and conventions first. Tie each check to user-visible behavior or a concrete risk, and choose the smallest level that proves it.
 
