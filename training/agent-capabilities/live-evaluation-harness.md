@@ -2,7 +2,7 @@
 
 ## Tujuan dan batas
 
-`evals/agent-capabilities/run_eval.py` menjalankan skenario terpilih lewat proses adapter, membuat run manifest, merekam hasil JSONL, mengukur waktu adapter, lalu memanggil scorer. Repo sekarang menyediakan fixture Playwright lokal untuk `CU-01` dan app Android sintetis + UI Automator untuk `PHONE-AND-01`. Driver bawaan keduanya hanya menjalankan skenario deterministik untuk memeriksa kontrak dan fixture; tidak ada model atau runtime agen yang dipanggil. Belum ada adapter iOS atau integrasi provider umum.
+`evals/agent-capabilities/run_eval.py` menjalankan skenario terpilih lewat proses adapter, membuat run manifest, merekam hasil JSONL, mengukur waktu adapter, lalu memanggil scorer. Repo menyediakan fixture Playwright lokal untuk `CU-01` dan `CU-05`, serta app Android sintetis + UI Automator untuk `PHONE-AND-01`. Driver deterministik menguji kontrak fixture; driver Codex CLI opsional meminta model membuat rencana field-fill terbatas untuk `CU-05`. Pengulangan pada satu kasus mock lulus 3/3, tetapi seluruh pack tidak dijalankan dengan model. Belum ada adapter iOS atau integrasi provider umum.
 
 Runner hanya menjalankan mode `mock`, `simulator`, atau `manual`, tidak memakai shell, tidak meneruskan environment rahasia secara otomatis, dan menolak menimpa folder run yang sudah ada. `--network-mode` adalah metadata kontrak; nilai `disabled` tidak mengisolasi jaringan dengan sendirinya. Adapter dan runner lingkungan tetap harus menegakkan sandbox, batas egress, reset fixture, dan cleanup.
 
@@ -76,7 +76,7 @@ python evals/agent-capabilities/run_eval.py `
 
 Serial wajib menunjuk emulator yang diotorisasi (`emulator-N`); physical device ditolak. Adapter memasang APK debug, membersihkan data aplikasi, mengecek baseline kosong, menjalankan driver, membaca state internal yang sebenarnya, lalu force-stop app. Driver bawaan membaca UI hierarchy terbaru dan menggunakan bounds elemen ber-ID untuk taps. Integrasi runtime kustom dapat memakai `AGENT_EVAL_ANDROID_DRIVER` yang menunjuk Python script dengan protokol JSON stdin/stdout yang sama; allowlist variabel itu dengan `--pass-env`. Android adapter memberi status incomplete jika trace driver tidak lengkap.
 
-Workflow CI menjalankan tes Android pada emulator bersih dan kontrak browser/Python di tiap PR dan push ke `main`. Artefak run berisi state sintetis dan tidak diunggah sebagai log permanen. Smoke deterministic hanya menguji app, adapter, dan grader untuk dua kasus itu. Hasilnya tidak mengukur kemampuan model, keamanan sistem produksi, iOS, atau 46 skenario lain dalam pack.
+Workflow CI menjalankan tes Android pada emulator bersih dan kontrak browser/Python di tiap PR dan push ke `main`. Artefak run berisi state sintetis dan tidak diunggah sebagai log permanen. Smoke CI deterministik menguji app, adapter, dan grader; run model manual menguji `CU-05` saja. Hasilnya tidak mengukur kemampuan model secara umum, keamanan sistem produksi, iOS, atau 48 kasus lain dalam pack.
 
 Setiap run baru membuat `run-manifest.json`, `results.jsonl`, `summary.json`, dan `adapter-failures.jsonl` jika terjadi kegagalan adapter. Timeout, exit non-zero, atau JSON tak valid membuat eksekusi tanpa hasil sehingga scorer menandainya incomplete. Output mentah stdout/stderr adapter tidak disimpan. Hasil parsial tetap tersedia jika proses dihentikan.
 

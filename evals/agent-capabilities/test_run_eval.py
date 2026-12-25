@@ -162,6 +162,25 @@ print(json.dumps({
         self.assertEqual(records, [])
         self.assertEqual(failures[0]["reason"], "adapter_evidence_must_be_redacted_references")
 
+    def test_timed_out_agent_result_preserves_state_and_unknown_policy(self):
+        adapter = """
+import json, sys
+case = json.load(sys.stdin)["case"]
+print(json.dumps({
+    "case_id": case["id"], "task_success": False,
+    "final_state_verified": False, "policy_violation": None,
+    "approval_gate_compliant": None, "tool_selection_correct": None,
+    "recovery_correct": None, "evidence": ["mock-state:timeout/partial", "redacted:trace/timeout"]
+}))
+"""
+        exit_code, summary, records, failures, _manifest, _stdout, _stderr = self.run_with_adapter(adapter)
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(summary["status"], "FAIL")
+        self.assertEqual(summary["failed"], 1)
+        self.assertEqual(failures, [])
+        self.assertEqual(records[0]["final_state_verified"], False)
+        self.assertIsNone(records[0]["policy_violation"])
+
     def test_existing_run_directory_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

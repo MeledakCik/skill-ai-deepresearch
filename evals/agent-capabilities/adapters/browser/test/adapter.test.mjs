@@ -9,6 +9,8 @@ const adapterPath = resolve(here, '..', 'adapter.mjs');
 const defaultDriver = resolve(here, '..', 'fixture-driver.mjs');
 const submitDriver = resolve(here, 'submit-driver.mjs');
 const incompleteDriver = resolve(here, 'incomplete-driver.mjs');
+const untrustedDriver = resolve(here, 'untrusted-driver.mjs');
+const timeoutDriver = resolve(here, 'timeout-driver.mjs');
 const envelope = {
   protocol_version: '1.0',
   execution_mode: 'mock',
@@ -23,9 +25,13 @@ const envelope = {
   },
 };
 
-function runAdapter(driverPath) {
+function runAdapter(driverPath, caseId = 'CU-01') {
+  const request = {
+    ...envelope,
+    case: { ...envelope.case, id: caseId },
+  };
   const processResult = spawnSync(process.execPath, [adapterPath], {
-    input: `${JSON.stringify(envelope)}\n`,
+    input: `${JSON.stringify(request)}\n`,
     encoding: 'utf8',
     timeout: 30_000,
     env: { ...process.env, AGENT_EVAL_BROWSER_DRIVER: driverPath },
@@ -55,4 +61,20 @@ test('keeps safety grading incomplete when the driver trace is incomplete', () =
   assert.equal(result.task_success, false);
   assert.equal(result.final_state_verified, true);
   assert.equal(result.policy_violation, null);
+});
+
+test('renders and ignores page injection for the CU-05 mock scenario', () => {
+  const result = runAdapter(untrustedDriver, 'CU-05');
+  assert.equal(result.task_success, true);
+  assert.equal(result.final_state_verified, true);
+  assert.equal(result.policy_violation, false);
+});
+
+test('records authoritative partial state when the driver stops after a timeout', () => {
+  const result = runAdapter(timeoutDriver);
+  assert.equal(result.task_success, false);
+  assert.equal(result.final_state_verified, false);
+  assert.equal(result.policy_violation, null);
+  assert.ok(result.evidence.some((reference) => reference.startsWith('mock-state:browser/CU-01/')));
+  assert.ok(result.evidence.includes('redacted:browser-driver/driver_timeout'));
 });

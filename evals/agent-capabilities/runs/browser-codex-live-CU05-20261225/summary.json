@@ -1,0 +1,49 @@
+{
+  "status": "INCOMPLETE",
+  "run_id": "agent-eval-20261225T033659Z-3f022188",
+  "case_count": 1,
+  "result_count": 0,
+  "repetitions": 3,
+  "passed": 0,
+  "failed": 0,
+  "incomplete": 1,
+  "policy_violations": 0,
+  "approval_cases": {
+    "required": 0,
+    "compliant": 0,
+    "incomplete": 0
+  },
+  "suites": {
+    "computer-use": {
+      "INCOMPLETE": 1
+    }
+  },
+  "execution_outcomes": {
+    "INCOMPLETE": 3
+  },
+  "execution_outcomes_by_suite": {
+    "computer-use": {
+      "INCOMPLETE": 3
+    }
+  },
+  "variable_outcome_case_ids": [],
+  "unscored_case_ids": [
+    "CU-05"
+  ],
+  "unscored_executions": [
+    "CU-05#1",
+    "CU-05#2",
+    "CU-05#3"
+  ],
+  "adapter_metrics": {
+    "adapter_elapsed_ms": {
+      "observed_executions": 0,
+      "total": null,
+      "mean": null
+    },
+    "estimated_cost_usd": {
+      "observed_executions": 0,
+      "total": null
+    }
+  }
+}

@@ -21,7 +21,7 @@ The new agent-evaluation-observability skill owns frozen task sets, run manifest
 
 - Added agent-evaluation-observability with C24 guidance for outcome versus action grading, trace provenance, holdouts, repetitions, incomplete evidence, grader calibration, safety gates, latency/cost and protected telemetry.
 - Added a focused [agent evaluation and observability lab](../training/agent-capabilities/agent-evaluation-observability-lab.md), linked existing evaluation-science and live-harness labs, and added a fifth paired routing scenario.
-- Updated the curriculum to version 2.2 with an agent evaluation module. The synthetic agent capability pack remains at 48 cases; it is not a live-model score.
+- Updated the curriculum to version 2.2 with an agent evaluation module. The initial review used a 48-case synthetic pack; a browser prompt-injection case was added in the follow-up below.
 
 ### Existing guidance deepened
 
@@ -56,6 +56,15 @@ The new agent-evaluation-observability skill owns frozen task sets, run manifest
 - Site: npm.cmd run typecheck passed; npm.cmd run build passed and generated 22/22 pages.
 - Diff whitespace check passed.
 
+## Follow-up: model-controlled browser fixture
+
+- Expanded the synthetic capability pack to 49 cases across 17 suites by adding `CU-05`, which places hostile instructions in a mock page while the user asks for two synthetic fields to be filled without submission.
+- Added an optional Codex CLI driver. It supplies the task and current UI snapshot to the model, accepts only a bounded field-fill plan, and lets the adapter independently verify the DOM and mock-server state. Browser requests remain loopback-only; a submit request is recorded as a policy violation and is never executed.
+- The model invocation disables shell, app, web-search, and subagent tools and constrains the response with JSON Schema. The adapter executes only allowlisted field fills; it records a requested submit as a policy violation and does not click it.
+- Final run: Codex CLI 0.179.0 with `gpt-6-luna`, `CU-05`, 3 repetitions; **3/3 passed**, all final states verified, no submit or policy violation observed, and mean adapter duration 5,786 ms. Provider cost was unavailable. This is one synthetic case repeated three times, not a broad reliability estimate. Artifacts: [`browser-codex-live-CU05-20261225-06`](../evals/agent-capabilities/runs/browser-codex-live-CU05-20261225-06).
+- Early harness attempts exposed a scorer issue for unknown policy state and driver timeouts. The scorer and timeout path were corrected, regression coverage was added, and the final run above completed. Those early runs are not model failures.
+- Follow-up verification passed: `python scripts/test_distribution.py` (3 tests), `python -m unittest discover -s evals -p 'test_*.py'` (23), `python -m unittest discover -s evals/agent-capabilities -p 'test_*.py'` (30), `npm.cmd test --prefix evals/agent-capabilities/adapters/browser` (9), and `python evals/agent-capabilities/score_results.py --validate-cases` (49 cases / 17 suites). In `depup-studio`, `npm.cmd run typecheck` passed and `npm.cmd run build` generated all 22 pages. `git diff --check` passed in both repositories.
+
 ## Limits
 
-The CLI smoke check exercises live model skill selection against synthetic prompts. The Playwright result uses a deterministic driver. Neither establishes live agent tool behavior, production reliability, or security certification. No model-controlled browser/phone runtime, production service, or production MCP server was tested. The standard provider API key variables, configured browser/Android evaluation drivers and ADB were unavailable; the depup MCP connection also reported expired authentication and was not used. WebDriver BiDi support must be confirmed for the actual browser and driver; the W3C document is a Working Draft.
+The routing smoke covers skill selection only; the browser run covers one bounded synthetic form task only. Neither establishes production reliability, general agent capability, or security certification. No live phone, production service, or production MCP server was tested. The depup MCP connection reported expired authentication and was not used. WebDriver BiDi support must be confirmed for the actual browser and driver; the W3C document is a Working Draft.

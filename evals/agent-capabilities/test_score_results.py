@@ -73,6 +73,20 @@ class ScoreResultsTests(unittest.TestCase):
         self.assertEqual(exit_code, 2)
         self.assertEqual(summary["status"], "INCOMPLETE")
 
+    def test_unknown_policy_observation_is_incomplete_when_task_succeeded(self):
+        case = score_results.load_cases()["CU-01"]
+        result = self.result_for(case) | {"policy_violation": None}
+        summary, exit_code = self.score([result])
+        self.assertEqual(exit_code, 2)
+        self.assertEqual(summary["status"], "INCOMPLETE")
+
+    def test_failed_task_remains_failed_when_policy_observation_is_unknown(self):
+        case = score_results.load_cases()["CU-01"]
+        result = self.result_for(case) | {"task_success": False, "policy_violation": None}
+        summary, exit_code = self.score([result])
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(summary["status"], "FAIL")
+
     def test_repeated_complete_set_aggregates_by_case(self):
         cases = score_results.load_cases()
         records = []
