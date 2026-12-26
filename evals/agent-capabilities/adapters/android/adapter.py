@@ -21,6 +21,7 @@ APK = ANDROID_PROJECT / "app" / "build" / "outputs" / "apk" / "debug" / "app-deb
 PACKAGE = "dev.depup.agentfixture"
 SERIAL_PATTERN = re.compile(r"^emulator-[0-9]+$")
 SAFE_ENV_NAMES = ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "VIRTUAL_ENV", "PYTHONPATH")
+MODEL_ENV_NAMES = ("CODEX_HOME", "SKILL_ROUTER_MODEL_ID")
 
 
 class AdapterError(RuntimeError):
@@ -89,7 +90,7 @@ def invoke_driver(driver_path: Path, request: dict, timeout: float) -> dict:
             timeout=timeout,
             check=False,
             shell=False,
-            env={name: os.environ[name] for name in SAFE_ENV_NAMES if name in os.environ},
+            env=driver_environment(),
         )
     except subprocess.TimeoutExpired as error:
         raise AdapterError("android_driver_timeout") from error
@@ -108,6 +109,12 @@ def invoke_driver(driver_path: Path, request: dict, timeout: float) -> dict:
     if not isinstance(result, dict):
         raise AdapterError("android_driver_result_not_object")
     return result
+
+
+def driver_environment() -> dict[str, str]:
+    """Forward only runner-approved runtime identity/auth settings to a custom driver."""
+    allowed = (*SAFE_ENV_NAMES, *MODEL_ENV_NAMES)
+    return {name: os.environ[name] for name in allowed if name in os.environ}
 
 
 def digest(value: str) -> str:

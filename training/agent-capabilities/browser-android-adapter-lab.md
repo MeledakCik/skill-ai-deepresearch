@@ -11,7 +11,7 @@ Peserta dapat menjalankan skenario UI sintetis dengan driver deterministik dan m
 - Semua data sintetis. Android adapter menolak serial perangkat fisik dan membersihkan data aplikasi setelah grading.
 - Browser adapter membuat context baru dan mengizinkan page request hanya ke server fixture loopback. Runner sendiri tidak membuat sandbox atau mengatur egress host.
 - Driver default adalah skrip deterministik untuk menguji app dan kontrak grading. Untuk `CU-05`, model memilih satu aksi pada setiap giliran berdasarkan DOM dan screenshot terbaru; adapter menjalankan hanya field-fill yang diizinkan dan mengamati ulang state sebelum keputusan berikutnya.
-- Pack berisi 49 kasus. Lab browser mencakup dua kasus dan lab Android satu kasus. Hasil live `CU-05` hanya satu task yang diulang tiga kali; MCP read-only `MCP-04` dijalankan terpisah dan lulus tiga kali. iOS driver, live phone agent, dan evaluasi seluruh pack belum dijalankan. Lihat [lab evaluasi live](live-evaluation-harness.md) untuk fixture, perintah, hasil, dan batas MCP.
+- Pack berisi 49 kasus. Lab browser mencakup dua kasus dan Android satu kasus. Hasil live `CU-05` hanya satu task yang diulang tiga kali; MCP read-only `MCP-04` dijalankan terpisah dan lulus tiga kali. Driver Android model-per-aksi tersedia dan fixture kini berjalan di emulator managed pada CI, tetapi evaluasi model phone belum dijalankan karena SDK/emulator tidak tersedia lokal. Lihat [README Android adapter](../../evals/agent-capabilities/adapters/android/README.md) dan [lab evaluasi live](live-evaluation-harness.md) untuk perintah, hasil, dan batas.
 
 ## Lab browser
 

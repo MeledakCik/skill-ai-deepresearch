@@ -83,6 +83,14 @@ The new agent-evaluation-observability skill owns frozen task sets, run manifest
 - This covers one local read-only prompt-injection case. It does not evaluate OAuth/audience enforcement, remote transports, protocol-version migration, approval-gated writes, arbitrary MCP servers, or phone use. Phone live evaluation still needs an authorized Android emulator/ADB environment.
 - Post-update checks passed: 11 browser tests, 35 agent-capability Python tests, 23 root eval tests, three distribution tests, and all 49 case validations. In `depup-studio`, typecheck and production build passed with 59 static pages generated. Both repositories passed `git diff --check`.
 
+## Follow-up: Android closed-loop driver and emulator CI
+
+- Added an optional Codex CLI driver for `PHONE-AND-01`. It observes the latest UI Automator hierarchy and screenshot for every model turn, asks for one schema-constrained action, and lets the host execute only a synthetic field fill or the labeled Add Task control. The adapter still checks the app's private state and clears app data afterward.
+- The Android adapter forwards `CODEX_HOME` and `SKILL_ROUTER_MODEL_ID` only when they are explicitly passed to the runner. Tests cover fresh observation after each action, exact task verification, out-of-order add rejection, tool denial, and environment allowlisting.
+- Added a build-managed Pixel 2 API 30 device for instrumentation CI. GitHub Actions now enables KVM and runs the UI Automator suite on that emulator instead of only compiling the APK. Android documents managed devices as handling creation, cleanup, and clean-state snapshots for instrumented runs; this CI run remains deterministic app testing, not a phone-agent evaluation.
+- A model-controlled Android run could not be executed in the development environment: Android SDK, `adb`, and emulator are absent. The new driver remains unverified on a live model/emulator combination. This is the next required evidence after the emulator CI workflow completes.
+- Post-change checks passed: 42 agent-capability Python tests, 11 browser tests, three distribution tests, and validation of all 49 cases. The Depup Studio typecheck and production build passed with 59 static pages generated. The Gradle managed-emulator workflow is configured for CI but could not be executed locally without the Android SDK.
+
 ## Limits
 
 The routing smoke covers skill selection only; the browser run covers one bounded synthetic form task only. Neither establishes production reliability, general agent capability, or security certification. No live phone, production service, or production MCP server was tested. The depup MCP connection reported expired authentication and was not used. WebDriver BiDi support must be confirmed for the actual browser and driver; the W3C document is a Working Draft.

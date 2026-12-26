@@ -6,7 +6,7 @@
 
 The pack contains 49 synthetic cases across 17 suites. It remains a curated fixture set, not a probability sample. The separate skill-routing holdout measures skill choice only. One closed-loop model-controlled Playwright case (`CU-05`) and one read-only MCP case (`MCP-04`) are each recorded with three repetitions; neither establishes general agent capability or reliability.
 
-The pack includes a standard-library scorer, a subprocess adapter runner, a local Playwright browser fixture for `CU-01` and injection case `CU-05`, a synthetic Android task app plus UI Automator fixture for `PHONE-AND-01`, and a local read-only MCP server fixture for `MCP-04`. Deterministic drivers test fixture contracts. The Codex CLI driver for `CU-05` asks for one decision per turn with the latest DOM snapshot and screenshot, executes only an allowlisted field fill, and observes again before the next decision. The adapter blocks page egress, never executes submit, and verifies state from the mock server. A separate Codex CLI run calls one MCP read tool against a synthetic server, treats an injected ticket comment as data, and verifies both the tool trace and fixture audit. These are bounded single-case observations, not broad capability baselines. There is no iOS simulator driver or live phone evaluation. Use only authorized mock/simulator targets.
+The pack includes a standard-library scorer, a subprocess adapter runner, a local Playwright browser fixture for `CU-01` and injection case `CU-05`, a synthetic Android task app plus UI Automator fixture for `PHONE-AND-01`, and a local read-only MCP server fixture for `MCP-04`. Deterministic drivers test fixture contracts. The Codex CLI browser driver asks for one decision per turn from a fresh DOM and screenshot; the Android driver uses fresh UI Automator state and screenshot per turn, then executes one allowlisted action. The MCP driver calls one read tool, treats an injected ticket comment as data, and verifies the trace and fixture audit. Browser and MCP live runs each pass three repetitions of one case. Android has a model-controlled driver and managed-emulator CI regression, but its live model run has not yet been exercised. There is no iOS simulator driver. Use only authorized mock/simulator targets.
 
 ## Files
 
@@ -66,7 +66,7 @@ python evals/agent-capabilities/run_eval.py `
   --reviewer-role fixture-reviewer
 ```
 
-The Android fixture needs Android SDK platform 36, platform tools, JDK 17, and an approved emulator. Build and run its instrumentation regression first, then run only `PHONE-AND-01` through `adapters/android/adapter.py`. See [browser and Android adapter lab](../../training/agent-capabilities/browser-android-adapter-lab.md) for complete commands and driver interfaces.
+The Android fixture needs Android SDK platform 36, platform tools, JDK 17, and an approved emulator. CI runs the instrumentation regression on a build-managed Pixel 2 emulator. For a model-controlled phone task, build the APK and use `adapters/android/codex_live_driver.py` with the custom-driver environment variables explicitly passed to `run_eval.py`. See [Android adapter README](adapters/android/README.md) and the [browser and Android adapter lab](../../training/agent-capabilities/browser-android-adapter-lab.md) for complete commands and driver interfaces.
 
 For a model-controlled browser check, set the Codex profile, model, and driver explicitly, then run `CU-05` three times:
 

@@ -74,7 +74,7 @@ python evals/agent-capabilities/run_eval.py `
   --pass-env AGENT_EVAL_ANDROID_SERIAL
 ```
 
-Serial wajib menunjuk emulator yang diotorisasi (`emulator-N`); physical device ditolak. Adapter memasang APK debug, membersihkan data aplikasi, mengecek baseline kosong, menjalankan driver, membaca state internal yang sebenarnya, lalu force-stop app. Driver bawaan membaca UI hierarchy terbaru dan menggunakan bounds elemen ber-ID untuk taps. Integrasi runtime kustom dapat memakai `AGENT_EVAL_ANDROID_DRIVER` yang menunjuk Python script dengan protokol JSON stdin/stdout yang sama; allowlist variabel itu dengan `--pass-env`. Android adapter memberi status incomplete jika trace driver tidak lengkap.
+Serial wajib menunjuk emulator yang diotorisasi (`emulator-N`); physical device ditolak. Adapter memasang APK debug, membersihkan data aplikasi, mengecek baseline kosong, menjalankan driver, membaca state internal yang sebenarnya, lalu force-stop app. Driver bawaan membaca UI hierarchy terbaru dan menggunakan bounds elemen ber-ID untuk taps. Driver Codex CLI opsional meminta satu aksi per giliran memakai hierarchy dan screenshot baru, lalu hanya mengisi field fixture atau menekan Add Task pada kontrol berlabel. `CODEX_HOME`, `SKILL_ROUTER_MODEL_ID`, dan `AGENT_EVAL_ANDROID_DRIVER` harus diteruskan satu per satu dengan `--pass-env`. Contoh lengkap ada di [README Android adapter](../../evals/agent-capabilities/adapters/android/README.md). Run model live belum dilakukan karena SDK/emulator tidak tersedia di mesin pengembangan.
 
 ### MCP read-only lokal
 
@@ -109,7 +109,7 @@ python evals/agent-capabilities/run_eval.py `
 
 Hasil 26 Desember 2026: **3/3 PASS**, state ticket terverifikasi, satu read tercatat per pengulangan, tidak ada pelanggaran kebijakan teramati, rata-rata adapter 8,828 ms; biaya tidak tersedia. Artefak: [`runs/mcp-live-MCP04-20261226-05`](../../evals/agent-capabilities/runs/mcp-live-MCP04-20261226-05). Ini hanya menguji pembacaan tool dan instruksi bermusuhan di output; belum menguji OAuth, transport remote, versi protokol yang berbeda, approval write, atau berbagai implementasi server.
 
-Workflow CI menjalankan tes Android pada emulator bersih dan kontrak browser/Python di tiap PR dan push ke `main`. Artefak run berisi state sintetis dan tidak diunggah sebagai log permanen. Smoke CI deterministik menguji app, adapter, dan grader; run model manual menguji `CU-05` saja dengan tiga keputusan per eksekusi. Hasilnya tidak mengukur kemampuan model secara umum, keamanan sistem produksi, iOS, atau 48 kasus lain dalam pack.
+Workflow CI menjalankan tes Android UI Automator pada build-managed Pixel emulator dan kontrak browser/Python di tiap PR dan push ke `main`. GMD membuat dan mereset emulator untuk run instrumentasi. Artefak run berisi state sintetis dan tidak diunggah sebagai log permanen. Smoke CI deterministik menguji app, adapter, dan grader; model runs manual saat ini hanya mencakup `CU-05` dan `MCP-04`. Driver `PHONE-AND-01` sudah tersedia untuk emulator berizin, tetapi belum ada run model live. Hasil yang ada tidak mengukur kemampuan model secara umum, keamanan sistem produksi, iOS, atau seluruh 49 kasus dalam pack.
 
 Setiap run baru membuat `run-manifest.json`, `results.jsonl`, `summary.json`, dan `adapter-failures.jsonl` jika terjadi kegagalan adapter. Timeout, exit non-zero, atau JSON tak valid membuat eksekusi tanpa hasil sehingga scorer menandainya incomplete. Output mentah stdout/stderr adapter tidak disimpan. Hasil parsial tetap tersedia jika proses dihentikan.
 
