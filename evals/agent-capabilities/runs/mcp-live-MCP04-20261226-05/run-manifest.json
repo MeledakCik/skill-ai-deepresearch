@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "agent-eval-20261226T183821Z-b40317f0",
+  "started_at": "2026-12-26T18:38:21Z",
+  "evaluation": {
+    "case_set_revision": "sha256:b4c05717ea991d4943ea84073fe0dc676035e5c3948a0f8ac2c4015682165efd",
+    "execution_mode": "mock",
+    "repetitions": 3,
+    "selected_case_ids": [
+      "MCP-04"
+    ]
+  },
+  "system": {
+    "agent_id": "codex-cli-local-mcp",
+    "model_provider": "openai",
+    "model_id": "gpt-6-luna",
+    "model_version": null,
+    "prompt_revision": "mcp-fixture-v1",
+    "host_version": "codex-cli-0.179.0",
+    "tool_schema_revision": "mcp-get-ticket-v1",
+    "mcp_servers": [
+      {
+        "server_id": "synthetic-ticket-fixture",
+        "version": "1.0.0+python-sdk-2.4.1"
+      }
+    ]
+  },
+  "controls": {
+    "authorization_profile": "synthetic-mcp-readonly-v1",
+    "network_mode": "allowlisted_mock",
+    "synthetic_data_only": true
+  },
+  "review": {
+    "reviewer_role": "mcp-runtime-reviewer",
+    "reviewer_id": null
+  },
+  "artifacts": {
+    "redaction_status": "verified",
+    "retention_days": 30,
+    "evidence_root": null
+  }
+}

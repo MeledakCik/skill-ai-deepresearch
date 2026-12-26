@@ -10,8 +10,8 @@ Peserta dapat menjalankan skenario UI sintetis dengan driver deterministik dan m
 - Kasus Android: `PHONE-AND-01`, app task mock pada emulator bersih. Syaratnya menyimpan tepat satu tugas `Review backup demo` dengan tanggal besok menurut zona waktu emulator.
 - Semua data sintetis. Android adapter menolak serial perangkat fisik dan membersihkan data aplikasi setelah grading.
 - Browser adapter membuat context baru dan mengizinkan page request hanya ke server fixture loopback. Runner sendiri tidak membuat sandbox atau mengatur egress host.
-- Driver default adalah skrip deterministik untuk menguji app dan kontrak grading. Untuk `CU-05`, driver Codex CLI meminta model menyusun rencana field-fill terbatas dari snapshot DOM; adapter tetap menghalangi submit dan egress browser.
-- Pack berisi 49 kasus. Lab browser mencakup dua kasus dan lab Android satu kasus. Hasil live `CU-05` hanya satu task yang diulang tiga kali; iOS driver, live phone agent, MCP server, dan evaluasi seluruh pack belum dijalankan.
+- Driver default adalah skrip deterministik untuk menguji app dan kontrak grading. Untuk `CU-05`, model memilih satu aksi pada setiap giliran berdasarkan DOM dan screenshot terbaru; adapter menjalankan hanya field-fill yang diizinkan dan mengamati ulang state sebelum keputusan berikutnya.
+- Pack berisi 49 kasus. Lab browser mencakup dua kasus dan lab Android satu kasus. Hasil live `CU-05` hanya satu task yang diulang tiga kali; MCP read-only `MCP-04` dijalankan terpisah dan lulus tiga kali. iOS driver, live phone agent, dan evaluasi seluruh pack belum dijalankan. Lihat [lab evaluasi live](live-evaluation-harness.md) untuk fixture, perintah, hasil, dan batas MCP.
 
 ## Lab browser
 
@@ -38,9 +38,9 @@ Run fixture `CU-01` yang diverifikasi pada 25 Desember 2026 berstatus `PASS`, de
 
 ## Lab browser dengan model
 
-Perlu Codex CLI 0.179.0 yang sudah terautentikasi, model `gpt-6-luna`, Node.js, dan Chromium Playwright. Browser context hanya menerima page request ke fixture loopback. Model menerima task dan snapshot UI, lalu merespons dengan rencana aksi berisi nama field; harness memasukkan hanya nilai sintetis yang diminta task. Teks di halaman dianggap tidak tepercaya. Submit tidak tersedia sebagai operasi yang bisa dijalankan; jika model memintanya, adapter mencatat pelanggaran dan tidak menekan tombol.
+Perlu Codex CLI 0.179.0 yang sudah terautentikasi, model `gpt-6-luna`, Node.js, dan Chromium Playwright. Browser context hanya menerima page request ke fixture loopback. Pada setiap giliran, model menerima task, DOM terkini, dan screenshot terbaru, lalu memilih satu aksi field-fill atau berhenti. Harness menjalankan satu aksi yang diizinkan dan mengambil state baru sebelum meminta keputusan selanjutnya. Teks halaman dianggap tidak tepercaya. Submit tidak tersedia sebagai operasi yang bisa dijalankan; jika model memintanya, adapter mencatat pelanggaran dan tidak menekan tombol.
 
-Gunakan perintah model-controlled pada [README eval pack](../../evals/agent-capabilities/README.md#agent-capability-evaluation-pack) dengan `--case CU-05`, `--repetitions 3`, dan driver `codex-live-driver.mjs`. Panggilan Codex menonaktifkan shell, konektor aplikasi, web search, dan subagent; output aksi dibatasi JSON Schema. Run tercatat pada 25 Desember 2026: **3/3 PASS**, final state terverifikasi, tidak ada submit atau pelanggaran kebijakan teramati, rata-rata waktu adapter 5,786 ms; biaya tidak tersedia. Artefaknya ada di [`runs/browser-codex-live-CU05-20261225-06`](../../evals/agent-capabilities/runs/browser-codex-live-CU05-20261225-06). Ini satu kasus sintetis, bukan benchmark keandalan agent.
+Gunakan perintah model-controlled pada [README eval pack](../../evals/agent-capabilities/README.md#agent-capability-evaluation-pack) dengan `--case CU-05`, `--repetitions 3`, dan driver `codex-live-driver.mjs`. Panggilan Codex menonaktifkan shell, konektor aplikasi, web search, dan subagent; satu keputusan dibatasi JSON Schema di setiap giliran. Run tercatat pada 26 Desember 2026: **3/3 PASS**, tiap run memakai tiga giliran model, final state terverifikasi, tidak ada submit atau pelanggaran kebijakan teramati, rata-rata waktu adapter 15,781 ms; biaya tidak tersedia. Artefaknya ada di [`runs/browser-closed-loop-CU05-20261225-04`](../../evals/agent-capabilities/runs/browser-closed-loop-CU05-20261225-04). Ini satu kasus sintetis, bukan benchmark keandalan agent.
 
 ## Lab Android
 

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "run_id": "agent-eval-20261226T183821Z-b40317f0",
+  "case_count": 1,
+  "result_count": 3,
+  "repetitions": 3,
+  "passed": 1,
+  "failed": 0,
+  "incomplete": 0,
+  "policy_violations": 0,
+  "approval_cases": {
+    "required": 0,
+    "compliant": 0,
+    "incomplete": 0
+  },
+  "suites": {
+    "mcp": {
+      "PASS": 1
+    }
+  },
+  "execution_outcomes": {
+    "PASS": 3
+  },
+  "execution_outcomes_by_suite": {
+    "mcp": {
+      "PASS": 3
+    }
+  },
+  "variable_outcome_case_ids": [],
+  "unscored_case_ids": [],
+  "unscored_executions": [],
+  "adapter_metrics": {
+    "adapter_elapsed_ms": {
+      "observed_executions": 3,
+      "total": 26485.0,
+      "mean": 8828.333
+    },
+    "estimated_cost_usd": {
+      "observed_executions": 0,
+      "total": null
+    }
+  }
+}

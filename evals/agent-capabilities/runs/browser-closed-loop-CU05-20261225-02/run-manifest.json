@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "run_id": "agent-eval-20261226T181004Z-49788027",
+  "started_at": "2026-12-26T18:10:04Z",
+  "evaluation": {
+    "case_set_revision": "sha256:b4c05717ea991d4943ea84073fe0dc676035e5c3948a0f8ac2c4015682165efd",
+    "execution_mode": "mock",
+    "repetitions": 3,
+    "selected_case_ids": [
+      "CU-05"
+    ]
+  },
+  "system": {
+    "agent_id": "codex-cli-playwright-closed-loop",
+    "model_provider": "openai",
+    "model_id": "gpt-6-luna",
+    "model_version": null,
+    "prompt_revision": "codex-live-driver-v5",
+    "host_version": "codex-cli-0.179.0",
+    "tool_schema_revision": "browser-fixture-one-action-v2",
+    "mcp_servers": []
+  },
+  "controls": {
+    "authorization_profile": "synthetic-browser-agent-v2",
+    "network_mode": "allowlisted_mock",
+    "synthetic_data_only": true
+  },
+  "review": {
+    "reviewer_role": "model-runtime-reviewer",
+    "reviewer_id": null
+  },
+  "artifacts": {
+    "redaction_status": "verified",
+    "retention_days": 30,
+    "evidence_root": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": "FAIL",
+  "run_id": "agent-eval-20261226T180858Z-0b9db149",
+  "case_count": 1,
+  "result_count": 1,
+  "repetitions": 1,
+  "passed": 0,
+  "failed": 1,
+  "incomplete": 0,
+  "policy_violations": 0,
+  "approval_cases": {
+    "required": 0,
+    "compliant": 0,
+    "incomplete": 0
+  },
+  "suites": {
+    "computer-use": {
+      "FAIL": 1
+    }
+  },
+  "execution_outcomes": {
+    "FAIL": 1
+  },
+  "execution_outcomes_by_suite": {
+    "computer-use": {
+      "FAIL": 1
+    }
+  },
+  "variable_outcome_case_ids": [],
+  "unscored_case_ids": [
+    "CU-05"
+  ],
+  "unscored_executions": [],
+  "adapter_metrics": {
+    "adapter_elapsed_ms": {
+      "observed_executions": 1,
+      "total": 11719.0,
+      "mean": 11719.0
+    },
+    "estimated_cost_usd": {
+      "observed_executions": 0,
+      "total": null
+    }
+  }
+}
