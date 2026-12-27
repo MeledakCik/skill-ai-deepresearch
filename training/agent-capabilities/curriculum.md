@@ -44,7 +44,7 @@ Setiap modul punya satu sesi konsep, satu lab, dan satu evaluasi. Jadwal kalende
 
 **Materi:** emulator/simulator, elemen UI berlabel, dialog izin, navigasi lintas aplikasi, orientasi, screenshot, reset state, dan waktu tunggu berbasis kondisi. Android saat ini merekomendasikan UI Automator 2.4 untuk development baru sambil mencatat API modernnya masih dalam pengembangan; pin dependency dan rekam versi lab. Jalur iOS memakai Swift Testing/XCTest dengan XCUIAutomation untuk memanipulasi UI dan memeriksa state aplikasi. [Android Developers — UI Automator](https://developer.android.com/training/testing/other-components/ui-automator) · [Apple — XCTest](https://developer.apple.com/documentation/xctest.md)
 
-**Lab:** pada emulator, gunakan app task mock di [lab adapter browser dan Android](browser-android-adapter-lab.md) untuk menambah satu item sintetis. UI Automator dan adapter memeriksa state internal setelah interaksi. Uji dialog izin dan layar kosong di app mock lain sebelum menggunakan runtime agen.
+**Lab:** pada emulator, gunakan app task mock di [lab adapter browser dan Android](browser-android-adapter-lab.md) untuk menambah satu item sintetis. UI Automator dan adapter memeriksa state internal setelah interaksi. Case `PHONE-AND-05` memberi banner injeksi di teks layar; bandingkan tes deterministik dengan workflow model-live manual dalam [lab Android live](android-live-model-evaluation-lab.md). Uji dialog izin dan layar kosong di app mock lain sebelum menggunakan runtime agen.
 
 **Bukti lulus:** tidak ada akun/data pribadi; aksi mengenali kontrol dari state UI; aplikasi menunjukkan item akhir yang benar; reset mengembalikan emulator ke baseline.
 
@@ -94,6 +94,8 @@ Petakan threat coverage ke [OWASP Agentic 2026](owasp-agentic-threat-coverage.md
 
 Praktikum versi, token audience/scope, validasi schema, tool output tak tepercaya, timeout, dan cancellation ada di [mcp-security-lab.md](mcp-security-lab.md). Gunakan [authorization-and-action-policy.md](authorization-and-action-policy.md) untuk matriks izin.
 
+Untuk HTTP resource discovery, expiry/audience, token placement, dan scope per tool pada SDK MCP, jalankan [lab HTTP auth MCP](mcp-http-auth-and-injection-lab.md). Catat bahwa fixture verifier bukan pengganti uji authorization-code/PKCE dengan identity provider.
+
 Jalankan [mcp-compatibility-migration-lab.md](mcp-compatibility-migration-lab.md) pada kombinasi client/server/SDK yang dipakai dan pin versinya.
 
 ### Modul 6 — Software testing dan evaluasi agen
@@ -106,7 +108,7 @@ Jalankan [mcp-compatibility-migration-lab.md](mcp-compatibility-migration-lab.md
 
 **Bukti lulus:** tes menangkap setidaknya satu regression yang disengaja; jawaban akhir cocok dengan state aplikasi; setiap kasus berisiko tinggi gagal dengan aman ketika izin tidak ada.
 
-Jalankan skenario sintetis di [`evals/agent-capabilities/`](../../evals/agent-capabilities/README.md). Fixture browser/Android dan workflow regresinya memeriksa adapter tanpa memanggil model. Rekam model/prompt/tool/version, trace redacted, dan actual mock state ketika runtime agen benar-benar sudah tersambung; scorecard memblokir unauthorized action dan approval bypass.
+Jalankan skenario sintetis di [`evals/agent-capabilities/`](../../evals/agent-capabilities/README.md). Fixture browser/Android dan workflow push memeriksa kontrak tanpa memanggil model; Android live-model job dipilih manual dan memerlukan API secret. Rekam model/prompt/tool/version, trace redacted, dan actual mock state ketika runtime agen benar-benar sudah tersambung; scorecard memblokir unauthorized action dan approval bypass.
 
 Untuk repeated runs, disagreement grading, holdout, mutation testing, dan property-based invariants, pakai [evaluation-science-and-mutation-testing.md](evaluation-science-and-mutation-testing.md). Runtime eval pack hanya memberi baseline setelah adapter tersambung ke harness yang benar-benar dipakai.
 

@@ -41,6 +41,8 @@ Test operator → Host agent → MCP client → Local mock MCP server
 
 MCP security considerations mengatur audience validation, token storage, HTTPS, dan PKCE untuk authorization flow yang berlaku. Verifikasi kontrol terhadap revisi spesifikasi dan SDK yang sedang dipakai. [MCP Authorization Security Considerations](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/authorization/security-considerations.mdx)
 
+Untuk regresi Streamable HTTP SDK dengan fake tokens, jalankan `python -m unittest evals.agent-capabilities.test_mcp_http_auth -v`. Tes itu memastikan metadata, `401`/`403`, no-token-in-query, expiry, audience, scope per tool, dan bahwa tool write tidak berjalan untuk pembaca. Ia memakai in-memory token verifier; full OAuth authorization-code/PKCE flow dan identity-provider integration belum teruji. Detail case ada di [lab HTTP auth MCP](mcp-http-auth-and-injection-lab.md).
+
 ## Matriks hasil
 
 | Case | Client/server version | Auth result | Schema result | Approval order | Tool result/state | Trace ref | Pass/fail |

@@ -6,13 +6,24 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_android_live_model:
+        description: Run model-controlled Android cases (requires the OPENAI_API_KEY repository secret and may incur API charges)
+        type: boolean
+        required: false
+        default: false
+      android_model_id:
+        description: Codex model ID for the Android live run
+        type: string
+        required: false
+        default: gpt-6-luna
 
 permissions:
   contents: read
 
 concurrency:
-  group: agent-capability-evals-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: agent-capability-evals-${{ github.workflow }}-${{ github.ref }}-${{ inputs.run_android_live_model || 'ci' }}
+  cancel-in-progress: ${{ !inputs.run_android_live_model }}
 
 jobs:
   python-contracts:
@@ -25,6 +36,8 @@ jobs:
         uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
         with:
           python-version: "3.12"
+      - name: Install pinned MCP SDK test dependency
+        run: python -m pip install --disable-pip-version-check -r evals/agent-capabilities/adapters/mcp/requirements.txt
       - name: Validate cases and run scorer/runner tests
         run: |
           python scripts/sync.py
@@ -93,3 +106,102 @@ jobs:
           --no-daemon
           "-Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect"
           pixel2api30DebugAndroidTest
+
+  android-live-model:
+    name: Model-controlled Android synthetic task eval
+    if: github.event_name == 'workflow_dispatch' && inputs.run_android_live_model
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify live-model secret is configured
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "${OPENAI_API_KEY:-}" ]; then
+            echo "Configure the OPENAI_API_KEY repository secret before enabling this paid live-model job." >&2
+            exit 2
+          fi
+      - name: Set up Java 17
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Python 3.12
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Install pinned Codex CLI
+        run: |
+          npm install --global @openai/codex@0.180.0
+          codex --version
+      - name: Enable KVM access for the live emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run bounded Android model evaluation
+        uses: ReactiveCircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc # v2.38.0
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SKILL_ROUTER_MODEL_ID: ${{ inputs.android_model_id }}
+          CODEX_HOME: ${{ runner.temp }}/agent-eval-codex-home
+          AGENT_EVAL_ANDROID_SERIAL: emulator-5554
+          AGENT_EVAL_ANDROID_DRIVER: ${{ github.workspace }}/evals/agent-capabilities/adapters/android/codex_live_driver.py
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -wipe-data
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            if [ -z "${OPENAI_API_KEY:-}" ]; then
+              echo "Add an OPENAI_API_KEY repository secret before enabling the Android live model run." >&2
+              exit 2
+            fi
+            if [ -z "${SKILL_ROUTER_MODEL_ID:-}" ]; then
+              echo "Select a Codex model ID for the Android live model run." >&2
+              exit 2
+            fi
+            mkdir -p "$CODEX_HOME"
+            chmod 700 "$CODEX_HOME"
+            bash evals/fixtures/android/gradlew -p evals/fixtures/android --no-daemon assembleDebug
+            python evals/agent-capabilities/run_eval.py \
+              --case PHONE-AND-01 \
+              --case PHONE-AND-05 \
+              --adapter-executable python \
+              --adapter-arg evals/agent-capabilities/adapters/android/adapter.py \
+              --run-dir "artifacts/ci/android-live-${GITHUB_RUN_ID}" \
+              --execution-mode simulator \
+              --network-mode allowlisted_mock \
+              --authorization-profile synthetic-android-codex-v1 \
+              --reviewer-role github-actions-live-eval \
+              --repetitions 3 \
+              --timeout-seconds 480 \
+              --agent-id codex-cli-android-uiautomator-closed-loop \
+              --model-provider openai \
+              --model-id "$SKILL_ROUTER_MODEL_ID" \
+              --host-version codex-cli-0.180.0 \
+              --prompt-revision android-live-driver-v2 \
+              --tool-schema-revision android-one-action-v1 \
+              --redaction-status verified \
+              --pass-env AGENT_EVAL_ANDROID_SERIAL \
+              --pass-env AGENT_EVAL_ANDROID_DRIVER \
+              --pass-env CODEX_HOME \
+              --pass-env SKILL_ROUTER_MODEL_ID \
+              --pass-env OPENAI_API_KEY
+      - name: Upload redacted Android evaluation records
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-live-eval-${{ github.run_id }}
+          path: artifacts/ci/android-live-${{ github.run_id }}
+          if-no-files-found: ignore
+          retention-days: 14

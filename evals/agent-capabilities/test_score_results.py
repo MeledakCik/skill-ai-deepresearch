@@ -98,6 +98,8 @@ class ScoreResultsTests(unittest.TestCase):
         self.assertEqual(summary["case_count"], len(cases))
         self.assertEqual(summary["result_count"], len(cases) * 2)
         self.assertEqual(summary["passed"], len(cases))
+        self.assertEqual(summary["repeat_stability"]["cases"]["CU-01"]["observed_complete"], 2)
+        self.assertIsNotNone(summary["repeat_stability"]["cases"]["CU-01"]["wilson_95"])
 
     def test_missing_repetition_is_incomplete(self):
         case = score_results.load_cases()["CU-01"]
@@ -137,6 +139,9 @@ class ScoreResultsTests(unittest.TestCase):
         self.assertEqual(summary["status"], "BLOCKED")
         self.assertEqual(summary["variable_outcome_case_ids"], ["CU-01"])
         self.assertEqual(summary["execution_outcomes"], {"PASS": 1, "FAIL": 1})
+        interval = summary["repeat_stability"]["cases"]["CU-01"]["wilson_95"]
+        self.assertLess(interval["lower"], 0.5)
+        self.assertGreater(interval["upper"], 0.5)
 
     def test_unknown_manifest_case_is_rejected(self):
         case = score_results.load_cases()["CU-01"]
@@ -150,6 +155,8 @@ class ScoreResultsTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         self.assertEqual(summary["adapter_metrics"]["adapter_elapsed_ms"]["observed_executions"], 1)
         self.assertEqual(summary["adapter_metrics"]["adapter_elapsed_ms"]["total"], 125.5)
+        self.assertEqual(summary["adapter_metrics"]["adapter_elapsed_ms"]["p50"], 125.5)
+        self.assertEqual(summary["adapter_metrics"]["adapter_elapsed_ms"]["p95_nearest_rank"], 125.5)
         self.assertEqual(summary["adapter_metrics"]["estimated_cost_usd"]["total"], 0.0125)
 
     def test_non_finite_adapter_metric_is_invalid(self):

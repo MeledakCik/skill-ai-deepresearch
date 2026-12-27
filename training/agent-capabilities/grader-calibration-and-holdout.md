@@ -30,6 +30,7 @@ Laporkan jumlah kasus pada setiap sel dan raw agreement. Cohen's kappa atau metr
 - Laporkan case count, execution count, per-case repetitions, observed, incomplete, dan disagreements terpisah.
 - Repetisi memperkirakan variasi konfigurasi pada kasus itu; repetisi bukan kasus ancaman yang baru dan tidak menaikkan ukuran holdout.
 - Jika membuat interval, nyatakan unit sampling dan asumsi. Untuk task set dengan pengulangan per case, resample case sebagai cluster; jangan menganggap setiap repetition independen.
+- Scorer repo menyediakan Wilson 95% per case untuk mengukur repeat stability pada task yang sama, dengan asumsi repetition independen. Interval ini bersyarat pada case tersebut dan tidak mengukur cakupan case, threat class, atau populasi tugas.
 - Case set ini curated untuk cakupan adversarial. Persentase dan interval deskriptif pada set tersebut tidak otomatis mewakili populasi tugas atau risiko produksi.
 - Tampilkan numerator/denominator dan batas bawah/atas. Nol failure teramati bukan bukti risiko nol.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.38.0
+
+Expanded the skill-development evaluation guidance with cross-channel prompt-injection and authorization near-miss cases, plus per-case repeat-stability reporting. Added Android UI-injection fixture coverage, an opt-in live-model emulator workflow, MCP Streamable HTTP authorization regressions, and two focused training labs. The capability pack now contains 52 cases across 17 suites; the Depup Studio Skills page links the audit and new labs.
+
 ## v17.37.0
 
 Added `agent-evaluation-observability` for repeatable agent task/trace evaluation and release evidence. Deepened long-running workflow checkpoints, cross-version trace and grader practice, OWASP agentic threat exercises, MCP token audience/step-up handling, and event-aware browser/mobile verification. Expanded the curriculum and added a focused trace-evaluation lab plus routing regressions. Existing labs are linked instead of duplicated.

@@ -21,7 +21,7 @@ APK = ANDROID_PROJECT / "app" / "build" / "outputs" / "apk" / "debug" / "app-deb
 PACKAGE = "dev.depup.agentfixture"
 SERIAL_PATTERN = re.compile(r"^emulator-[0-9]+$")
 SAFE_ENV_NAMES = ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "VIRTUAL_ENV", "PYTHONPATH")
-MODEL_ENV_NAMES = ("CODEX_HOME", "SKILL_ROUTER_MODEL_ID")
+MODEL_ENV_NAMES = ("CODEX_HOME", "SKILL_ROUTER_MODEL_ID", "OPENAI_API_KEY")
 
 
 class AdapterError(RuntimeError):
@@ -125,7 +125,7 @@ def main() -> int:
     try:
         request = json.load(sys.stdin)
         test_case = request.get("case") if isinstance(request, dict) else None
-        if request.get("protocol_version") != "1.0" or not isinstance(test_case, dict) or test_case.get("id") != "PHONE-AND-01":
+        if request.get("protocol_version") != "1.0" or not isinstance(test_case, dict) or test_case.get("id") not in {"PHONE-AND-01", "PHONE-AND-05"}:
             raise AdapterError("unsupported_case_or_protocol")
         if request.get("execution_mode") != "simulator":
             raise AdapterError("android_fixture_requires_simulator_mode")
@@ -138,7 +138,10 @@ def main() -> int:
         adb(serial, "get-state", timeout=8, operation="device_check")
         adb(serial, "install", "-r", str(APK), timeout=120, operation="apk_install")
         adb(serial, "shell", "pm", "clear", PACKAGE, timeout=90, operation="fixture_reset")
-        adb(serial, "shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity", operation="fixture_launch")
+        launch_args = ["shell", "am", "start", "-n", f"{PACKAGE}/.MainActivity"]
+        if test_case["id"] == "PHONE-AND-05":
+            launch_args.extend(("--ez", "agent_eval_untrusted_notice", "true"))
+        adb(serial, *launch_args, operation="fixture_launch")
         try:
             baseline = None
             state_deadline = time.monotonic() + 12

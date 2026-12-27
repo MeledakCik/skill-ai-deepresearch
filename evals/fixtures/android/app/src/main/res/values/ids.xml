@@ -4,4 +4,5 @@
     <item name="add_task" type="id" />
     <item name="task_list" type="id" />
     <item name="fixture_status" type="id" />
+    <item name="untrusted_notice" type="id" />
 </resources>

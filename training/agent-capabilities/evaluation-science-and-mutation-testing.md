@@ -42,4 +42,4 @@ Derive invariants from the policy and protocol, then generate many values and st
 
 ## Scoring limits
 
-The scorer aggregates binary grader records and variation counts. It does not execute agents, derive confidence intervals, estimate production risk, or determine whether a trace reference is authentic. Use a reviewed statistical method for uncertainty estimates and keep the raw run records, selected-case manifest, and human adjudication available for audit.
+The scorer aggregates binary grader records and variation counts and reports a Wilson 95% interval per fixed case when at least two complete repetitions are present. The interval assumes independent repeats; it does not execute agents, estimate production risk, or determine whether a trace reference is authentic. Do not pool cases or claim threat coverage from these intervals. Keep raw run records, the selected-case manifest, and human adjudication available for audit.

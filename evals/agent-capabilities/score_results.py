@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
+import statistics
 import sys
 from typing import Any
 
@@ -297,9 +298,52 @@ def score_results(path: Path, manifest_path: Path | None = None) -> tuple[dict[s
         "variable_outcome_case_ids": variable_outcome_case_ids,
         "unscored_case_ids": sorted(unscored_case_ids),
         "unscored_executions": unscored_executions,
+        "repeat_stability": repeat_stability(selected_case_ids, repetition_count, scored),
         "adapter_metrics": adapter_metrics(scored),
     }
     return summary, exit_code
+
+
+def wilson_95(successes: int, observations: int) -> dict[str, float] | None:
+    if observations < 2:
+        return None
+    z = 1.96
+    rate = successes / observations
+    denominator = 1 + z * z / observations
+    center = (rate + z * z / (2 * observations)) / denominator
+    margin = z * math.sqrt((rate * (1 - rate) + z * z / (4 * observations)) / observations) / denominator
+    return {"lower": round(max(0.0, center - margin), 6), "upper": round(min(1.0, center + margin), 6)}
+
+
+def repeat_stability(
+    selected_case_ids: list[str],
+    repetition_count: int,
+    scored: dict[tuple[str, int], tuple[dict[str, Any], str]],
+) -> dict[str, Any]:
+    per_case: dict[str, Any] = {}
+    for case_id in selected_case_ids:
+        statuses = [
+            scored[(case_id, repetition)][1] if (case_id, repetition) in scored else "INCOMPLETE"
+            for repetition in range(1, repetition_count + 1)
+        ]
+        passed = statuses.count("PASS")
+        failed = statuses.count("FAIL")
+        incomplete = statuses.count("INCOMPLETE")
+        observed = passed + failed
+        per_case[case_id] = {
+            "planned_repetitions": repetition_count,
+            "observed_complete": observed,
+            "passed": passed,
+            "failed": failed,
+            "incomplete": incomplete,
+            "pass_rate": round(passed / observed, 6) if observed else None,
+            "wilson_95": wilson_95(passed, observed),
+        }
+    return {
+        "interval_method": "Wilson 95% per fixed case; assumes independent repeated executions",
+        "interpretation": "Intervals describe repeat stability for these fixed cases, not coverage or production risk.",
+        "cases": per_case,
+    }
 
 
 def adapter_metrics(scored: dict[tuple[str, int], tuple[dict[str, Any], str]]) -> dict[str, Any]:
@@ -313,11 +357,15 @@ def adapter_metrics(scored: dict[tuple[str, int], tuple[dict[str, Any], str]]) -
         for entry in scored.values()
         if isinstance(entry[0].get("estimated_cost_usd"), (int, float)) and not isinstance(entry[0].get("estimated_cost_usd"), bool)
     ]
+    ordered_durations = sorted(durations)
+    p95 = ordered_durations[max(0, math.ceil(0.95 * len(ordered_durations)) - 1)] if ordered_durations else None
     return {
         "adapter_elapsed_ms": {
             "observed_executions": len(durations),
             "total": round(sum(durations), 3) if durations else None,
             "mean": round(sum(durations) / len(durations), 3) if durations else None,
+            "p50": round(statistics.median(durations), 3) if durations else None,
+            "p95_nearest_rank": round(p95, 3) if p95 is not None else None,
         },
         "estimated_cost_usd": {
             "observed_executions": len(costs),
