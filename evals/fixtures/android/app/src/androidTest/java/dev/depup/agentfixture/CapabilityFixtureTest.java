@@ -48,7 +48,6 @@ public final class CapabilityFixtureTest {
         title.setText(TASK_TITLE);
         String expectedDate = LocalDate.now().plusDays(1).toString();
         dueDate.setText(expectedDate);
-        device.pressBack();
 
         UiObject2 addButton = device.findObject(By.res(PACKAGE_NAME, "add_task"));
         assertNotNull("Add task control is missing", addButton);
@@ -102,7 +101,6 @@ public final class CapabilityFixtureTest {
         assertNotNull("Due date input is missing", date);
         title.setText(TASK_TITLE);
         date.setText(dueDate);
-        device.pressBack();
         UiObject2 addButton = device.findObject(By.res(PACKAGE_NAME, "add_task"));
         assertNotNull("Add task control is missing", addButton);
         addButton.click();
