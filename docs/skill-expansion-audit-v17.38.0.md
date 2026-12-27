@@ -22,7 +22,7 @@ Deepen the existing agent-evaluation, software-testing, application-security, an
 - `git diff --check`: passed.
 - Workflow syntax check (`actionlint` v1.7.12): passed.
 - Depup Studio TypeScript typecheck and Next.js production build: passed.
-- Android managed-device instrumentation: pending the CI run triggered by the push; it is not counted as locally verified.
+- Post-push workflow run [52155106190](https://github.com/MeledakCik/skill-ai-deepresearch/actions/runs/52155106190): Python contracts, browser fixture regressions, and managed Pixel Android instrumentation all passed. The paid Android live-model job was skipped because this was a push event and the opt-in input defaults off.
 
 ## Evidence limits
 
