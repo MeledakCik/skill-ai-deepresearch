@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 31 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **17.38.0**.
+**Koleksi 31 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **17.39.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 17.38.0 |
+| Versi | 17.39.0 |
 | Koleksi | 31 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -27,6 +27,8 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 - **Dukungan lintas host:** direktori native dan adaptor instruksi; kemampuan tiap host dapat berbeda.
 - **Riset yang dapat diperiksa:** sumber primer, pemeriksaan silang, bukti berlawanan, batasan, dan tautan pendukung.
 - **Training dan evaluasi:** eval kemampuan agen memiliki 52 kasus sintetis dalam 17 suite, dengan materi untuk browser, Android, MCP, dan metode evaluasi.
+- **Pemeriksaan distribusi:** uji paket memeriksa keenam arsip platform, seluruh skill dan referensi, berkas host wajib, serta versi manifest.
+- **OAuth MCP:** fixture end-to-end lokal memeriksa discovery, PKCE, state/issuer, resource binding, penggunaan kode satu kali, panggilan tool, dan refresh token.
 - **Distribusi dari satu sumber:** generator menyelaraskan salinan skill, adaptor, manifest, dan arsip platform.
 
 ## Katalog skill
@@ -186,8 +188,10 @@ Petunjuk Android terdapat di [README adapter Android](evals/agent-capabilities/a
 ## Training dan dokumentasi
 
 - [Kurikulum training agen](training/agent-capabilities/curriculum.md)
+- [Lab OAuth MCP end-to-end](training/agent-capabilities/mcp-oauth-end-to-end-lab.md)
+- [Lab smoke test paket skill](training/agent-capabilities/platform-package-smoke-lab.md)
 - [Eval pack kemampuan agen](evals/agent-capabilities/README.md)
-- [Audit perluasan v17.38.0](docs/skill-expansion-audit-v17.38.0.md)
+- [Audit perluasan v17.39.0](docs/skill-expansion-audit-v17.39.0.md)
 - [Panduan platform](adapters/PLATFORMS.md)
 - [Riwayat perubahan](CHANGELOG.md)
 

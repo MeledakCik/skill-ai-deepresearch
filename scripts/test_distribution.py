@@ -1,4 +1,5 @@
 """Exercise the actual release builders in an isolated directory."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -24,19 +25,46 @@ class Distribution(unittest.TestCase):
                         self.assertTrue(content.startswith(f"---\nlast_verified: {sync.LAST_VERIFIED[key]}\n---\n\n"))
 
     def test_bundles(self):
+        body, expected_version = sync.frontmatter(sync.SRC.read_text(encoding="utf-8"))
+        sections = sync.sections(body)
         with TemporaryDirectory() as tmp:
-            for target in sync.PLATFORM_ARCHIVES:
+            for target, spec in sync.PLATFORM_ARCHIVES.items():
                 with self.subTest(target=target):
                     sync.make_platform_zip(target, Path(tmp))
                     with ZipFile(Path(tmp) / f"{sync.ROOT.name}-{target}.zip") as bundle:
                         self.assertIsNone(bundle.testzip())
-                        self.assertEqual(len(bundle.namelist()), len(set(bundle.namelist())))
-                        if "AGENTS.md" in bundle.namelist():
+                        names = set(bundle.namelist())
+                        self.assertEqual(len(bundle.namelist()), len(names))
+                        self.assertTrue(set(spec["required"]).issubset(names))
+                        if "AGENTS.md" in names:
                             self.assertNotIn(b"## Git publishing preference", bundle.read("AGENTS.md"))
-                        for name in bundle.namelist():
-                            if name.endswith("/mcp-workspace/SKILL.md"):
-                                ref = name[:-8] + "references/part-z4-computer-and-phone-actions.md"
-                                self.assertIn(ref, bundle.namelist())
+
+                        skill_root = next(
+                            prefix for prefix in ("skills", ".github/skills", ".opencode/skills")
+                            if prefix in spec["include"]
+                        )
+                        aliases = spec.get("skill_aliases", {})
+                        for skill_name, skill_spec in sync.SKILLS.items():
+                            package_name = aliases.get(skill_name, skill_name)
+                            skill_path = f"{skill_root}/{package_name}/SKILL.md"
+                            with self.subTest(skill=skill_name, file="SKILL.md"):
+                                self.assertIn(skill_path, names)
+                                skill_body = bundle.read(skill_path).decode("utf-8")
+                                self.assertIn(f"name: {package_name}", skill_body.splitlines()[:8])
+                            for key in skill_spec["refs"]:
+                                reference = sync.ref_filename(key, sections[key])
+                                path = f"{skill_root}/{package_name}/references/{reference}"
+                                with self.subTest(skill=skill_name, reference=reference):
+                                    self.assertIn(path, names)
+
+                        manifest = {
+                            "claude": ".claude-plugin/plugin.json",
+                            "codex": ".codex-plugin/plugin.json",
+                            "gemini": "gemini-extension.json",
+                        }.get(target)
+                        if manifest:
+                            with self.subTest(manifest=manifest):
+                                self.assertEqual(json.loads(bundle.read(manifest))["version"], expected_version)
 
     def test_local_files_stay_local(self):
         with TemporaryDirectory() as tmp, patch.object(sync, "ROOT", Path(tmp)):

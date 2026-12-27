@@ -1,5 +1,9 @@
 # Changelog
 
+## v17.39.0
+
+Added an MCP OAuth end-to-end fixture that exercises discovery, PKCE, state and issuer validation, resource binding, one-time authorization codes, tool invocation, and refresh. Platform distribution tests now verify all 31 skill cores and declared references in each of six bundles, required host files, and release manifest versions. Added focused OAuth and package smoke-test labs and clarified their evidence limits.
+
 ## v17.38.0
 
 Expanded the skill-development evaluation guidance with cross-channel prompt-injection and authorization near-miss cases, plus per-case repeat-stability reporting. Added Android UI-injection fixture coverage, an opt-in live-model emulator workflow, MCP Streamable HTTP authorization regressions, and two focused training labs. The capability pack now contains 52 cases across 17 suites; the Depup Studio Skills page links the audit and new labs.

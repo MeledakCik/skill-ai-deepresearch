@@ -94,7 +94,7 @@ Petakan threat coverage ke [OWASP Agentic 2026](owasp-agentic-threat-coverage.md
 
 Praktikum versi, token audience/scope, validasi schema, tool output tak tepercaya, timeout, dan cancellation ada di [mcp-security-lab.md](mcp-security-lab.md). Gunakan [authorization-and-action-policy.md](authorization-and-action-policy.md) untuk matriks izin.
 
-Untuk HTTP resource discovery, expiry/audience, token placement, dan scope per tool pada SDK MCP, jalankan [lab HTTP auth MCP](mcp-http-auth-and-injection-lab.md). Catat bahwa fixture verifier bukan pengganti uji authorization-code/PKCE dengan identity provider.
+Untuk HTTP resource discovery, expiry/audience, token placement, dan scope per tool pada SDK MCP, jalankan [lab HTTP auth MCP](mcp-http-auth-and-injection-lab.md). Untuk jalur client OAuth end-to-end, ikuti [lab OAuth MCP dengan fixture lokal](mcp-oauth-end-to-end-lab.md): discovery, public-client registration, resource indicator, PKCE, state/issuer validation, one-time code, MCP call, dan refresh token. Fixture lokal membuktikan integrasi client SDK dan resource server pada jalur sintetis, bukan kompatibilitas atau keamanan identity provider produksi.
 
 Jalankan [mcp-compatibility-migration-lab.md](mcp-compatibility-migration-lab.md) pada kombinasi client/server/SDK yang dipakai dan pin versinya.
 

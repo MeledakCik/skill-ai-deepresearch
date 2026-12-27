@@ -8,6 +8,8 @@ Materi riset dan kurikulum untuk kemampuan agen AI:
 - [Template threat model](agent-capabilities/threat-model-template.md)
 - [Red-team, observability, dan incident response](agent-capabilities/red-team-observability.md)
 - [Lab keamanan MCP](agent-capabilities/mcp-security-lab.md)
+- [Lab OAuth MCP end-to-end](agent-capabilities/mcp-oauth-end-to-end-lab.md)
+- [Lab smoke test paket skill lintas platform](agent-capabilities/platform-package-smoke-lab.md)
 - [Policy authorization dan aksi](agent-capabilities/authorization-and-action-policy.md)
 - [Jalur phone use Android dan iOS](agent-capabilities/phone-use-platform-matrix.md)
 - [Lab state dan memori agen](agent-capabilities/agent-state-memory-lab.md)
