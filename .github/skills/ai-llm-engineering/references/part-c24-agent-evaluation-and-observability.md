@@ -1,5 +1,7 @@
 ## C24. Agent Evaluation and Observability
 
+For concurrent workers, measure cancelled work and late results after a goal revision. Verify the accepted artifact against the current target, tenant and evidence revision. Run a counterfactual with one worker and compare elapsed time, total calls and residual disagreements. Keep model choice, task and budgets fixed. Count rejected handoffs and unknown trace gaps separately.
+
 Use this reference to design or review a benchmark and observability program for existing LLM agent configurations across task sets, versions or repeated runs. A one-off test matrix or application/integration test implementation belongs to `software-testing`; evaluating skill trigger quality belongs to `skill-development-and-evaluation`; ordinary runtime incident diagnosis belongs to `debugging-and-observability`.
 
 1. State the decision and target configuration: model, prompt, tools, policy, SDK, environment, task population, baseline and release threshold. Freeze representative, boundary, adversarial, permission, interruption and recovery cases before comparison. Keep development and holdout sets separate.

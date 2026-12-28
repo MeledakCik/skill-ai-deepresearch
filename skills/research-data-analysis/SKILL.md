@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.39.0"
+  version: "18.0.0"
   source: deep-research-domain-council
 ---
 
@@ -39,5 +39,6 @@ Full checklist: Part N of the deep-research-council skill (open only for high-st
 | File | Read when |
 |:---|:---|
 | `references/part-w-research-data-analysis-and-statistics.md` | Inspect data, choose statistical methods and report reproducible uncertainty |
+| `references/part-c19-data-pipeline-and-etl-reference.md` | ETL/ELT, CDC, idempotent backfill and data quality contracts |
 
 For a missing Part, find its lowercase ID under `../*/references/part-<id>-*.md`. The Part R workflow lives in `../deep-research-council/SKILL.md`.

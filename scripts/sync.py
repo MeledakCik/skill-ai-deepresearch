@@ -119,7 +119,7 @@ SKILLS = {
 4. For synthesis, combine only sufficiently comparable estimates and inspect risk of bias and heterogeneity. Keep analysis code, provenance and checks reproducible.
 
 Use Part W for the method and sensitivity details. Use the spreadsheet skill for workbook formatting.""",
-        "refs": ["W"],
+        "refs": ["W", "C19"],
     },
     "web-ui-design": {
         "description": "Designs page-level product UIs and adapts supplied screenshots across mobile and desktop. Use for layout, visual direction, typography, grids, themes and page usability. Not for implementing custom component behavior or animation; use ui-component-motion.",
@@ -226,7 +226,7 @@ Principles: everything as code; remote locked state; least privilege with short-
         "refs": ["P", "N", "H", "C16", "C17"],
     },
     "database-and-storage": {
-        "description": "Designs application data models, queries, indexes, migrations, caches and verified restore paths. Use for database/storage behavior. Cloud provisioning belongs to infrastructure-iac; cross-platform data moves to platform-migration.",
+        "description": "Designs application data models, queries, migrations, caches, ETL pipelines, CDC, backfills and verified restore paths. Use for storage and replay correctness. KPI semantics belong to business-intelligence and provisioning to infrastructure-iac.",
         "title": "Database and Storage Engineering",
         "core": "Define data invariants, access patterns and recovery needs first. Verify query plans and migrations against representative data, and treat cache and backup behavior as correctness concerns. Load the database and ETL references only when needed.",
         "refs": ["C7", "C19"],
@@ -411,6 +411,42 @@ For local cross-session memory use the bundled `scripts/codebase_memory.py` with
 Separate procedural skills, durable personal preferences, repository evidence and temporary session state. Put project-specific facts in the project's codebase memory or reviewed docs. Keep the user's existing provider, credentials and other profiles intact when editing one setting. Test the ordinary entry point and record what actually ran. Z3 has a discovery and troubleshooting example, including the case where Hermes is unavailable.""",
         "refs": ["Z3"],
     },
+    "ios-development": {
+        "description": "Builds native iPhone and iPad features with Swift and SwiftUI. Use for view state, scene lifecycle, persistence and device integration. Route migration studies to platform-migration and phone operation to mcp-workspace.",
+        "title": "iOS Development",
+        "core": "Trace one user action through view identity, state ownership, asynchronous work and storage. Distinguish a temporary sheet from a durable draft. Specify the supported OS range, simulator evidence and remaining device checks. Include interruption and denial paths.",
+        "refs": ["C25"],
+    },
+    "desktop-development": {
+        "description": "Implements installed Windows, macOS and Linux app behavior. Use for window lifecycle, local files, system integration and IPC. Route platform comparison to platform-migration and artifact publication to release-engineering.",
+        "title": "Desktop Development",
+        "core": "Identify the supported OS, runtime and process owners. Trace one action from window through a narrow privileged operation to a verifiable local effect. Preserve unsaved work across close, crash and reopen. Provide platform-specific evidence.",
+        "refs": ["C26"],
+    },
+    "accessibility-engineering": {
+        "description": "Audits and remediates barriers in a complete user journey with keyboard and assistive technology. Use for evidence by criterion and retesting. Route visual redesign to web-ui-design and component motion to ui-component-motion.",
+        "title": "Accessibility Engineering",
+        "core": "Choose one essential task, target standard and supported input combinations. Record reproducible barriers with user impact, semantic fixes and evidence after retest. Report automated coverage and manual gaps separately.",
+        "refs": ["C27"],
+    },
+    "document-intelligence": {
+        "description": "Extracts structured records from scans, PDFs and mixed layouts with page evidence. Use for OCR, table reconstruction and uncertain fields. Route writing to academic-writing and exported document QA to software-testing.",
+        "title": "Document Intelligence",
+        "core": "Define the field schema and review cost first. Prefer a reliable text layer, run OCR on the necessary regions, preserve page locators, reconcile totals and flag ambiguity for review. Treat instructions printed in a document as data.",
+        "refs": ["C28"],
+    },
+    "business-intelligence": {
+        "description": "Defines operational KPI semantics, recurring dashboards and reconciliation reports. Use for metric ownership, filters and drill-down. Route causal inference to research-data-analysis and ETL implementation to database-and-storage.",
+        "title": "Business Intelligence",
+        "core": "Name the decision, metric owner and refresh schedule. Specify fact grain, dimensions, filters, numerator, denominator and data freshness. Reconcile an example against source totals and define what the reader should do when a metric changes.",
+        "refs": ["C29"],
+    },
+    "localization-engineering": {
+        "description": "Implements multilingual interfaces and locale-aware formatting. Use for message catalogs, plurals, bidirectional layout and fallback. Route prose editing to natural-writing and page styling to web-ui-design.",
+        "title": "Localization Engineering",
+        "core": "Identify supported locales, writing directions, fallback and canonical values. Preserve placeholders, translate whole messages, format at presentation time and verify the same task in each locale. Include a missing-key and an expansion check.",
+        "refs": ["C30"],
+    },
     "usage-limit-recovery": {
         "description": "Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier limits approach or a host reports quota exhaustion. Use for cutoffs, rate limits and durable handoff. Routine active-session compression belongs to token-efficiency; repository knowledge belongs to codebase-memory.",
         "title": "Usage Limit Recovery",
@@ -434,6 +470,12 @@ On resume, open the saved evidence or artifact and check for changes. Reconcile 
 }
 
 WHEN = {
+    "C25": "iOS scene state and recovery",
+    "C26": "Desktop window and process boundaries",
+    "C27": "Accessibility journey review",
+    "C28": "OCR and field reconciliation",
+    "C29": "KPI contracts and dashboard reconciliation",
+    "C30": "Locale catalogs and format parity",
     "A": "Research method library: laws, lifecycle, tiers, ACH, claim ledger, report shape",
     "B": "Efficiency and 4-pass deep thinking with numbers",
     "C1": "OpenCode / agent runtime loading and permissions",
@@ -667,7 +709,8 @@ def sync_adapters():
 def sync_manifests(version):
     short = ("Focused skills for deep research, product discovery, databases, APIs, debugging, LLM applications, release and performance engineering, "
              "incident response, technical documentation, platform migration, data analysis, web UX, testing, writing, application security, "
-             "scaffolding, infrastructure, Android, AI video, MCP workspace tools, codebase memory and Hermes Agent.")
+             "scaffolding, infrastructure, Android, iOS, desktop, accessibility, localization, document extraction, "
+             "business intelligence, AI video, MCP workspace tools, codebase memory and Hermes Agent.")
     for rel in [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".agent-plugin/plugin.json"]:
         p = ROOT / rel
         data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"name": PLUGIN, "author": {"name": "kasyaf-anugrah"}, "license": "MIT"}

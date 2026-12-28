@@ -1,5 +1,7 @@
 ## C19. Data Pipeline and ETL Reference
 
+Worked replay: ingest (order 7, revision 2, amount 12), then revision 1 for 9, then the same revision 2 again. Use an event identity and a per-order version fence. The materialized result stays at 12. Quarantine a contradictory payload with the same revision. Apply tombstones with the same fence so a late backfill cannot resurrect a deletion. Commit partition offsets with durable writes or use replay-safe upserts. Reconcile unique input keys, quarantined rows, source total and checkpoint lag before promoting the new partition.
+
 Attached to `database-and-storage` and `research-data-analysis` for data movement and quality.
 
 Define source authority, record grain, schema, ordering, late-arrival behavior, retention and consumers before choosing batch, micro-batch or stream. Make units idempotent with stable IDs/checkpoints/merge keys; define deduplication, replay, backfill and poison-record handling. Do not claim exactly-once without naming and testing the transactional boundary. Validate schema, required fields, units, references, freshness, volume and distribution; quarantine bad records with lineage. Backfill bounded resumable partitions, compare counts and aggregates, and record cutover/rollback boundaries. Reprocessing must not duplicate external effects. Publish transformation version, run ID, offsets/watermarks and quality results; propagate minimization and deletion rules.

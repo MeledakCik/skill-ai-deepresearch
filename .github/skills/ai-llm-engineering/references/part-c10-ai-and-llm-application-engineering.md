@@ -4,6 +4,10 @@ last_verified: 2026-12-24
 
 ## C10. AI and LLM Application Engineering
 
+For an adaptive planner keep a typed checkpoint with goal revision, authorized actions, source revisions, remaining calls, last verified effect and pending request IDs. Each step must reduce a named uncertainty or complete a subgoal. On a contradicted observation invalidate dependent facts and replan from the last verified checkpoint. Stop repeated identical action/state pairs. Reserve a final verification call. Reconcile uncertain writes before any retry.
+
+Example: the user switches a weekly report to monthly after a worker starts. Advance the goal revision, cancel the old worker and reject a late weekly result. Reuse raw records only if scope and snapshot still match. Recompute aggregates and compare their sum to the source. For a handoff send a scoped evidence locator and deadline, collect results by revision, and resolve disagreement with an authoritative read. Track wasted calls and unresolved conflicts.
+
 Build and evaluate LLM-backed product features. Runtime/profile setup belongs to `hermes-agent`; general tool operations to `mcp-workspace`; context budgeting to `token-efficiency`.
 
 1. Define task quality and a versioned regression set before prompt/model changes. Cover ordinary, boundary, adversarial and refusal cases. Separate deterministic checks from blinded human ratings; keep holdouts distinct and record prompt/model/evaluator versions.

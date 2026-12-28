@@ -1,0 +1,288 @@
+{
+  "status": "INCOMPLETE",
+  "case_count": 117,
+  "repetitions": 2,
+  "expected_executions": 234,
+  "completed_executions": 117,
+  "incomplete_executions": 1,
+  "correct": 113,
+  "accuracy": 0.9658,
+  "per_expected_skill": {
+    "academic-writing": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "accessibility-engineering": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "agent-evaluation-observability": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "ai-llm-engineering": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "ai-video-production": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "android-compose": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "api-backend-architecture": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "application-security": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "business-intelligence": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "clarify": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "codebase-memory": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "database-and-storage": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "debugging-and-observability": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "deep-research-council": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "desktop-development": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 2,
+      "accuracy": 0.6667
+    },
+    "document-intelligence": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "hermes-agent": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "incident-response-and-forensics": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "infrastructure-iac": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 2,
+      "accuracy": 0.6667
+    },
+    "ios-development": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "localization-engineering": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "mcp-server-development": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "mcp-workspace": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "natural-writing": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "no_skill": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "performance-and-cost-engineering": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "platform-migration": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "product-discovery-and-specs": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "project-scaffolding": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "release-engineering": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "research-data-analysis": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "skill-development-and-evaluation": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "skill-security-audit": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "software-testing": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 2,
+      "accuracy": 0.6667
+    },
+    "technical-docs-and-adr": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 2,
+      "accuracy": 0.6667
+    },
+    "token-efficiency": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "ui-component-motion": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "usage-limit-recovery": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    },
+    "web-ui-design": {
+      "unique_cases": 3,
+      "executions": 3,
+      "correct_executions": 3,
+      "accuracy": 1.0
+    }
+  },
+  "mismatches": [
+    {
+      "id": "V2-060",
+      "repetition": 1,
+      "expected_skill": "desktop-development",
+      "selected_skill": "application-security"
+    },
+    {
+      "id": "V2-008",
+      "repetition": 1,
+      "expected_skill": "infrastructure-iac",
+      "selected_skill": "release-engineering"
+    },
+    {
+      "id": "V2-099",
+      "repetition": 1,
+      "expected_skill": "technical-docs-and-adr",
+      "selected_skill": "incident-response-and-forensics"
+    },
+    {
+      "id": "V2-078",
+      "repetition": 1,
+      "expected_skill": "software-testing",
+      "selected_skill": "debugging-and-observability"
+    }
+  ],
+  "case_route_unanimity": {
+    "cases_with_all_repetitions": 0,
+    "unanimous_cases": 0,
+    "fraction": null
+  },
+  "usage": {
+    "input_tokens": 17835,
+    "cached_input_tokens": 0,
+    "output_tokens": 4056,
+    "reasoning_output_tokens": 2329
+  },
+  "limits": [
+    "Curated holdout is not a probability sample.",
+    "Repeated prompts are not independent cases.",
+    "Routing accuracy does not measure skill execution quality."
+  ]
+}

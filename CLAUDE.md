@@ -11,7 +11,7 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/academic-writing/SKILL.md`: Guides academic writing for skripsi, tesis and disertasi (S1-S3, Bab I-V), journal papers, research proposals and lab reports, with claim-evidence mapping and verified citations.
 - `skills/project-scaffolding/SKILL.md`: Sets up new software projects: stack research with versions verified from official registries, architecture decision records, repo structure, quality rails and one working vertical slice.
 - `skills/infrastructure-iac/SKILL.md`: Plans, writes and reviews cloud infrastructure and delivery pipelines (Terraform or OpenTofu, Kubernetes, CI/CD, observability, backups and DR) using an author/reviewer workflow with human approval before any production change.
-- `skills/database-and-storage/SKILL.md`: Designs application data models, queries, indexes, migrations, caches and verified restore paths.
+- `skills/database-and-storage/SKILL.md`: Designs application data models, queries, migrations, caches, ETL pipelines, CDC, backfills and verified restore paths.
 - `skills/api-backend-architecture/SKILL.md`: Designs API contracts and backend runtime behavior, including pagination, idempotency, rate limits, retries and service evolution.
 - `skills/debugging-and-observability/SKILL.md`: Finds runtime root causes with hypotheses, logs, metrics, traces and profiling.
 - `skills/ai-llm-engineering/SKILL.md`: Designs LLM-backed applications and agent workflows, including planning loops, memory, tool policy, RAG, structured output and model routing.
@@ -32,4 +32,10 @@ This project ships focused skills. Load only the one that matches the task, and 
 - `skills/mcp-workspace/SKILL.md`: Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks.
 - `skills/codebase-memory/SKILL.md`: Saves and recalls concise, verifiable project knowledge across sessions in a Git worktree.
 - `skills/hermes-agent/SKILL.md`: Configures and troubleshoots Nous Research Hermes Agent skills, profiles, memory, toolsets and MCP connections.
+- `skills/ios-development/SKILL.md`: Builds native iPhone and iPad features with Swift and SwiftUI.
+- `skills/desktop-development/SKILL.md`: Implements installed Windows, macOS and Linux app behavior.
+- `skills/accessibility-engineering/SKILL.md`: Audits and remediates barriers in a complete user journey with keyboard and assistive technology.
+- `skills/document-intelligence/SKILL.md`: Extracts structured records from scans, PDFs and mixed layouts with page evidence.
+- `skills/business-intelligence/SKILL.md`: Defines operational KPI semantics, recurring dashboards and reconciliation reports.
+- `skills/localization-engineering/SKILL.md`: Implements multilingual interfaces and locale-aware formatting.
 - `skills/usage-limit-recovery/SKILL.md`: Preserves verified partial work and resumes interrupted tasks when session, weekly or free-tier limits approach or a host reports quota exhaustion.

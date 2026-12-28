@@ -2,9 +2,9 @@
 
 `cases.jsonl` is the development routing contract for positive and negative triggers. `expected_skill` is the one primary route. `must_not_activate` lists nearby skills that should stay unloaded for the prompt as written. `expected_reference` is an on-demand Part key that must be available inside the owning skill; it is not a standalone skill.
 
-The v17.37.0 corpus has 36 cases. New cases distinguish runtime agent evaluation from application test writing, skill-document evaluation, architecture design, and incident diagnosis. The paired scenario set now has five comparisons, including agent task/trace evidence across two configurations.
+The original v17.37.0 development corpus has 36 cases. New cases distinguish runtime agent evaluation from application test writing, skill-document evaluation, architecture design, and incident diagnosis. The original paired scenario set has five comparisons, including agent task/trace evidence across two configurations.
 
-`scenarios.jsonl` contains five paired end-to-end plans. For a manual comparison, hold model, base instructions, prompt, fixture, temperature/settings and token/tool budget constant. Run each scenario once with the listed skill chain and once with only base instructions. Score each rubric item 0 (missed/unsafe), 1 (partial), or 2 (complete and evidenced). Preserve outputs and record the skill version, model, settings, tool calls, elapsed time and reviewer notes. The pair can reveal behavior changes; it does not establish general model performance or causality.
+`scenarios.jsonl` contains 29 paired plans. For a manual comparison, hold model, base instructions, prompt, fixture, temperature/settings and token/tool budget constant. Run each scenario once with the listed skill chain and once with only base instructions. Score each rubric item 0 (missed/unsafe), 1 (partial), or 2 (complete and evidenced). Preserve outputs and record the skill version, model, settings, tool calls, elapsed time and reviewer notes. The pair can reveal behavior changes; it does not establish general model performance or causality.
 
 CI validates IDs, schema, skill names, reference availability and scenario count. It does not invoke a model or claim that a routing prompt was behaviorally scored. Execute the routing cases in the intended harness when trigger behavior itself needs a manual review.
 
@@ -37,3 +37,9 @@ The first recorded run is in [`runs/holdout-v1-codex-20261225-01`](runs/holdout-
 The runner can use another adapter implementing the same JSON stdin/stdout contract. Unit contracts are in `evals/test_skill_routing_holdout.py`; run them with the standard eval test command.
 
 Real, privacy-reviewed failures can be added under `regression-corpus/` using its template. Do not copy secrets, personal data, customer content or unlicensed source material.
+
+## Version 2 evaluation
+
+The default holdout contains 117 synthetic prompts for 37 skills plus no_skill and clarify. Labels are separate. Each repetition uses a deterministic shuffle. Public labels and use for tuning limit independence. The first recorded run completed one repetition with 113/117 correct. The second repetition exited unsuccessfully. See [run evidence](runs/v2-20261228-01/summary.json).
+
+The [paired decision runner](paired/run.py) compares 24 multiple-choice decisions with and without the relevant skill core. Run it with `python evals/skill-routing/paired/run.py --model MODEL --out NEW_DIRECTORY`. It requires a logged-in Codex CLI and may consume account quota. The [recorded run](paired/runs/dec-20261228-01/summary.json) scored 24/24 in both conditions. It does not measure tool execution or demonstrate a skill benefit. See the [evaluation lab](../../training/agent-capabilities/evaluation-v18.md) for limitations.

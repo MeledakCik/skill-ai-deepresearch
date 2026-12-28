@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import os
+import random
 from pathlib import Path
 import re
 import subprocess
@@ -21,7 +22,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-HOLDOUT = HERE / "holdout-v1"
+HOLDOUT = HERE / "holdout-v2"
 PROMPTS_PATH = HOLDOUT / "prompts.jsonl"
 LABELS_PATH = HOLDOUT / "labels.jsonl"
 SAFE_BASE_ENV = (
@@ -76,7 +77,7 @@ def load_holdout() -> tuple[list[dict[str, str]], dict[str, str], list[str]]:
         from scripts import sync  # type: ignore[import-not-found]
     except ImportError as exc:
         raise DataError("cannot load the skill registry") from exc
-    skills = list(sync.SKILLS)
+    skills = [*sync.SKILLS, "no_skill", "clarify"]
     labels = {item["id"]: item["expected_skill"] for item in label_rows}
     unknown_skills = sorted(set(labels.values()) - set(skills))
     if unknown_skills:
@@ -223,7 +224,8 @@ def run(args: argparse.Namespace) -> int:
         "schema_version": "1.0",
         "run_id": run_id,
         "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "dataset": "holdout-v1",
+        "dataset": HOLDOUT.name,
+        "order": "Random(repetition).shuffle on file order",
         "prompt_count": len(prompts),
         "repetitions": args.repetitions,
         "prompt_set_sha256": sha256(PROMPTS_PATH),
@@ -244,13 +246,15 @@ def run(args: argparse.Namespace) -> int:
     command = [args.adapter_executable, *args.adapter_arg]
 
     for repetition in range(1, args.repetitions + 1):
+        ordered = prompts.copy()
+        random.Random(repetition).shuffle(ordered)
         request = {
             "protocol_version": "1.0",
             "run_id": run_id,
             "repetition": repetition,
             "timeout_seconds": max(1, int(args.timeout_seconds) - 5),
             "skill_names": skills,
-            "cases": prompts,
+            "cases": ordered,
         }
         failure: str | None = None
         response: Any = None

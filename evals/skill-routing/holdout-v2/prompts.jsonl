@@ -1,0 +1,117 @@
+{"id":"V2-001","prompt":"Estimate the effect with clustered observations and a sensitivity analysis."}
+{"id":"V2-002","prompt":"Susun langkah pemulihan insiden berikut dengan rantai penguasaan bukti."}
+{"id":"V2-003","prompt":"Rencanakan pemulihan tabel dan verifikasi konsistensi hasil restore."}
+{"id":"V2-004","prompt":"Reproduce and remediate a keyboard trap across the full sign-up journey."}
+{"id":"V2-005","prompt":"Petakan kesetaraan fitur jika editor web ini dipindahkan ke iPad."}
+{"id":"V2-006","prompt":"Choose an index for this tenant filter and explain the query plan."}
+{"id":"V2-007","prompt":"Audit alur bayar dengan pembaca layar dan catat hambatan per kriteria."}
+{"id":"V2-008","prompt":"Draft a Kubernetes deployment pipeline with a recovery plan for a failed rollout."}
+{"id":"V2-009","prompt":"Pilih yang paling cocok. Saya belum memberikan pilihan atau tujuan."}
+{"id":"V2-010","prompt":"Pertahankan pilihan navigasi Swift setelah aplikasi iPhone kembali aktif."}
+{"id":"V2-011","prompt":"Simpan keputusan pemilihan driver di catatan worktree dengan bukti kode."}
+{"id":"V2-012","prompt":"Implement a lifecycle-aware Kotlin screen collecting a flow."}
+{"id":"V2-013","prompt":"Revise this journal abstract to align methods and results with my supplied table."}
+{"id":"V2-014","prompt":"Tinjau rencana Terraform untuk private subnet dan state bersama."}
+{"id":"V2-015","prompt":"Find which span causes the request timeout using these samples."}
+{"id":"V2-016","prompt":"Set a p95 budget and compare bundle sizes before and after route splitting."}
+{"id":"V2-017","prompt":"Buat panel geser dengan drag, tombol Escape dan animasi yang bisa dikurangi."}
+{"id":"V2-018","prompt":"Use the connected MCP tool to list my authorized draft titles."}
+{"id":"V2-019","prompt":"Reconcile the district totals in a recurring sales scorecard."}
+{"id":"V2-020","prompt":"Suggest a visual grid and typography for our reporting homepage."}
+{"id":"V2-021","prompt":"Pilih arsitektur model kecil dan besar untuk klasifikasi dan perencanaan agen."}
+{"id":"V2-022","prompt":"Petakan kontrol atas data sensitif yang melewati service dan browser dalam aplikasi kami."}
+{"id":"V2-023","prompt":"Which studies directly support this headline about urban trees? Give a source ledger."}
+{"id":"V2-024","prompt":"Tentukan gerbang rilis dari perbandingan trace tiga konfigurasi agen."}
+{"id":"V2-025","prompt":"Return the lowercase form of HELLO."}
+{"id":"V2-026","prompt":"Rancang kamus metrik aktivasi dengan filter, pemilik, dan jalur penelusuran."}
+{"id":"V2-027","prompt":"Rancang batas memori untuk asisten lintas organisasi."}
+{"id":"V2-028","prompt":"Pulihkan tugas yang tertunda saat jatah sesi terakhir habis."}
+{"id":"V2-029","prompt":"Rancang respons 429 dan kebijakan retry untuk API publik."}
+{"id":"V2-030","prompt":"Define the smallest useful scope for our first shared inbox."}
+{"id":"V2-031","prompt":"Tinjau izin unduhan dan akses berkas dalam plugin skill lokal ini."}
+{"id":"V2-032","prompt":"Measure repeated prompt overhead and choose a smaller context budget."}
+{"id":"V2-033","prompt":"Kurangi token konteks dengan tetap menyimpan bukti wajib."}
+{"id":"V2-034","prompt":"Fix it. There is no prior task or attachment."}
+{"id":"V2-035","prompt":"Perbaiki state saat rotasi pada layar Jetpack Compose ini."}
+{"id":"V2-036","prompt":"Buat threat model defensif untuk otorisasi tenant pada API milik kami."}
+{"id":"V2-037","prompt":"Periksa urutan fokus dan pemulihan kesalahan dengan teknologi bantu."}
+{"id":"V2-038","prompt":"Siapkan fondasi repo baru pemesanan tiket beserta satu alur kerja."}
+{"id":"V2-039","prompt":"Ukur pengaruh cache CDN pada latensi dan biaya per permintaan."}
+{"id":"V2-040","prompt":"Perbarui ingatan repo setelah file konfigurasi berganti nama."}
+{"id":"V2-041","prompt":"Buat arahan kamera untuk iklan animasi orisinal berdurasi dua puluh detik."}
+{"id":"V2-042","prompt":"Berapa hasil penjumlahan 2 dan 3?"}
+{"id":"V2-043","prompt":"Prioritaskan kebutuhan pengguna untuk rilis awal dan rumuskan indikator keberhasilan."}
+{"id":"V2-044","prompt":"Tangani konflik simpan di dua jendela aplikasi Windows lokal."}
+{"id":"V2-045","prompt":"Buat kontrak endpoint pencarian dengan cursor yang tahan perubahan data."}
+{"id":"V2-046","prompt":"Kurangi biaya tiap transaksi sukses dengan profil beban ini."}
+{"id":"V2-047","prompt":"Susun struktur awal monorepo kosong dengan satu fitur katalog yang bisa dipakai."}
+{"id":"V2-048","prompt":"Keep an installed macOS editor usable after an external monitor disconnects."}
+{"id":"V2-049","prompt":"Bedakan kebocoran koneksi dan antrean macet berdasarkan metrik insiden ini."}
+{"id":"V2-050","prompt":"Buat tes karakterisasi sebelum mengganti modul kasir lama."}
+{"id":"V2-051","prompt":"Plan a staged move from native desktop to the browser with rollback points."}
+{"id":"V2-052","prompt":"Susun navigasi aplikasi Android dengan ViewModel dan daftar detail."}
+{"id":"V2-053","prompt":"Ada indikasi salah akses dokumen internal. Buat rencana preservasi bukti dan pemulihan."}
+{"id":"V2-054","prompt":"Tulis angka setelah 7 saja."}
+{"id":"V2-055","prompt":"Periksa kecocokan checksum dan versi sebelum distribusi aplikasi."}
+{"id":"V2-056","prompt":"Sunting pengumuman ini agar ringkas dan hangat tanpa mengubah tanggal."}
+{"id":"V2-057","prompt":"Ambil baris barang dari scan nota dengan bukti halaman dan sel yang meragukan."}
+{"id":"V2-058","prompt":"Reconcile the conflicting official dates in these two public announcements."}
+{"id":"V2-059","prompt":"Susun kerangka Bab III untuk skripsi survei mahasiswa."}
+{"id":"V2-060","prompt":"Batasi akses berkas antara renderer dan proses utama aplikasi Electron."}
+{"id":"V2-061","prompt":"Assess whether this bundled skill script reads more configuration than needed."}
+{"id":"V2-062","prompt":"Turunkan keluhan pengguna ini menjadi PRD dan kriteria penerimaan."}
+{"id":"V2-063","prompt":"Tambahkan cek scope pada handler server MCP sintetis ini."}
+{"id":"V2-064","prompt":"Animate the selected tab indicator across varying label widths."}
+{"id":"V2-065","prompt":"Di emulator terpilih, buka tugas demo dan baca statusnya."}
+{"id":"V2-066","prompt":"Plan a six-shot generated clip with continuity and an iteration budget."}
+{"id":"V2-067","prompt":"Susun catatan rilis dari tag dan daftar artefak yang sudah disetujui."}
+{"id":"V2-068","prompt":"Bandingkan kegagalan dua versi agen melalui jejak alat dan state akhir."}
+{"id":"V2-069","prompt":"Check the selected Nous Hermes toolset configuration."}
+{"id":"V2-070","prompt":"Apa kompromi memindahkan aplikasi Android aktif ke web tanpa kehilangan mode offline?"}
+{"id":"V2-071","prompt":"Pisahkan dua deskripsi skill yang sering dipilih bersamaan secara keliru."}
+{"id":"V2-072","prompt":"Ubah faktur PDF campuran menjadi data terstruktur dengan posisi tiap kolom."}
+{"id":"V2-073","prompt":"Tuliskan keputusan arsitektur antrean ini dalam ADR yang dapat ditinjau."}
+{"id":"V2-074","prompt":"Buat panduan onboarding pengembang dari struktur repo yang sudah ada."}
+{"id":"V2-075","prompt":"Ukur apakah petunjuk SKILL.md ini memicu pada tugas yang keliru."}
+{"id":"V2-076","prompt":"Recall and verify the previously recorded project constraint against current files."}
+{"id":"V2-077","prompt":"Define repeated-run metrics and grader calibration for the deployed assistant."}
+{"id":"V2-078","prompt":"Diagnose why the checkout browser test passes only on its second run."}
+{"id":"V2-079","prompt":"Pindahkan pesan formulir ke katalog terjemahan dengan placeholder yang tetap."}
+{"id":"V2-080","prompt":"Write paired tasks to compare this reusable agent instruction with its absence."}
+{"id":"V2-081","prompt":"Make this apology sound candid while keeping the commitments intact."}
+{"id":"V2-082","prompt":"Apakah kesimpulan berubah jika nilai hilang diperlakukan berbeda?"}
+{"id":"V2-083","prompt":"Definisikan KPI retensi mingguan dan cocokkan dashboard dengan buku transaksi."}
+{"id":"V2-084","prompt":"Susun modul OpenTofu untuk environment staging yang bisa direplikasi."}
+{"id":"V2-085","prompt":"Rancang pengujian properti untuk fungsi pengurutan keranjang."}
+{"id":"V2-086","prompt":"Atur koneksi MCP pada profil Hermes lokal yang dipilih."}
+{"id":"V2-087","prompt":"Buat editor SwiftUI yang memulihkan draf saat scene dibuka ulang."}
+{"id":"V2-088","prompt":"Lacak asal jeda sesekali setelah deploy dari trace dan log yang ada."}
+{"id":"V2-089","prompt":"Prepare a phased rollout and a binary rollback checklist for this build."}
+{"id":"V2-090","prompt":"Buang pengulangan dari paragraf profil studio ini."}
+{"id":"V2-091","prompt":"Bootstrap an empty service repo with one runnable endpoint and architecture decisions."}
+{"id":"V2-092","prompt":"Benahi hirarki halaman daftar inventori untuk ponsel dari gambar ini."}
+{"id":"V2-093","prompt":"Sesuaikan tata letak mockup ini ke viewport tablet."}
+{"id":"V2-094","prompt":"Review the authorization boundaries of our internal web application design."}
+{"id":"V2-095","prompt":"Fix a stale async response when switching iPad detail views."}
+{"id":"V2-096","prompt":"Specify idempotency key semantics for the retrying checkout client."}
+{"id":"V2-097","prompt":"Susun shot list dan prompt video produk dari foto milik studio."}
+{"id":"V2-098","prompt":"Selidiki klaim vendor A soal penghematan energi dengan bukti independen."}
+{"id":"V2-099","prompt":"Turn these known recovery steps into an on-call runbook."}
+{"id":"V2-100","prompt":"Fix Arabic plural categories and direction for the order count UI."}
+{"id":"V2-101","prompt":"Mengapa profil Hermes kedua tidak menemukan panduan yang sudah dipasang?"}
+{"id":"V2-102","prompt":"Lanjutkan yang tadi. Ini pesan pertama tanpa konteks lain."}
+{"id":"V2-103","prompt":"Kuota mingguan hampir habis. Simpan status dan langkah untuk lanjut nanti."}
+{"id":"V2-104","prompt":"Rapikan proposal disertasi berikut sesuai format kampus dan sitasi."}
+{"id":"V2-105","prompt":"Reconstruct a multi-page scanned table and mark uncertain OCR digits."}
+{"id":"V2-106","prompt":"Beri skor risiko instalasi dari manifest paket instruksi agen ini."}
+{"id":"V2-107","prompt":"Implementasikan server dengan resources MCP dan validasi per tool."}
+{"id":"V2-108","prompt":"Baca judul tiket contoh di tab aktif tanpa mengeditnya."}
+{"id":"V2-109","prompt":"Design a retrieval loop with schema checks and a fallback for missing evidence."}
+{"id":"V2-110","prompt":"Pastikan pergantian bahasa mengubah tampilan mata uang tanpa mengubah nilainya."}
+{"id":"V2-111","prompt":"Ukur bias akibat responden yang tidak kembali di gelombang kedua."}
+{"id":"V2-112","prompt":"Organize a timeline and containment handoff for a suspected compromise."}
+{"id":"V2-113","prompt":"Temukan pembacaan dokumen berulang yang menghabiskan konteks agen."}
+{"id":"V2-114","prompt":"Design an MCP transport that resumes safely after a dropped connection."}
+{"id":"V2-115","prompt":"Prepare a recovery checkpoint before the session hits its limit."}
+{"id":"V2-116","prompt":"Rancang replay impor CDC saat data terlambat dan ada ID ganda."}
+{"id":"V2-117","prompt":"Implement an interruptible accordion that retains keyboard focus."}

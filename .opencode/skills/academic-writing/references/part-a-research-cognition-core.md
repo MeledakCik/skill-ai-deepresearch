@@ -15,6 +15,8 @@
 
 ## A1. Research Lifecycle (8 Stages)
 
+For reproducible citation checks, map each material claim to a snapshot ID, opened source, date, locator, excerpt and evidence direction. Check the locator and quoted passage against that snapshot. Group copied reports by common origin. Compare populations, units, denominators and time windows before labeling a contradiction. Route unresolved conflicts to review. Mechanical matching only establishes that text occurs in a source. Assess support and credibility separately.
+
 ```
 S0 Triage → S1 Clarify & Brief → S2 Plan (RQ tree + hypotheses) → S3 Retrieve (breadth)
 → S4 Deepen (chase, verify, falsify) → S5 Synthesize (ACH + ledger) → S6 Write → S7 Verify & Ship

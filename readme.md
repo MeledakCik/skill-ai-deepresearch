@@ -1,13 +1,13 @@
 # Deep Research Domain Council
 
-**Koleksi 31 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **17.39.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.0.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 17.39.0 |
-| Koleksi | 31 skill fokus; referensi dimuat saat diperlukan |
+| Versi | 18.0.0 |
+| Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
 | Pemegang hak cipta | Cikawan (Kasyaf) dan Ival Ramzi |
@@ -22,11 +22,11 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 
 ## Fitur utama
 
-- **Skill fokus:** 31 panduan dengan pemicu positif dan batas cakupan yang jelas.
+- **Skill fokus:** 37 panduan dengan pemicu positif dan batas cakupan yang jelas.
 - **Referensi on-demand:** detail mendalam dipisah dari instruksi inti agar hanya dimuat saat relevan.
 - **Dukungan lintas host:** direktori native dan adaptor instruksi; kemampuan tiap host dapat berbeda.
 - **Riset yang dapat diperiksa:** sumber primer, pemeriksaan silang, bukti berlawanan, batasan, dan tautan pendukung.
-- **Training dan evaluasi:** eval kemampuan agen memiliki 52 kasus sintetis dalam 17 suite, dengan materi untuk browser, Android, MCP, dan metode evaluasi.
+- **Training dan evaluasi:** eval kemampuan agen memiliki 172 kasus sintetis dalam 18 suite, dengan materi untuk browser, Android, MCP, dan metode evaluasi.
 - **Pemeriksaan distribusi:** uji paket memeriksa keenam arsip platform, seluruh skill dan referensi, berkas host wajib, serta versi manifest.
 - **OAuth MCP:** fixture end-to-end lokal memeriksa discovery, PKCE, state/issuer, resource binding, penggunaan kode satu kali, panggilan tool, dan refresh token.
 - **Distribusi dari satu sumber:** generator menyelaraskan salinan skill, adaptor, manifest, dan arsip platform.
@@ -65,6 +65,12 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 | `technical-docs-and-adr` | ADR, RFC, diagram, runbook, dan dokumentasi engineering. |
 | `performance-and-cost-engineering` | Latensi, bottleneck, sumber daya, dan biaya per unit. |
 | `release-engineering` | Versi, artefak, pemeriksaan rilis, rollout, dan rollback. |
+| `ios-development` | SwiftUI, siklus scene, penyimpanan dan pemulihan draf. |
+| `desktop-development` | Jendela, IPC, akses berkas dan pemulihan aplikasi desktop. |
+| `accessibility-engineering` | Audit alur keyboard dan teknologi bantu beserta pemeriksaan ulang. |
+| `document-intelligence` | OCR, tabel dan verifikasi data dengan lokasi halaman. |
+| `business-intelligence` | Definisi KPI, dashboard dan rekonsiliasi sumber. |
+| `localization-engineering` | Katalog pesan, plural, arah teks dan format lokal. |
 
 ### Keamanan dan operasi
 
@@ -163,7 +169,7 @@ Arsip platform ditulis ke direktori induk repositori. Gunakan `python scripts/sy
 
 ~~~text
 deep-research-domain-council-plugin/
-├── skills/                         # 31 skill dan referensinya
+├── skills/                         # 37 skill dan referensinya
 ├── deep-research-domain-council/   # spesifikasi induk untuk generator
 ├── adapters/                       # adaptor lintas platform dan chat
 ├── evals/                          # evaluasi routing dan kemampuan agen
@@ -191,7 +197,7 @@ Petunjuk Android terdapat di [README adapter Android](evals/agent-capabilities/a
 - [Lab OAuth MCP end-to-end](training/agent-capabilities/mcp-oauth-end-to-end-lab.md)
 - [Lab smoke test paket skill](training/agent-capabilities/platform-package-smoke-lab.md)
 - [Eval pack kemampuan agen](evals/agent-capabilities/README.md)
-- [Audit perluasan v17.39.0](docs/skill-expansion-audit-v17.39.0.md)
+- [Audit perluasan v18.0.0](docs/skill-expansion-audit-v18.0.0.md)
 - [Panduan platform](adapters/PLATFORMS.md)
 - [Riwayat perubahan](CHANGELOG.md)
 
@@ -200,3 +206,15 @@ Petunjuk Android terdapat di [README adapter Android](evals/agent-capabilities/a
 Repositori ini menggunakan [MIT License](LICENSE).
 
 **Hak cipta © 2026 Cikawan (Kasyaf) dan Ival Ramzi.**
+
+## Evaluasi v18.0
+
+Katalog memiliki 37 skill. Routing v2 berisi 117 prompt dengan label terpisah, termasuk permintaan tanpa skill dan klarifikasi. Hasil yang tersimpan mencatat 113/117 benar pada pengulangan pertama. Pengulangan kedua gagal diselesaikan. Lihat [hasil routing](evals/skill-routing/runs/v2-20261228-01/summary.json).
+
+[Benchmark keputusan berpasangan](evals/skill-routing/paired/runs/dec-20261228-01/summary.json) menjalankan 24 skenario sintetis dengan dan tanpa panduan skill. Keduanya mendapat 24/24. Hasil ini belum menunjukkan peningkatan pada skenario tersebut. Latihan pilihan ganda ini tidak menjalankan alat atau mengukur keberhasilan tugas nyata.
+
+Jalankan ulang benchmark dengan python evals/skill-routing/paired/run.py --model MODEL --out DIREKTORI_BARU. Perintah membutuhkan Codex CLI yang sudah masuk dan dapat memakai kuota model. Lihat [lab evaluasi v18](training/agent-capabilities/evaluation-v18.md) untuk batas bukti dan langkah pemeriksaan.
+
+[Lab evaluasi v18](training/agent-capabilities/evaluation-v18.md) · [Audit katalog](docs/skill-expansion-audit-v18.0.0.md)
+
+Run routing tambahan [v2-02](evals/skill-routing/runs/v2-20261228-02/summary.json) juga mencatat 113/117 benar. Kedua run memakai prompt yang sama.

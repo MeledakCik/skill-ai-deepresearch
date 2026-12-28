@@ -16,7 +16,7 @@ def jsonl(name):
 
 class SkillRoutingTests(unittest.TestCase):
     def test_catalog_size_and_descriptions(self):
-        self.assertEqual(len(sync.SKILLS), 31)
+        self.assertEqual(len(sync.SKILLS), 37)
         for name, spec in sync.SKILLS.items():
             with self.subTest(skill=name):
                 self.assertLessEqual(len(spec["description"]), sync.DESC_LIMIT)
@@ -39,8 +39,8 @@ class SkillRoutingTests(unittest.TestCase):
 
     def test_end_to_end_pairs_and_regression_template(self):
         scenarios = jsonl("scenarios.jsonl")
-        self.assertGreaterEqual(len(scenarios), 3)
-        self.assertLessEqual(len(scenarios), 5)
+        self.assertGreaterEqual(len(scenarios), 20)
+        self.assertEqual(len({s["id"] for s in scenarios}), len(scenarios))
         for scenario in scenarios:
             with self.subTest(scenario=scenario["id"]):
                 self.assertTrue(scenario["without_skill"].strip())

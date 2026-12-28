@@ -26,3 +26,5 @@ Materi riset dan kurikulum untuk kemampuan agen AI:
 - [Lab resiliensi dan kill switch](agent-capabilities/resilience-and-circuit-breaker-lab.md)
 - [Bukti aksesibilitas mobile](agent-capabilities/mobile-accessibility-evidence.md)
 - [Kalibrasi grader, holdout, dan ketidakpastian](agent-capabilities/grader-calibration-and-holdout.md)
+
+- [Lab evaluasi v18](agent-capabilities/evaluation-v18.md)

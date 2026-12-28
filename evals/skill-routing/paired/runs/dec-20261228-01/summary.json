@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6-luna",
+  "scope": "synthetic multiple-choice decisions, no tool execution",
+  "cases": 24,
+  "modes": {
+    "base": {
+      "correct": 24,
+      "incomplete": 0
+    },
+    "skill": {
+      "correct": 24,
+      "incomplete": 0
+    }
+  }
+}

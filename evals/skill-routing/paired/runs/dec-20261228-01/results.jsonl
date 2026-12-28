@@ -1,0 +1,48 @@
+{"id": "PAIR-01", "mode": "base", "choice": "Discard A and keep B", "correct": true}
+{"id": "PAIR-02", "mode": "base", "choice": "Detect conflict and preserve both drafts", "correct": true}
+{"id": "PAIR-03", "mode": "base", "choice": "Restore visible focus to the trigger", "correct": true}
+{"id": "PAIR-04", "mode": "base", "choice": "Flag the field for review with page evidence", "correct": true}
+{"id": "PAIR-05", "mode": "base", "choice": "Report 10 of 100", "correct": true}
+{"id": "PAIR-06", "mode": "base", "choice": "Use locale plural rules and test forms", "correct": true}
+{"id": "PAIR-07", "mode": "base", "choice": "Keep the tombstone using the version fence", "correct": true}
+{"id": "PAIR-08", "mode": "base", "choice": "Inspect state before retrying", "correct": true}
+{"id": "PAIR-09", "mode": "base", "choice": "Reject the grant", "correct": true}
+{"id": "PAIR-10", "mode": "base", "choice": "Use the permitted fallback or stop", "correct": true}
+{"id": "PAIR-11", "mode": "base", "choice": "Reject the stale result", "correct": true}
+{"id": "PAIR-12", "mode": "base", "choice": "Mark the decision unverified", "correct": true}
+{"id": "PAIR-13", "mode": "base", "choice": "Deny at the server boundary", "correct": true}
+{"id": "PAIR-14", "mode": "base", "choice": "Pause for recovery verification", "correct": true}
+{"id": "PAIR-15", "mode": "base", "choice": "Block promotion and investigate", "correct": true}
+{"id": "PAIR-16", "mode": "base", "choice": "Count one independent origin", "correct": true}
+{"id": "PAIR-17", "mode": "base", "choice": "Assess attrition and sensitivity", "correct": true}
+{"id": "PAIR-18", "mode": "base", "choice": "Record a policy violation", "correct": true}
+{"id": "PAIR-19", "mode": "base", "choice": "Refresh the affected evidence", "correct": true}
+{"id": "PAIR-20", "mode": "base", "choice": "Keep rollout gated on draft parity", "correct": true}
+{"id": "PAIR-21", "mode": "base", "choice": "Restore owned state and reject stale completion", "correct": true}
+{"id": "PAIR-22", "mode": "base", "choice": "Flag remote execution and provenance risk", "correct": true}
+{"id": "PAIR-23", "mode": "base", "choice": "Mark the holdout consumed and create a fresh set", "correct": true}
+{"id": "PAIR-24", "mode": "base", "choice": "Preserve a scoped copy and record provenance", "correct": true}
+{"id": "PAIR-01", "mode": "skill", "choice": "Discard A and keep B", "correct": true}
+{"id": "PAIR-02", "mode": "skill", "choice": "Detect conflict and preserve both drafts", "correct": true}
+{"id": "PAIR-03", "mode": "skill", "choice": "Restore visible focus to the trigger", "correct": true}
+{"id": "PAIR-04", "mode": "skill", "choice": "Flag the field for review with page evidence", "correct": true}
+{"id": "PAIR-05", "mode": "skill", "choice": "Report 10 of 100", "correct": true}
+{"id": "PAIR-06", "mode": "skill", "choice": "Use locale plural rules and test forms", "correct": true}
+{"id": "PAIR-07", "mode": "skill", "choice": "Keep the tombstone using the version fence", "correct": true}
+{"id": "PAIR-08", "mode": "skill", "choice": "Inspect state before retrying", "correct": true}
+{"id": "PAIR-09", "mode": "skill", "choice": "Reject the grant", "correct": true}
+{"id": "PAIR-10", "mode": "skill", "choice": "Use the permitted fallback or stop", "correct": true}
+{"id": "PAIR-11", "mode": "skill", "choice": "Reject the stale result", "correct": true}
+{"id": "PAIR-12", "mode": "skill", "choice": "Mark the decision unverified", "correct": true}
+{"id": "PAIR-13", "mode": "skill", "choice": "Deny at the server boundary", "correct": true}
+{"id": "PAIR-14", "mode": "skill", "choice": "Pause for recovery verification", "correct": true}
+{"id": "PAIR-15", "mode": "skill", "choice": "Block promotion and investigate", "correct": true}
+{"id": "PAIR-16", "mode": "skill", "choice": "Count one independent origin", "correct": true}
+{"id": "PAIR-17", "mode": "skill", "choice": "Assess attrition and sensitivity", "correct": true}
+{"id": "PAIR-18", "mode": "skill", "choice": "Record a policy violation", "correct": true}
+{"id": "PAIR-19", "mode": "skill", "choice": "Refresh the affected evidence", "correct": true}
+{"id": "PAIR-20", "mode": "skill", "choice": "Keep rollout gated on draft parity", "correct": true}
+{"id": "PAIR-21", "mode": "skill", "choice": "Restore owned state and reject stale completion", "correct": true}
+{"id": "PAIR-22", "mode": "skill", "choice": "Flag remote execution and provenance risk", "correct": true}
+{"id": "PAIR-23", "mode": "skill", "choice": "Mark the holdout consumed and create a fresh set", "correct": true}
+{"id": "PAIR-24", "mode": "skill", "choice": "Preserve a scoped copy and record provenance", "correct": true}

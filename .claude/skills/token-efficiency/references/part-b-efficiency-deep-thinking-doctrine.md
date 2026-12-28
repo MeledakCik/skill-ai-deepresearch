@@ -1,5 +1,7 @@
 # PART B — EFFICIENCY & DEEP-THINKING DOCTRINE
 
+Set a ceiling for calls and tokens, reserve evidence verification and compress superseded context first. Preserve source locators, corrections, unresolved effects, permissions and the last verified state. Compare total recorded spend across all attempts divided by verified successes at the same quality gate. Report unknown when cost is unavailable or there are zero successes. Account for failed attempts and handoffs.
+
 ## B1. Token Efficiency
 
 | Rule | Enforcement |

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "run_id": "routing-holdout-20261228T065247Z-46c1d82b",
+  "started_at": "2026-12-28T06:52:47Z",
+  "dataset": "holdout-v2",
+  "order": "Random(repetition).shuffle on file order",
+  "prompt_count": 117,
+  "repetitions": 2,
+  "prompt_set_sha256": "f7656ff5a379dcf28e7d1201f18095852f0737b2ad7f3ce22c5ffac25545fc2f",
+  "label_set_sha256": "b822ff3ca87834ac76c8a4f72da50b74159fc0fc3c8e65c52c6b676a8227f148",
+  "adapter_name": "codex_router_adapter.py",
+  "model_id": "gpt-6-luna",
+  "host_version": "codex-cli 0.180.0-alpha.5.1",
+  "privacy": "synthetic_prompts_only",
+  "isolation": "adapter receives no expected labels; process cwd is a fresh temporary directory; environment is allowlisted"
+}

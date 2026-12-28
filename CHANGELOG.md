@@ -1,5 +1,9 @@
 # Changelog
 
+## v18.0.0
+
+Added six focused skills for iOS, desktop, accessibility, document extraction, business intelligence and localization. Expanded routing to 117 prompts, paired decision evaluation to 24 scenarios, and synthetic capability cases to 172. Package checks now include both Gemini skill directories. Added bilingual detail pages and learning paths in Depup Studio.
+
 ## v17.39.0
 
 Added an MCP OAuth end-to-end fixture that exercises discovery, PKCE, state and issuer validation, resource binding, one-time authorization codes, tool invocation, and refresh. Platform distribution tests now verify all 31 skill cores and declared references in each of six bundles, required host files, and release manifest versions. Added focused OAuth and package smoke-test labs and clarified their evidence limits.

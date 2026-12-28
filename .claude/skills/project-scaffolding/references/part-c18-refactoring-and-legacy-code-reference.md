@@ -1,5 +1,7 @@
 ## C18. Refactoring and Legacy-Code Reference
 
+Before replacing a legacy reader, replay a frozen corpus through both versions in a side-effect-free harness. Normalize only documented differences such as generated request IDs. Compare errors, ordering, null handling and downstream events. Example: a legacy parser accepts leading zeroes in identifiers. Preserve the string during dual reads and quarantine mismatches. Keep a single writer. Move one cohort behind a reversible switch, record rollback time and retire the old reader only after every consumer can read the new data.
+
 Attached to `software-testing` and `project-scaffolding`; it shares their behavior-preservation and quality-rail work.
 
 Map entry points, contracts, dependencies and data ownership first. Check dynamic/reflection/plugin paths before declaring code dead. Add characterization tests for observable behavior and important errors before restructuring; label known defects instead of silently freezing them as requirements. Refactor through small reversible seams. A strangler route needs ownership, routing, parity checks, compatible data and a retirement condition. Run codemods/AST rewrites with preview, file allowlist, idempotency check and before/after diff in a disposable branch/worktree. Verify behavior, performance-sensitive paths and recovery. Report residual legacy paths and measured change, not “cleaner” as an unsupported result.

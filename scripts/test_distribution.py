@@ -10,7 +10,7 @@ import sync
 
 class Distribution(unittest.TestCase):
     def test_skill_catalog_and_verified_reference_metadata(self):
-        self.assertEqual(len(sync.SKILLS), 31)
+        self.assertEqual(len(sync.SKILLS), 37)
         body, _ = sync.frontmatter(sync.SRC.read_text(encoding="utf-8"))
         sections = sync.sections(body)
         for name, spec in sync.SKILLS.items():
@@ -39,23 +39,21 @@ class Distribution(unittest.TestCase):
                         if "AGENTS.md" in names:
                             self.assertNotIn(b"## Git publishing preference", bundle.read("AGENTS.md"))
 
-                        skill_root = next(
-                            prefix for prefix in ("skills", ".github/skills", ".opencode/skills")
-                            if prefix in spec["include"]
-                        )
+                        roots = [prefix for prefix in ("skills", ".gemini/skills", ".github/skills", ".opencode/skills")
+                                 if prefix in spec["include"]]
+                        self.assertTrue(roots)
                         aliases = spec.get("skill_aliases", {})
-                        for skill_name, skill_spec in sync.SKILLS.items():
-                            package_name = aliases.get(skill_name, skill_name)
-                            skill_path = f"{skill_root}/{package_name}/SKILL.md"
-                            with self.subTest(skill=skill_name, file="SKILL.md"):
-                                self.assertIn(skill_path, names)
-                                skill_body = bundle.read(skill_path).decode("utf-8")
-                                self.assertIn(f"name: {package_name}", skill_body.splitlines()[:8])
-                            for key in skill_spec["refs"]:
-                                reference = sync.ref_filename(key, sections[key])
-                                path = f"{skill_root}/{package_name}/references/{reference}"
-                                with self.subTest(skill=skill_name, reference=reference):
-                                    self.assertIn(path, names)
+                        for skill_root in roots:
+                            for skill_name, skill_spec in sync.SKILLS.items():
+                                package_name = aliases.get(skill_name, skill_name)
+                                skill_path = f"{skill_root}/{package_name}/SKILL.md"
+                                with self.subTest(root=skill_root, skill=skill_name):
+                                    self.assertIn(skill_path, names)
+                                    skill_body = bundle.read(skill_path).decode("utf-8")
+                                    self.assertIn(f"name: {package_name}", skill_body.splitlines()[:8])
+                                    for key in skill_spec["refs"]:
+                                        reference = sync.ref_filename(key, sections[key])
+                                        self.assertIn(f"{skill_root}/{package_name}/references/{reference}", names)
 
                         manifest = {
                             "claude": ".claude-plugin/plugin.json",

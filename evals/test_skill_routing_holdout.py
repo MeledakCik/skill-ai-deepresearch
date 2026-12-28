@@ -21,8 +21,9 @@ class SkillRoutingHoldoutTests(unittest.TestCase):
         self.prompts, self.labels, self.skills = run_holdout.load_holdout()
 
     def test_holdout_is_separate_and_covers_every_catalog_skill(self):
-        self.assertEqual(len(self.prompts), 31)
-        self.assertEqual(set(self.labels.values()), set(sync.SKILLS))
+        self.assertEqual(len(self.prompts), 117)
+        self.assertEqual(len({row["prompt"] for row in self.prompts}), 117)
+        self.assertEqual(set(self.labels.values()), set(sync.SKILLS) | {"no_skill", "clarify"})
         self.assertTrue(all(set(case) == {"id", "prompt"} for case in self.prompts))
         self.assertTrue(all("expected_skill" not in case for case in self.prompts))
 
@@ -69,13 +70,13 @@ print(json.dumps({{'predictions': predictions, 'usage': {{'input_tokens': 120, '
         self.assertEqual(exit_code, 0)
         self.assertEqual(stderr, "")
         self.assertEqual(summary["status"], "COMPLETE")
-        self.assertEqual(summary["expected_executions"], 62)
-        self.assertEqual(summary["correct"], 62)
-        self.assertEqual(len(records), 62)
+        self.assertEqual(summary["expected_executions"], 234)
+        self.assertEqual(summary["correct"], 234)
+        self.assertEqual(len(records), 234)
         self.assertEqual({record["repetition"] for record in records}, {1, 2})
-        self.assertEqual(summary["case_route_unanimity"]["unanimous_cases"], 31)
-        self.assertEqual(summary["per_expected_skill"]["software-testing"]["unique_cases"], 1)
-        self.assertEqual(summary["per_expected_skill"]["software-testing"]["executions"], 2)
+        self.assertEqual(summary["case_route_unanimity"]["unanimous_cases"], 117)
+        self.assertEqual(summary["per_expected_skill"]["software-testing"]["unique_cases"], 3)
+        self.assertEqual(summary["per_expected_skill"]["software-testing"]["executions"], 6)
 
     def test_invalid_skill_is_incomplete_and_raw_adapter_output_is_not_saved(self):
         temporary, _root, run_dir, exit_code, _stdout, _stderr = self.run_adapter(corrupt=True)

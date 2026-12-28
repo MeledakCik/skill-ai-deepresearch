@@ -1,11 +1,11 @@
 ---
 name: database-and-storage
 description: >-
-  Designs application data models, queries, indexes, migrations, caches and verified restore paths. Use for database/storage behavior. Cloud provisioning belongs to infrastructure-iac; cross-platform data moves to platform-migration.
+  Designs application data models, queries, migrations, caches, ETL pipelines, CDC, backfills and verified restore paths. Use for storage and replay correctness. KPI semantics belong to business-intelligence and provisioning to infrastructure-iac.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "17.39.0"
+  version: "18.0.0"
   source: deep-research-domain-council
 ---
 
