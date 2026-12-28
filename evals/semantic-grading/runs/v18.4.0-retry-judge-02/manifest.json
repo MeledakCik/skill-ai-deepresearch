@@ -1,0 +1,7 @@
+{
+  "model": "gpt-6-luna",
+  "digest_format": "UTF-8 LF",
+  "packet_sha256": "729b6bee85164e69efa1d49bab354e6e5aa5383e2718a9bad01a8b15833273e6",
+  "failed_batches": 0,
+  "scope": "Model judgment only; not independent human calibration"
+}

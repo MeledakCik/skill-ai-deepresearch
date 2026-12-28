@@ -1,5 +1,9 @@
 # Changelog
 
+## v18.4.0
+
+Added scenario-specific grading for 37 paired responses, blinded review packets, evidence validation, reviewer agreement and adjudication. Critical checks use authoritative state when available. The pilot regrades the synthetic v18.3 answers and preserves failed attempts. Independent human calibration remains open.
+
 ## v18.3.0
 
 Added catalog-wide decision and distribution checks, reran routing regression with CLI boundaries, and added a synthetic MCP-to-CLI bridge with payload-bound approval and receipts. Clarified desktop, infrastructure and workspace triggers. Added the CLI-Anything design reference and refreshed site downloads and audit evidence.

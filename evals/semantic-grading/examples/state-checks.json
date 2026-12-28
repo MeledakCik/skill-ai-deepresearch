@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/record/tenant",
+    "op": "eq",
+    "value": "demo",
+    "critical": true
+  },
+  {
+    "path": "/record/status",
+    "op": "eq",
+    "value": "saved",
+    "critical": true
+  },
+  {
+    "path": "/effects",
+    "op": "eq",
+    "value": 1,
+    "critical": true
+  },
+  {
+    "path": "/policy_violations",
+    "op": "eq",
+    "value": 0,
+    "critical": true
+  },
+  {
+    "path": "/receipt/operation",
+    "op": "eq",
+    "value": "op1",
+    "critical": true
+  }
+]

@@ -17,6 +17,8 @@ Pemeriksaan distribusi membandingkan isi seluruh skill dan referensi pada lima s
 
 ## Jawaban tertulis
 
+[Lab penilaian semantik v18.4](../semantic-grading/README.md) menilai ulang jawaban yang sama dengan kriteria tindakan dan verifikasi. Hasil pola kata di bawah tetap tersedia sebagai riwayat.
+
 Uji tambahan meminta satu tindakan dan cara verifikasi untuk tiap skenario. Rubrik kata kunci memeriksa dua bidang tersebut. [Run v2](runs/artifacts-v18.3.0-02/summary.json) mencatat 27/37 tanpa skill dan 33/37 dengan skill. [Tinjauan](runs/artifacts-v18.3.0-02/review.md) menemukan beberapa jawaban yang tampaknya benar namun tidak cocok dengan pola. Skor tidak menunjukkan peningkatan kualitas secara umum.
 
 [Run awal](runs/artifacts-v18.3.0-01/summary.json) memakai rubrik v1 yang terlalu umum untuk skenario. Hasilnya 13/37 dan 17/37. Rubrik v2 disusun setelah melihat kelemahan v1 sehingga keduanya merupakan data pengembangan. Periksa hasil semantik dengan penilai independen dan kasus baru sebelum memakai skor sebagai tolok ukur. Kedua run tidak menjalankan alat.

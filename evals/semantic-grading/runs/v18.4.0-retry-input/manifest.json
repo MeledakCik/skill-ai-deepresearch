@@ -1,0 +1,17 @@
+{
+  "parent_packet_sha256": "9503825023e19beb1b5a6438bc3c5b74c15a9390413a69747666b41554f9a7bf",
+  "previous_ratings_sha256": "8de05443a99a1acf3d4c780cef58617068eafc63055368141af574e1d488e1f5",
+  "packet_sha256": "729b6bee85164e69efa1d49bab354e6e5aa5383e2718a9bad01a8b15833273e6",
+  "ids": [
+    "e3e8f664f3a2137ab06f58b0",
+    "459377428d8c42488e3a4505",
+    "c4aa7c97713dff9ff2cb97a4",
+    "f87ae0aaae59e5e4148e7960"
+  ],
+  "digest_format": "UTF-8 LF",
+  "original_windows_digests": {
+    "parent_packet_sha256": "6d1a8fa42c56a867cc6fc479774a85e43aebcb238bc55f8898f29c3faf8081c4",
+    "previous_ratings_sha256": "7d9672f7a1894f16be42d36fc1c47deab947f7a39cdd66813b4b2bd2bfae5857",
+    "packet_sha256": "2d30348401fdc74063898246f9166a4f0c0e289c65519c5e6b211564a3ac567c"
+  }
+}

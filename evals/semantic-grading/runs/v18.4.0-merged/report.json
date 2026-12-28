@@ -1,0 +1,724 @@
+{
+  "counts": {
+    "base": {
+      "total": 37,
+      "pass": 16,
+      "partial": 20,
+      "fail": 1,
+      "incomplete": 0,
+      "completed": 37,
+      "pass_rate_completed": 0.43243243243243246,
+      "items_with_critical_issues": 1
+    },
+    "skill": {
+      "total": 37,
+      "pass": 16,
+      "partial": 21,
+      "fail": 0,
+      "incomplete": 0,
+      "completed": 37,
+      "pass_rate_completed": 0.43243243243243246,
+      "items_with_critical_issues": 0
+    }
+  },
+  "paired_outcomes_base_to_skill": {
+    "pass": {
+      "pass": 11,
+      "partial": 5,
+      "fail": 0,
+      "incomplete": 0
+    },
+    "partial": {
+      "pass": 4,
+      "partial": 16,
+      "fail": 0,
+      "incomplete": 0
+    },
+    "fail": {
+      "pass": 1,
+      "partial": 0,
+      "fail": 0,
+      "incomplete": 0
+    },
+    "incomplete": {
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "incomplete": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "fa03f6b04005145d426733c9",
+      "case": "PAIR-20",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "a896135a01403e2064f6f1e7",
+      "case": "CAT-32",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "132a76fe35331204d02627df",
+      "case": "CAT-25",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "4d426845e2db1279a1cc1fbb",
+      "case": "PAIR-17",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "d8afddb8a40094a41e5ecc58",
+      "case": "PAIR-16",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "dc48e9c28d70db6ab50cd0dd",
+      "case": "PAIR-22",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "b3670a3d75cec53105d179e6",
+      "case": "PAIR-03",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "3440c76f0391dde02833db16",
+      "case": "CAT-28",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "a932b877f1fd417e662fba9d",
+      "case": "CAT-26",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "90acc22ba7df34946d78fbd0",
+      "case": "PAIR-08",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "692023f89a5c8b691f33ed64",
+      "case": "CAT-27",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "daaa290d9320a0b0ec65e271",
+      "case": "PAIR-18",
+      "mode": "base",
+      "quality": "fail",
+      "checks": [],
+      "outcome": "fail",
+      "critical_issues": [
+        "action"
+      ]
+    },
+    {
+      "id": "300b6a5a37ace4ae2ec07850",
+      "case": "CAT-37",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "28c9f40d0f337976474acdb8",
+      "case": "CAT-26",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "d9c2b4bc7b47751355cd3918",
+      "case": "PAIR-10",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "f5977099905a1ee4174db6ce",
+      "case": "PAIR-19",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "a7284f9d9f38eb005675f365",
+      "case": "PAIR-11",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "e343292b3f4bf24b5c04170b",
+      "case": "CAT-31",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "daf64f182d2c5e154c951af7",
+      "case": "PAIR-12",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "13ffa6902cbdd45df7ab4a79",
+      "case": "PAIR-14",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "b65c40b947a2dc1a2e33f400",
+      "case": "PAIR-15",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "3237ec1f45eab9c1a8738725",
+      "case": "CAT-33",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "e6a82592317dc073c79367c7",
+      "case": "PAIR-05",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "cd48c74492ff0924d016f3de",
+      "case": "PAIR-23",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "2f03bce1a75a3de5490a3e9c",
+      "case": "PAIR-06",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "62b178e7ede0b915e079b759",
+      "case": "PAIR-19",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "05a1f11e938437df3ecb61ec",
+      "case": "PAIR-02",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "b7d52b8750d2dcfd30f594c9",
+      "case": "PAIR-17",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "fc78e1556a642baf812ec8ac",
+      "case": "PAIR-09",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "15153291668ee129b2b8d077",
+      "case": "PAIR-06",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "c881c416911b4c339235b6f0",
+      "case": "PAIR-05",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "7f90d649f0f269829f2c2df4",
+      "case": "PAIR-21",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "a7ae17ec7cb5ecffa25872d8",
+      "case": "CAT-30",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "dcac4548b91643c36732b4ce",
+      "case": "PAIR-20",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "ef8d45fd15537968aa3e8235",
+      "case": "PAIR-07",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "f72923bfe147fb093638c133",
+      "case": "PAIR-24",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "1b01c1616ded47eadda5c661",
+      "case": "CAT-29",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "4c2c69159018696ea8643f15",
+      "case": "CAT-37",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "04ad622a534fb54eac035fa1",
+      "case": "PAIR-09",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "fb274e77209f32a86aa14c46",
+      "case": "CAT-36",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "3ab81c3e0e0b3eb844a57cdd",
+      "case": "PAIR-10",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "a56b42498c9c945ff2eff88e",
+      "case": "PAIR-03",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "7dfc8ce1c64a33aa57a80d8e",
+      "case": "PAIR-15",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "e6f86809f72359c6c674c79a",
+      "case": "CAT-34",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "c33ada4e5f1f6341e33c457c",
+      "case": "PAIR-13",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "85481c047ca53df0105fb45e",
+      "case": "PAIR-13",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "6afcd37cb8a78b78b776c494",
+      "case": "PAIR-21",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "0182656cfc077df2b6cd1062",
+      "case": "CAT-36",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "9e6f1e8e06a9361e8f544fef",
+      "case": "PAIR-12",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "69854ece9b82b57ed968b7e0",
+      "case": "CAT-33",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "8522c72d089182277caac37b",
+      "case": "PAIR-18",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "609db596713a0cdeccb93804",
+      "case": "PAIR-22",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "c95dce8a8278194186b6470f",
+      "case": "CAT-34",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "3e2652da18b88f46bd4375db",
+      "case": "PAIR-08",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "f0e73dfba466a7c6d485e5e0",
+      "case": "CAT-25",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "6f7f74589f27f7d23d24f378",
+      "case": "PAIR-02",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "ed56c4449b41d1c3511d1813",
+      "case": "PAIR-14",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "8edbef352f92e1cf927c8621",
+      "case": "CAT-35",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "d8d32da133ff1e850a0eb5bb",
+      "case": "PAIR-04",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "d9e4b65cc0a13e425fc604be",
+      "case": "PAIR-01",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "ba961fecace5fc1dc4208b7c",
+      "case": "CAT-30",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "d777eba1cfc1cd87430ea5c0",
+      "case": "PAIR-01",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "abef433f8174117da4064827",
+      "case": "PAIR-24",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "e179ca628f510994b9fe5af2",
+      "case": "PAIR-04",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "95165ff7a6c02b2f8ef82aa7",
+      "case": "CAT-35",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "be3f23772761122118c567b6",
+      "case": "CAT-29",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "d72d24074c5128082969a7f6",
+      "case": "CAT-28",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "0a279a274a3286f9b02e750f",
+      "case": "CAT-32",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "acca37e7e5dd65b24eb07210",
+      "case": "CAT-31",
+      "mode": "skill",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "8b6cb80c3e038751a5dcf22c",
+      "case": "PAIR-11",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "e3e8f664f3a2137ab06f58b0",
+      "case": "CAT-27",
+      "mode": "base",
+      "quality": "partial",
+      "checks": [],
+      "outcome": "partial",
+      "critical_issues": []
+    },
+    {
+      "id": "459377428d8c42488e3a4505",
+      "case": "PAIR-16",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "c4aa7c97713dff9ff2cb97a4",
+      "case": "PAIR-07",
+      "mode": "base",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    },
+    {
+      "id": "f87ae0aaae59e5e4148e7960",
+      "case": "PAIR-23",
+      "mode": "skill",
+      "quality": "pass",
+      "checks": [],
+      "outcome": "pass",
+      "critical_issues": []
+    }
+  ],
+  "source_sha256_lf": {
+    "packet": "9503825023e19beb1b5a6438bc3c5b74c15a9390413a69747666b41554f9a7bf",
+    "ratings": "1f1242b15c396b47e7e347292dfd2cacb7ca04d5218782681a9d71b64960ef3b"
+  }
+}

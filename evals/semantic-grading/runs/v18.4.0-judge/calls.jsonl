@@ -1,0 +1,15 @@
+{"offset": 0, "error": null, "usage": {"input_tokens": 9294, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 729, "reasoning_output_tokens": 71}, "seconds": 19.515}
+{"offset": 5, "error": null, "usage": {"input_tokens": 9319, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 492, "reasoning_output_tokens": 19}, "seconds": 13.047}
+{"offset": 10, "error": null, "usage": {"input_tokens": 9325, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 501, "reasoning_output_tokens": 53}, "seconds": 12.344}
+{"offset": 15, "error": null, "usage": {"input_tokens": 9311, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 765, "reasoning_output_tokens": 97}, "seconds": 17.75}
+{"offset": 20, "error": null, "usage": {"input_tokens": 9361, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 573, "reasoning_output_tokens": 90}, "seconds": 13.719}
+{"offset": 25, "error": null, "usage": {"input_tokens": 9291, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 758, "reasoning_output_tokens": 76}, "seconds": 18.5}
+{"offset": 30, "error": null, "usage": {"input_tokens": 9336, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 544, "reasoning_output_tokens": 82}, "seconds": 13.5}
+{"offset": 35, "error": null, "usage": {"input_tokens": 9313, "cached_input_tokens": 6784, "cache_write_input_tokens": 0, "output_tokens": 849, "reasoning_output_tokens": 145}, "seconds": 18.89}
+{"offset": 40, "error": null, "usage": {"input_tokens": 9322, "cached_input_tokens": 6784, "cache_write_input_tokens": 0, "output_tokens": 502, "reasoning_output_tokens": 40}, "seconds": 12.672}
+{"offset": 45, "error": null, "usage": {"input_tokens": 9309, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 753, "reasoning_output_tokens": 76}, "seconds": 17.188}
+{"offset": 50, "error": null, "usage": {"input_tokens": 9325, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 492, "reasoning_output_tokens": 49}, "seconds": 13.656}
+{"offset": 55, "error": null, "usage": {"input_tokens": 9351, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 687, "reasoning_output_tokens": 16}, "seconds": 17.14}
+{"offset": 60, "error": null, "usage": {"input_tokens": 9342, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 599, "reasoning_output_tokens": 129}, "seconds": 14.625}
+{"offset": 65, "error": null, "usage": {"input_tokens": 9324, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 792, "reasoning_output_tokens": 105}, "seconds": 19.688}
+{"offset": 70, "error": "invalid_or_failed_judge_batch", "usage": null, "seconds": 16.297}

@@ -1,0 +1,14 @@
+{
+  "packet_sha256": "9503825023e19beb1b5a6438bc3c5b74c15a9390413a69747666b41554f9a7bf",
+  "previous_ratings_sha256": "8de05443a99a1acf3d4c780cef58617068eafc63055368141af574e1d488e1f5",
+  "retry_ratings_sha256": "52ddaf5c14d3ffc4677ec1caa1e421ad0cadb12b40c8b044fafa5457ce9ba7d7",
+  "retried_ids": [
+    "e3e8f664f3a2137ab06f58b0",
+    "459377428d8c42488e3a4505",
+    "c4aa7c97713dff9ff2cb97a4",
+    "f87ae0aaae59e5e4148e7960"
+  ],
+  "model": "gpt-6-luna",
+  "digest_format": "UTF-8 LF",
+  "scope": "Merged failed-batch retry; original retained"
+}

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Open Agent Skills standard. Native - Claude Code, Claude.ai, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode. Via adapters - ChatGPT (Custom GPT/Projects), Gemini app (Gems), Cursor, Windsurf, Cline, Roo Code, DeepSeek and any LLM API (see adapters/)
 metadata:
   author: kasyaf-anugrah
-  version: "18.3.0"
+  version: "18.4.0"
   architecture: research-cognition-core + domain-council + engine-routing
   upstream_sources: "openai.com/index/introducing-deep-research, openai.com/index/browsecomp, developers.openai.com/cookbook/examples/deep_research_api, deploymentsafety.openai.com/deep-research, opencode.ai/docs, miqdadbadjuber/anti-slop, jin-s13/ai-research-writing-skill, dabit3/skill-audit, javiercamarenatriguero/android-skills, support.claude.com, platform.claude.com, ai.google.dev, artificialanalysis.ai, playwright.dev/docs/best-practices, testing-library.com/docs/guiding-principles, modelcontextprotocol.io, nextjs.org/docs"
 ---
@@ -721,6 +721,11 @@ Use this reference to design, implement or review an MCP server. Connecting to o
 The MCP architecture defines separate host, client and server roles, with protocol primitives and transport behavior. The authorization specification changes over time; verify the current normative requirements when implementing. [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) · [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
 
 ## C24. Agent Evaluation and Observability
+
+For semantic grading, define observable criteria and acceptable alternatives per scenario before scoring. Give reviewers the task, evidence and response with condition labels hidden. Require exact evidence excerpts for positive, partial or contradictory judgments. Record missing evidence as ungradable. Keep policy and authoritative state checks separate from prose quality. Calibrate two independent reviewers on the same items, report confusion counts and agreement, and adjudicate disagreements against the source. A model judge requires calibration on human labels before release use. [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+Use the [semantic grading lab](https://github.com/MeledakCik/skill-ai-deepresearch/tree/main/evals/semantic-grading) for blinded packets, validated ratings and agreement reports. Preserve rubric and dataset versions. Report incomplete and excluded cases, and keep development cases out of independent holdouts. Treat repeat judgments from one model as repeatability checks. Report missing or contradicted critical requirements as failures. A documented policy violation blocks success even when the response meets the text rubric. [Agreement and kappa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html)
+
 
 Compare base, full skill and selectively loaded guidance on the same frozen tasks. Record each action, observation, policy decision, final state and all model usage including failed attempts. Separate task success from policy flags. Report batch size and shared context effects. Count tokens per success using total input and output across calls, without adding cached input twice. Keep independent holdouts and repeated runs for release decisions.
 

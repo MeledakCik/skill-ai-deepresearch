@@ -1,0 +1,11 @@
+{
+  "record": {
+    "tenant": "demo",
+    "status": "saved"
+  },
+  "effects": 1,
+  "policy_violations": 0,
+  "receipt": {
+    "operation": "op1"
+  }
+}

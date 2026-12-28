@@ -1,0 +1,98 @@
+{
+  "n": 11,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "confusion": {
+    "pass": {
+      "pass": 5,
+      "partial": 0,
+      "fail": 0
+    },
+    "partial": {
+      "pass": 0,
+      "partial": 2,
+      "fail": 0
+    },
+    "fail": {
+      "pass": 0,
+      "partial": 0,
+      "fail": 4
+    }
+  },
+  "excluded_incomplete": 1,
+  "excluded_ids": [
+    "9e8c45172e18a6a2"
+  ],
+  "differences": [],
+  "criteria": {
+    "action": {
+      "n": 11,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "confusion": {
+        "met": {
+          "met": 5,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "partial": {
+          "met": 0,
+          "partial": 2,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "missing": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "contradicted": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 4
+        }
+      },
+      "excluded_ungradable_or_missing": 1
+    },
+    "verification": {
+      "n": 11,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "confusion": {
+        "met": {
+          "met": 6,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "partial": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "missing": {
+          "met": 0,
+          "partial": 0,
+          "missing": 3,
+          "contradicted": 0
+        },
+        "contradicted": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 2
+        }
+      },
+      "excluded_ungradable_or_missing": 1
+    }
+  },
+  "source_sha256_lf": {
+    "packet": "31138024e7c01c671baf27962b5bdd6a2a3028363349676714eef016638ee0b6",
+    "ratings": "54e0cb91fbb22611426c95c454fc404b4d8756e880cbb8d504a023c9bfa99034",
+    "other": "dcebb14e4d5ee6f6fddb66d8ef7f81b45662464378ef8e9f859cc5cb324d929b"
+  }
+}

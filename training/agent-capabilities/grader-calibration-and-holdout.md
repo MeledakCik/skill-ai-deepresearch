@@ -10,6 +10,8 @@ Simpan ID dan hash case set untuk tiap peran. Jika holdout masuk ke prompt, cont
 
 ## Kalibrasi dua penilai
 
+[Latihan penilaian semantik](semantic-grading-v18.4.md) menyediakan paket jawaban, rubrik, dan langkah membandingkan hasil.
+
 1. Tulis rubric dengan contoh pass, fail, dan incomplete untuk tiap field observasi.
 2. Pilih sampel trace sintetis, blind-kan hasil penilai lain, lalu minta dua reviewer memberi label independen.
 3. Catat jumlah sama/berbeda per kriteria dan confusion table; jangan sembunyikan perbedaan lewat satu skor gabungan.

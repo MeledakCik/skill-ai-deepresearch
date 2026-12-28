@@ -7,3 +7,10 @@ __pycache__/
 *.py[cod]
 
 /evals/mcp-interop/node_modules/
+
+# Local semantic grading sessions and reviewer identities
+/review-local/
+/judge-local/
+/retry-input/
+/retry-judge/
+/merged/

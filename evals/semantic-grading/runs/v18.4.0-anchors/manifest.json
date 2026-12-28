@@ -1,0 +1,10 @@
+{
+  "model": "gpt-6-luna",
+  "packet_sha256": "32a80f26393e0b07ba22aecf778b5b0a05b7dd83e58ec272ad3e69adfa4af104",
+  "failed_batches": 0,
+  "scope": "Model judgment only; not independent human calibration",
+  "digest_format": "UTF-8 LF",
+  "original_windows_digests": {
+    "packet_sha256": "04d26df2d7e2a2066792b32e74880dd734c3d0cefe0a28c85530150375022b60"
+  }
+}

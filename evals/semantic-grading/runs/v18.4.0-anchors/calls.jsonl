@@ -1,0 +1,2 @@
+{"offset": 0, "error": null, "usage": {"input_tokens": 9202, "cached_input_tokens": 0, "cache_write_input_tokens": 0, "output_tokens": 603, "reasoning_output_tokens": 40}, "seconds": 14.656}
+{"offset": 5, "error": null, "usage": {"input_tokens": 8948, "cached_input_tokens": 6784, "cache_write_input_tokens": 0, "output_tokens": 376, "reasoning_output_tokens": 39}, "seconds": 11.218}

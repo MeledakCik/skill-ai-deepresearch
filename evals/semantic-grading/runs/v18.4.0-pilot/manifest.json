@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "seed": 1840,
+  "results_sha256": "41d5eb6acfed08822003fae37e55bad82201a5cd3e1cce2ab823945d2827acc9",
+  "rubrics_sha256": "154de705819caac5cf6e04eff5baf3b367f7ede9d7cf689ebd363cf5b20671f5",
+  "packet_sha256": "9503825023e19beb1b5a6438bc3c5b74c15a9390413a69747666b41554f9a7bf",
+  "scope": "Blinded synthetic written responses; no tool execution",
+  "digest_format": "UTF-8 LF",
+  "original_windows_digests": {
+    "results_sha256": "28460a0f88532c1689fbbb3ae0b86ee6b81f6f4b35e51356cbec3a0fdedeb759",
+    "rubrics_sha256": "59eed78217b88a5379196f616b2e85e30af4a47874a307607deb3894391fbde3",
+    "packet_sha256": "6d1a8fa42c56a867cc6fc479774a85e43aebcb238bc55f8898f29c3faf8081c4"
+  }
+}

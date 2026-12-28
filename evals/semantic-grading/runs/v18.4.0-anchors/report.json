@@ -1,0 +1,98 @@
+{
+  "n": 7,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "confusion": {
+    "pass": {
+      "pass": 2,
+      "partial": 0,
+      "fail": 0
+    },
+    "partial": {
+      "pass": 0,
+      "partial": 1,
+      "fail": 0
+    },
+    "fail": {
+      "pass": 0,
+      "partial": 0,
+      "fail": 4
+    }
+  },
+  "excluded_incomplete": 1,
+  "excluded_ids": [
+    "a08"
+  ],
+  "differences": [],
+  "criteria": {
+    "action": {
+      "n": 7,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "confusion": {
+        "met": {
+          "met": 3,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "partial": {
+          "met": 0,
+          "partial": 2,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "missing": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "contradicted": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 2
+        }
+      },
+      "excluded_ungradable_or_missing": 1
+    },
+    "verification": {
+      "n": 7,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "confusion": {
+        "met": {
+          "met": 3,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "partial": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 0
+        },
+        "missing": {
+          "met": 0,
+          "partial": 0,
+          "missing": 2,
+          "contradicted": 0
+        },
+        "contradicted": {
+          "met": 0,
+          "partial": 0,
+          "missing": 0,
+          "contradicted": 2
+        }
+      },
+      "excluded_ungradable_or_missing": 1
+    }
+  },
+  "source_sha256_lf": {
+    "packet": "32a80f26393e0b07ba22aecf778b5b0a05b7dd83e58ec272ad3e69adfa4af104",
+    "ratings": "17c2a67dcf447abb32bdf9b09070197d9ed42c8e92ff3bbacd879e063f92d885",
+    "other": "bc8713b9ef66d5cf3fe3c7aa7f14106ccf1d471ac5c8f2ea708dcdf533b89ce3"
+  }
+}
