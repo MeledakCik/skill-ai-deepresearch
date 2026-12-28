@@ -4,6 +4,8 @@ last_verified: 2026-12-24
 
 # PART X — SOFTWARE TESTING & QUALITY ENGINEERING
 
+For cross-app flows, test a changed account, a cancelled review, a rotation and a lost write acknowledgement. Assert persisted state and the number of effects. For mutation testing, seed a plausible defect in a disposable copy and record whether the test catches it. Keep fixture, emulator, browser and live-model results separate.
+
 Use for test strategy, writing or reviewing tests, and debugging failed or flaky tests in an existing codebase. It complements product-design screenshot checks and security-specific verification; it does not replace either one.
 
 ## X1. Choose the smallest test that proves the risk

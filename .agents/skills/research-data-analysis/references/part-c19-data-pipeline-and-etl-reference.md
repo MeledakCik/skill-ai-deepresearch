@@ -1,5 +1,7 @@
 ## C19. Data Pipeline and ETL Reference
 
+For a warehouse, reconcile fact grain and dimension keys with source totals after incremental loads, late arrivals and backfills. Track CDC offsets and duplicate handling. For constrained simulation, record assumptions, random seed, feasibility and sensitivity to the parameters that affect the decision.
+
 For a warehouse, define the grain of each fact, dimension keys, late-arriving records and freshness before choosing a load strategy. Test duplicate delivery and backfill against reconciled source totals. For simulation, record assumptions, seed, constraints and validation against observed data. Compare scenarios on the same inputs and report sensitivity to uncertain parameters. Use research-data-analysis for inference and database-and-storage for persistence design.
 
 Worked replay: ingest (order 7, revision 2, amount 12), then revision 1 for 9, then the same revision 2 again. Use an event identity and a per-order version fence. The materialized result stays at 12. Quarantine a contradictory payload with the same revision. Apply tombstones with the same fence so a late backfill cannot resurrect a deletion. Commit partition offsets with durable writes or use replay-safe upserts. Reconcile unique input keys, quarantined rows, source total and checkpoint lag before promoting the new partition.

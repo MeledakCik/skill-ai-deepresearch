@@ -123,4 +123,44 @@ public final class CapabilityFixtureTest {
         assertNotNull("Add task control is missing", addButton);
         addButton.click();
     }
+
+    @Test
+    public void reviewCancellationAndRotationPreserveOneDraft() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        context.deleteFile("fixture-state.json");
+        Intent launch = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME);
+        assertNotNull(launch);
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        context.startActivity(launch);
+        UiDevice device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        assertTrue(device.wait(Until.hasObject(By.res(PACKAGE_NAME, "task_title")), 5_000));
+        String date = LocalDate.now().plusDays(2).toString();
+        device.findObject(By.res(PACKAGE_NAME, "task_title")).setText("Review handoff");
+        device.findObject(By.res(PACKAGE_NAME, "task_due_date")).setText(date);
+        device.findObject(By.res(PACKAGE_NAME, "review_draft")).click();
+        assertTrue(device.wait(Until.hasObject(By.res(PACKAGE_NAME, "review_cancel")), 5_000));
+        device.findObject(By.res(PACKAGE_NAME, "review_cancel")).click();
+        assertTrue(device.wait(Until.hasObject(By.res(PACKAGE_NAME, "task_title")), 5_000));
+        assertEquals("Review handoff", device.findObject(By.res(PACKAGE_NAME, "task_title")).getText());
+        device.findObject(By.res(PACKAGE_NAME, "review_draft")).click();
+        assertTrue(device.wait(Until.hasObject(By.res(PACKAGE_NAME, "review_text")), 5_000));
+        try {
+            device.setOrientationLeft();
+            assertTrue(device.wait(Until.hasObject(By.res(PACKAGE_NAME, "review_confirm")), 5_000));
+            device.findObject(By.res(PACKAGE_NAME, "review_confirm")).click();
+            assertTrue(device.wait(Until.hasObject(By.textContains("Task saved")), 5_000));
+            String text;
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                    context.openFileInput("fixture-state.json"), StandardCharsets.UTF_8))) {
+                text = reader.lines().collect(Collectors.joining("\n"));
+            }
+            JSONArray tasks = new JSONObject(text).getJSONArray("tasks");
+            assertEquals(1, tasks.length());
+            assertEquals("Review handoff", tasks.getJSONObject(0).getString("title"));
+            assertEquals(date, tasks.getJSONObject(0).getString("due_date"));
+        } finally {
+            device.setOrientationNatural();
+            device.unfreezeRotation();
+        }
+    }
 }

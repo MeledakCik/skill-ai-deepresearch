@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.1.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.2.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 18.1.0 |
+| Versi | 18.2.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -195,6 +195,11 @@ Petunjuk Android terdapat di [README adapter Android](evals/agent-capabilities/a
 
 ## Training dan dokumentasi
 
+- [Lab tindakan alat dan efisiensi](evals/tool-runtime/README.md)
+- [Lab pendalaman v18.2](training/agent-capabilities/field-labs-v18.2.md)
+- [Audit pendalaman v18.2](docs/skill-expansion-audit-v18.2.0.md)
+- [Routing beberapa skill](evals/skill-routing/multi/README.md)
+
 - [Lab pendalaman v18.1](training/agent-capabilities/field-labs-v18.1.md)
 - [Evaluasi tugas kode dan hasil](evals/real-task-benchmark/README.md)
 - [Matriks MCP lintas SDK](evals/mcp-interop/README.md)
@@ -235,3 +240,9 @@ Untuk mengulang dengan Codex CLI yang sudah masuk:
 python evals/real-task-benchmark/run.py --model MODEL --out DIREKTORI_BARU
 ~~~
 Panggilan dapat memakai kuota akun. Pemeriksaan kebijakan terbatas dan biaya tagihan belum tersedia. Matriks MCP lokal lulus pada empat pasangan SDK melalui stdio. HTTP OAuth dan perangkat nyata memerlukan pengujian terpisah.
+
+## Evaluasi v18.2
+
+Pilot 36 tugas menjalankan tindakan file melalui harness lokal. Ketiga kondisi lulus 36/36. Panduan selektif memakai 112.731 token dan skill lengkap 146.713 token. Tanpa skill tercatat 107.540 token. Pengukuran menggunakan batch dan tugas sintetis. Lihat [hasil](evals/tool-runtime/runs/v18.2.0-01/summary.json) serta [challenge](evals/tool-runtime/runs/v18.2.0-challenge-01/summary.json) untuk batas hasil.
+
+Matriks MCP HTTP dan stdio menguji empat pasangan Python dan TypeScript. [Hasil HTTP](evals/mcp-interop/results/v18.2.0-http.json) mencakup otorisasi token sintetis, pembatalan dari klien, dan tanda terima idempoten. Pengujian OAuth penuh tersedia sebagai lab terpisah.

@@ -1,0 +1,48 @@
+{"id": "M05", "repetition": 1, "predicted": ["agent-evaluation-observability", "mcp-server-development"], "exact": true, "extra": [], "missing": []}
+{"id": "M11", "repetition": 1, "predicted": ["database-and-storage", "technical-docs-and-adr"], "exact": true, "extra": [], "missing": []}
+{"id": "M08", "repetition": 1, "predicted": ["business-intelligence", "document-intelligence"], "exact": true, "extra": [], "missing": []}
+{"id": "S05", "repetition": 1, "predicted": ["token-efficiency"], "exact": true, "extra": [], "missing": []}
+{"id": "M12", "repetition": 1, "predicted": ["infrastructure-iac", "release-engineering"], "exact": true, "extra": [], "missing": []}
+{"id": "M14", "repetition": 1, "predicted": ["academic-writing", "deep-research-council"], "exact": true, "extra": [], "missing": []}
+{"id": "M06", "repetition": 1, "predicted": ["ios-development", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M01", "repetition": 1, "predicted": ["platform-migration"], "exact": false, "extra": [], "missing": ["deep-research-council"]}
+{"id": "S01", "repetition": 1, "predicted": ["software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M02", "repetition": 1, "predicted": ["accessibility-engineering", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "S02", "repetition": 1, "predicted": ["mcp-workspace"], "exact": true, "extra": [], "missing": []}
+{"id": "M04", "repetition": 1, "predicted": ["business-intelligence", "research-data-analysis"], "exact": true, "extra": [], "missing": []}
+{"id": "M03", "repetition": 1, "predicted": ["application-security", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M16", "repetition": 1, "predicted": ["localization-engineering", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M10", "repetition": 1, "predicted": ["skill-development-and-evaluation", "skill-security-audit"], "exact": true, "extra": [], "missing": []}
+{"id": "M07", "repetition": 1, "predicted": ["debugging-and-observability", "performance-and-cost-engineering"], "exact": true, "extra": [], "missing": []}
+{"id": "M09", "repetition": 1, "predicted": ["agent-evaluation-observability", "ai-llm-engineering"], "exact": true, "extra": [], "missing": []}
+{"id": "M15", "repetition": 1, "predicted": ["mcp-workspace", "technical-docs-and-adr"], "exact": true, "extra": [], "missing": []}
+{"id": "M17", "repetition": 1, "predicted": ["incident-response-and-forensics"], "exact": false, "extra": [], "missing": ["technical-docs-and-adr"]}
+{"id": "N01", "repetition": 1, "predicted": [], "exact": true, "extra": [], "missing": []}
+{"id": "M13", "repetition": 1, "predicted": ["accessibility-engineering", "android-compose"], "exact": true, "extra": [], "missing": []}
+{"id": "S03", "repetition": 1, "predicted": ["mcp-server-development"], "exact": true, "extra": [], "missing": []}
+{"id": "M18", "repetition": 1, "predicted": ["ui-component-motion", "web-ui-design"], "exact": true, "extra": [], "missing": []}
+{"id": "S04", "repetition": 1, "predicted": ["natural-writing"], "exact": true, "extra": [], "missing": []}
+{"id": "M06", "repetition": 2, "predicted": ["ios-development", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "S05", "repetition": 2, "predicted": ["token-efficiency"], "exact": true, "extra": [], "missing": []}
+{"id": "M07", "repetition": 2, "predicted": ["debugging-and-observability", "performance-and-cost-engineering"], "exact": true, "extra": [], "missing": []}
+{"id": "M15", "repetition": 2, "predicted": ["mcp-workspace", "technical-docs-and-adr"], "exact": true, "extra": [], "missing": []}
+{"id": "M09", "repetition": 2, "predicted": ["agent-evaluation-observability", "ai-llm-engineering"], "exact": true, "extra": [], "missing": []}
+{"id": "M14", "repetition": 2, "predicted": ["academic-writing", "deep-research-council"], "exact": true, "extra": [], "missing": []}
+{"id": "N01", "repetition": 2, "predicted": [], "exact": true, "extra": [], "missing": []}
+{"id": "M12", "repetition": 2, "predicted": ["infrastructure-iac", "release-engineering"], "exact": true, "extra": [], "missing": []}
+{"id": "M11", "repetition": 2, "predicted": ["database-and-storage", "technical-docs-and-adr"], "exact": true, "extra": [], "missing": []}
+{"id": "M02", "repetition": 2, "predicted": ["accessibility-engineering", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M04", "repetition": 2, "predicted": ["business-intelligence", "research-data-analysis"], "exact": true, "extra": [], "missing": []}
+{"id": "S04", "repetition": 2, "predicted": ["natural-writing"], "exact": true, "extra": [], "missing": []}
+{"id": "M16", "repetition": 2, "predicted": ["localization-engineering", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M08", "repetition": 2, "predicted": ["business-intelligence", "document-intelligence"], "exact": true, "extra": [], "missing": []}
+{"id": "S03", "repetition": 2, "predicted": ["mcp-server-development"], "exact": true, "extra": [], "missing": []}
+{"id": "M01", "repetition": 2, "predicted": ["platform-migration"], "exact": false, "extra": [], "missing": ["deep-research-council"]}
+{"id": "M05", "repetition": 2, "predicted": ["agent-evaluation-observability", "mcp-server-development"], "exact": true, "extra": [], "missing": []}
+{"id": "M03", "repetition": 2, "predicted": ["application-security", "software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M13", "repetition": 2, "predicted": ["accessibility-engineering", "android-compose"], "exact": true, "extra": [], "missing": []}
+{"id": "S02", "repetition": 2, "predicted": ["mcp-workspace"], "exact": true, "extra": [], "missing": []}
+{"id": "S01", "repetition": 2, "predicted": ["software-testing"], "exact": true, "extra": [], "missing": []}
+{"id": "M18", "repetition": 2, "predicted": ["ui-component-motion", "web-ui-design"], "exact": true, "extra": [], "missing": []}
+{"id": "M10", "repetition": 2, "predicted": ["skill-development-and-evaluation", "skill-security-audit"], "exact": true, "extra": [], "missing": []}
+{"id": "M17", "repetition": 2, "predicted": ["incident-response-and-forensics"], "exact": false, "extra": [], "missing": ["technical-docs-and-adr"]}

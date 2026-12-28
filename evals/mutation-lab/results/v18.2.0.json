@@ -1,0 +1,30 @@
+{
+  "scope": "Four hand-selected policy mutations in disposable copies",
+  "results": [
+    {
+      "name": "baseline",
+      "passed": true,
+      "detected": false
+    },
+    {
+      "name": "tenant_boundary",
+      "passed": false,
+      "detected": true
+    },
+    {
+      "name": "scope_grant",
+      "passed": false,
+      "detected": true
+    },
+    {
+      "name": "approval_binding",
+      "passed": false,
+      "detected": true
+    },
+    {
+      "name": "operation_conflict",
+      "passed": false,
+      "detected": true
+    }
+  ]
+}

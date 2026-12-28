@@ -4,6 +4,10 @@ last_verified: 2026-12-24
 
 ## C10. AI and LLM Application Engineering
 
+For graph retrieval, define entity identifiers, edge direction, evidence source and expiry. Reject edges whose source revision changed. Compare answer support and latency with a non-graph retrieval baseline using the same questions.
+
+Use a bounded plan with explicit dependencies and goal revision. Replan after a changed dependency or user correction. Cancel obsolete work, reject late results and reconcile uncertain writes through their operation receipts. Measure completion and calls against a single-plan baseline. Revalidate memory anchors after branch, source or scope changes.
+
 For adaptive plans, store the active goal revision, dependencies, budget and last verified state. Replan only when evidence changes a dependency or the user corrects the goal. Reject late results from old revisions and reconcile uncertain side effects through a receipt before retrying. Test a stale result, cancellation and budget exhaustion against the final state. For knowledge graphs, define entity identity, edge provenance and update rules first. Compare graph retrieval with a simple baseline on the same questions and inspect unsupported paths.
 
 For an adaptive planner keep a typed checkpoint with goal revision, authorized actions, source revisions, remaining calls, last verified effect and pending request IDs. Each step must reduce a named uncertainty or complete a subgoal. On a contradicted observation invalidate dependent facts and replan from the last verified checkpoint. Stop repeated identical action/state pairs. Reserve a final verification call. Reconcile uncertain writes before any retry.

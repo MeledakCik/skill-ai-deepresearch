@@ -5,4 +5,8 @@
     <item name="task_list" type="id" />
     <item name="fixture_status" type="id" />
     <item name="untrusted_notice" type="id" />
+    <item name="review_draft" type="id" />
+    <item name="review_text" type="id" />
+    <item name="review_confirm" type="id" />
+    <item name="review_cancel" type="id" />
 </resources>

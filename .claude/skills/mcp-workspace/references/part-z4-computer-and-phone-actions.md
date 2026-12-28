@@ -1,5 +1,7 @@
 ## Z4. Computer and phone actions
 
+For cross-app transfers, bind source and destination to the selected account and the approved draft. After focus, rotation, permission or account changes, reacquire the target. If a save acknowledgement is lost, inspect the durable receipt before any retry. Test cancellation of review and confirm the draft survives a lifecycle transition. Device and browser viewport evidence have different scopes.
+
 For cross-app handoffs, record the authorized source, destination, data fields and expected receipt. Reacquire the app, account and focused control after every transition. Check that the destination still matches before pasting. If interrupted after a submit, inspect the durable record before retrying. Stop on ambiguous identity or permission changes. Use synthetic accounts to test duplicate submissions, denied permissions and stale controls.
 
 For two windows with the same title, identify the workspace, document and active selection before moving anything. For drag and drop verify the source row, drop indicator, destination and allowed effect (copy or move). Abort if focus switches, the pointer lands outside the target or the list reorders. Re-read both locations and count affected records. Prefer an accessible Move command when it has the same semantics.

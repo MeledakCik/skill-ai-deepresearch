@@ -1,5 +1,9 @@
 # Changelog
 
+## v18.2.0
+
+Added a filesystem tool runtime benchmark, selective guidance comparisons, multi-skill routing evaluation, HTTP MCP interoperability and runtime policy fixtures. Expanded cross-app browser and Android lifecycle tests, deepened existing references and refreshed the bilingual site dashboard.
+
 ## v18.1.0
 
 Added paired executable code grading, local Python/TypeScript MCP interoperability checks, cross-app recovery fixtures, twelve routing boundary cases and field labs. Deepened planning, memory, research, security and testing references. Updated bilingual catalog search, exercises and benchmark reporting in Depup Studio.

@@ -1,5 +1,7 @@
 ## R5. Reconciling evidence that could change a decision
 
+For each pivotal claim, record the original data, source locator, population, date and limits. Group derivative reports by shared origin. Compare the strongest conflicting evidence using the same definition and explain which uncertainty could change the decision.
+
 Start with the decision and the difference large enough to change it. For each competing answer, name an observation that would favor it and a source capable of measuring that observation. Record eligibility criteria (population, period, intervention or exposure, comparator and outcome as applicable). For a formal review retain search queries, dates and reasons for excluding borderline records.
 
 | Track per pivotal claim | Use in synthesis |

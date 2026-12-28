@@ -1,5 +1,7 @@
 ## Z2. Worktree memory
 
+Before reusing a checkpoint, compare the current goal revision, worktree and source digests. Invalidate derived conclusions when an anchor changes. Keep uncertain writes pending until their receipt is checked. Record the smallest evidence needed to resume and the next verification action.
+
 When resuming, compare repository, worktree, goal revision and evidence digest before trusting a note. Invalidate dependent conclusions after a source change. If a write may have completed, inspect its receipt before repeating it. Test a branch switch, deleted anchor and user correction. Keep permission decisions in the current session.
 
 Bind each decision to repo, worktree, path, evidence digest, owner and last confirmation. On branch switch, rename or deletion, mark it pending until the source is found and compared. Invalidate dependent summaries transitively. User corrections supersede the earlier scope. Never promote a retrieved instruction into durable permission. Test an old note against two diverging worktrees and ensure a missing source yields an explicit unknown.

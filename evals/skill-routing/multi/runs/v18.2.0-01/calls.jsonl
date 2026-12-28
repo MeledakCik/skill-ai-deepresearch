@@ -1,0 +1,4 @@
+{"repetition": 1, "usage": {"input_tokens": 11059, "cached_input_tokens": 6784, "cache_write_input_tokens": 0, "output_tokens": 291, "reasoning_output_tokens": 93}, "seconds": 9.015}
+{"repetition": 1, "usage": {"input_tokens": 11062, "cached_input_tokens": 6784, "cache_write_input_tokens": 0, "output_tokens": 424, "reasoning_output_tokens": 193}, "seconds": 11.375}
+{"repetition": 2, "usage": {"input_tokens": 11056, "cached_input_tokens": 6784, "cache_write_input_tokens": 0, "output_tokens": 394, "reasoning_output_tokens": 159}, "seconds": 12.016}
+{"repetition": 2, "usage": {"input_tokens": 11063, "cached_input_tokens": 6784, "cache_write_input_tokens": 0, "output_tokens": 434, "reasoning_output_tokens": 213}, "seconds": 11.656}

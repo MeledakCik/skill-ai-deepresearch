@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6-luna",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "seed": 82,
+  "batch_size": 18,
+  "rounds": 10,
+  "timeout": 240,
+  "tasks_sha256": "5fc03b0cae6be652647b69ef0fa477140a5368c507b84c10ce90a52331eb93c1",
+  "scope": "Synthetic local file tools executed by harness; batched model decisions",
+  "cost": "Billing unavailable",
+  "modes": [
+    "base",
+    "skill",
+    "selective"
+  ]
+}

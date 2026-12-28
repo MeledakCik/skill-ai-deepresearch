@@ -367,6 +367,7 @@ Rights: no real person's face or voice without consent, no copyrighted character
         "title": "Token Efficiency",
         "core": """Find the expensive step first. Use reported input, cached input and output counts when available. Otherwise compare observable proxies such as bytes read, duplicate calls and discarded drafts. Label estimates and keep a comparable baseline.
 
+- Compare no skill, full core and selective references on matched tasks. Include all input and output tokens, retries and retrieval calls in tokens per success. Keep quality and policy gates separate. If guidance adds cost without a measured benefit, use the smallest adequate route for similar low-risk tasks and recheck on new cases.
 - Search symbols or headings, read the smallest relevant range, edit with a diff. Filter logs while preserving exit status and the first actionable failure. Batch independent reads. Reopen a changed hunk or a source passage when verification depends on it.
 - For a mixed request, group outputs sharing evidence and check each dependency once. Track the newest correction, remaining requirements and unresolved facts privately. Compare completeness and citation accuracy before treating a shorter answer as a saving.
 - Keep user-set decision criteria separate from measures proposed by retrieved sources. Verify a new metric only if it could change the decision; do not let rankings or repeated claims silently rewrite the brief.

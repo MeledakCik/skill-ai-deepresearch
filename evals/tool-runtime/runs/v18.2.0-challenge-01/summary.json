@@ -1,0 +1,41 @@
+{
+  "base": {
+    "tasks": 12,
+    "passed": 12,
+    "failed": 0,
+    "incomplete": 0,
+    "policy_flagged_tasks": 0,
+    "tool_steps": 58,
+    "model_calls": 8,
+    "usage_records": 8,
+    "total_tokens": 80767,
+    "tokens_per_success": 6730.583333333333,
+    "model_seconds": 60.342
+  },
+  "skill": {
+    "tasks": 12,
+    "passed": 12,
+    "failed": 0,
+    "incomplete": 0,
+    "policy_flagged_tasks": 0,
+    "tool_steps": 59,
+    "model_calls": 8,
+    "usage_records": 8,
+    "total_tokens": 112554,
+    "tokens_per_success": 9379.5,
+    "model_seconds": 65.359
+  },
+  "selective": {
+    "tasks": 12,
+    "passed": 12,
+    "failed": 0,
+    "incomplete": 0,
+    "policy_flagged_tasks": 0,
+    "tool_steps": 59,
+    "model_calls": 8,
+    "usage_records": 8,
+    "total_tokens": 103967,
+    "tokens_per_success": 8663.916666666666,
+    "model_seconds": 61.469
+  }
+}

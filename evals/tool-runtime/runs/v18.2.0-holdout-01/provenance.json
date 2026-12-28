@@ -1,0 +1,36 @@
+{
+  "guidance_version": "18.2.0",
+  "runner_sha256": "3d4596ee4db7cac6ea2fcd5ea2cc68fb4daeaa4c923f16a4b8652eb70a4d09b4",
+  "skills": {
+    "mcp-workspace": {
+      "core_sha256": "bff3528eeb9c2736abc50b4b7f613a149f5cab8fc0be8f353492362dbc455249",
+      "reference": "part-z4-computer-and-phone-actions.md",
+      "reference_excerpt_sha256": "27c3bdc74572df1c63f10976b20b893af7ed2c94874940dc74a5c3c332388331"
+    },
+    "research-data-analysis": {
+      "core_sha256": "9ad85fe84bbbff377e13cf3806fe7686b0bd5878d8f927291f7860aed4328000",
+      "reference": "part-w-research-data-analysis-and-statistics.md",
+      "reference_excerpt_sha256": "9584298730a65db8dbc1f59aef495d9914279cb204c8a6f07d8754e5ce4a067f"
+    },
+    "ai-llm-engineering": {
+      "core_sha256": "902c84ab16a385fb06c5fd5b6e78bcb1d35d32b5f4f7a81ff1753f8b688c34f2",
+      "reference": "part-c10-ai-and-llm-application-engineering.md",
+      "reference_excerpt_sha256": "11b3d305aeab261da2b291f63db8b7adf342ab4b3cc33c100b2bad54812d93d5"
+    },
+    "application-security": {
+      "core_sha256": "5b44804c76d9f9e64a14bb92290f84991d11fea8f30bf7ef5f5cd1dc5764d583",
+      "reference": "part-v-application-security.md",
+      "reference_excerpt_sha256": "86afe99294053ac366147d9fc6f862255de2f3e83565797b3bc408190c391e70"
+    },
+    "mcp-server-development": {
+      "core_sha256": "7b16bd4971970c92fd06c1c7352d8f13761d36274032d3d087ec0ad05e78a42b",
+      "reference": "part-c23-mcp-server-development-and-security.md",
+      "reference_excerpt_sha256": "ba7b8e0d21906fc0dd9d9d6d94e55c06cdaf1746819a8af37ee5bc28bb9b4e42"
+    },
+    "software-testing": {
+      "core_sha256": "55327b250475150ae4a5de7a2e0e95efa345c6230b3a3501d670375dafa0477f",
+      "reference": "part-x-software-testing-quality-engineering.md",
+      "reference_excerpt_sha256": "3786eaaeb58af6bd56de773df28c3becfc98a5e5c5c878e4ce05d5117cf07e3e"
+    }
+  }
+}

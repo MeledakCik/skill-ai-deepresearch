@@ -1,5 +1,7 @@
 ## C24. Agent Evaluation and Observability
 
+Compare base, full skill and selectively loaded guidance on the same frozen tasks. Record each action, observation, policy decision, final state and all model usage including failed attempts. Separate task success from policy flags. Report batch size and shared context effects. Count tokens per success using total input and output across calls, without adding cached input twice. Keep independent holdouts and repeated runs for release decisions.
+
 For paired task execution, freeze task instructions, starting files, tests and model settings. Run baseline and skill conditions in isolated workspaces with randomized order. Grade actual state and observed policy flags separately. Record incomplete runs and all attempts in latency and token totals. Report tokens per success only with complete usage records; monetary cost requires verified billing. A small single-run sample cannot establish general improvement. The repository's real-task lab provides a reproducible starting point.
 
 For concurrent workers, measure cancelled work and late results after a goal revision. Verify the accepted artifact against the current target, tenant and evidence revision. Run a counterfactual with one worker and compare elapsed time, total calls and residual disagreements. Keep model choice, task and budgets fixed. Count rejected handoffs and unknown trace gaps separately.

@@ -1,6 +1,7 @@
 package dev.depup.agentfixture;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
@@ -36,6 +37,47 @@ public final class MainActivity extends Activity {
         readState();
         setContentView(buildScreen());
         renderTasks();
+        if (savedInstanceState != null) {
+            titleInput.setText(savedInstanceState.getString("draft_title", ""));
+            dueDateInput.setText(savedInstanceState.getString("draft_date", ""));
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putString("draft_title", titleInput.getText().toString());
+        state.putString("draft_date", dueDateInput.getText().toString());
+    }
+
+    private void reviewDraft() {
+        String title = titleInput.getText().toString().trim();
+        String date = dueDateInput.getText().toString().trim();
+        if (title.isEmpty() || !isIsoDate(date)) {
+            status.setText("Enter a title and valid date before review");
+            return;
+        }
+        Intent intent = new Intent(this, DraftReviewActivity.class);
+        intent.putExtra("title", title);
+        intent.putExtra("date", date);
+        startActivityForResult(intent, 41);
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != 41) return;
+        if (result != RESULT_OK || data == null) {
+            status.setText("Review cancelled");
+            return;
+        }
+        String title = titleInput.getText().toString().trim();
+        String date = dueDateInput.getText().toString().trim();
+        if (!title.equals(data.getStringExtra("title")) || !date.equals(data.getStringExtra("date"))) {
+            status.setText("Draft changed, review again");
+            return;
+        }
+        addTask();
     }
 
     private View buildScreen() {
@@ -88,6 +130,12 @@ public final class MainActivity extends Activity {
         addButton.setContentDescription("Add task");
         addButton.setOnClickListener(ignored -> addTask());
         content.addView(addButton, verticalMargins(dp(16)));
+
+        Button reviewButton = new Button(this);
+        reviewButton.setId(R.id.review_draft);
+        reviewButton.setText("Review draft");
+        reviewButton.setOnClickListener(ignored -> reviewDraft());
+        content.addView(reviewButton, verticalMargins(dp(16)));
 
         status = label("Ready");
         status.setId(R.id.fixture_status);

@@ -1,0 +1,24 @@
+{"id":"M01","prompt":"Riset kelayakan migrasi aplikasi web ke iOS, lalu susun rencana migrasi berbasis bukti."}
+{"id":"M02","prompt":"Audit akses keyboard checkout dan implementasikan tes regresi untuk masalah yang ditemukan."}
+{"id":"M03","prompt":"Review threat model API multi tenant lalu tulis tes isolasi tenant."}
+{"id":"M04","prompt":"Analyze retention data with uncertainty and define a dashboard KPI contract."}
+{"id":"M05","prompt":"Design an MCP server and evaluate agent traces across two configurations."}
+{"id":"M06","prompt":"Rancang SwiftUI untuk pemulihan draf dan tulis tes UI lifecycle."}
+{"id":"M07","prompt":"Investigasi latensi API dari trace lalu perbaiki bottleneck dan ukur biaya."}
+{"id":"M08","prompt":"Ekstrak tabel dari invoice scan dan rekonsiliasi KPI pembayaran."}
+{"id":"M09","prompt":"Design an LLM planner with tool policy and benchmark it across model versions."}
+{"id":"M10","prompt":"Audit skill yang diunduh dan uji regresi pemicu setelah memperbaiki panduannya."}
+{"id":"M11","prompt":"Buat ADR untuk strategi backfill dan verifikasi restore database."}
+{"id":"M12","prompt":"Plan cloud deployment and prepare a release rollback checklist."}
+{"id":"M13","prompt":"Review Android Compose navigation and test screen reader focus."}
+{"id":"M14","prompt":"Research evidence for a thesis claim and draft the literature review with citations."}
+{"id":"M15","prompt":"Operate the authorized browser to export a report, then write a clear handoff runbook."}
+{"id":"M16","prompt":"Rancang pesan plural bahasa Arab dan buat tes format locale."}
+{"id":"M17","prompt":"Investigate a suspected compromise and document the incident recovery procedure."}
+{"id":"M18","prompt":"Redesign the product page and implement an accessible animated disclosure."}
+{"id":"S01","prompt":"Implement a unit test for one retry function."}
+{"id":"S02","prompt":"Use an authorized phone to inspect the current draft."}
+{"id":"S03","prompt":"Design the tool schemas for a new MCP server."}
+{"id":"S04","prompt":"Summarize this paragraph in clear natural prose."}
+{"id":"S05","prompt":"Measure token waste from repeated context reads."}
+{"id":"N01","prompt":"What is 2 + 2?"}

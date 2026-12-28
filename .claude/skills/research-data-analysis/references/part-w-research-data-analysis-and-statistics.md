@@ -4,6 +4,8 @@ last_verified: 2026-12-24
 
 # PART W — RESEARCH DATA ANALYSIS AND STATISTICS
 
+For combined rates, verify that groups are disjoint and sum numerators and denominators. For simulations, record the seed, assumptions and constraints, then vary decision-sensitive inputs. Trace evidence to its origin and report unsupported claims as unresolved. Compare results against a simple baseline and preserve the analysis steps.
+
 Use when a research or decision question requires inspecting a dataset, reproducing quantitative claims, comparing estimates or assessing statistical evidence. This skill supports method selection and reproducible analysis. Use a spreadsheet skill for workbook formatting and ordinary spreadsheet editing. Use academic-writing for thesis structure and prose.
 
 ## W1. State the quantity before calculating

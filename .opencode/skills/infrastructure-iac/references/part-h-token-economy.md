@@ -1,5 +1,7 @@
 # PART H — TOKEN ECONOMY (Stop Wasting Context and Money)
 
+Compare complete workflows using total input and output tokens per successful task, including retries and reference reads. Cached input is a subset of input when the host reports it that way. Track latency and quality separately. For selective loading, record which reference was loaded and why, and compare against full-core and no-skill baselines. Do not infer a cash price without verified billing.
+
 Many agents burn tokens on the same few mistakes: re-reading files, dumping huge tool outputs, rewriting whole files, verbose narration, and picking a bigger model or higher effort than the task needs. Cost is roughly:
 
 $$\text{Cost} \approx \sum_{\text{turns}} \big(\text{input}_t \cdot p_{in} + \text{cached}_t \cdot p_{cache} + \text{output}_t \cdot p_{out}\big) + \text{tool fees}$$
