@@ -4,6 +4,8 @@ last_verified: 2026-12-24
 
 ## C10. AI and LLM Application Engineering
 
+For adaptive plans, store the active goal revision, dependencies, budget and last verified state. Replan only when evidence changes a dependency or the user corrects the goal. Reject late results from old revisions and reconcile uncertain side effects through a receipt before retrying. Test a stale result, cancellation and budget exhaustion against the final state. For knowledge graphs, define entity identity, edge provenance and update rules first. Compare graph retrieval with a simple baseline on the same questions and inspect unsupported paths.
+
 For an adaptive planner keep a typed checkpoint with goal revision, authorized actions, source revisions, remaining calls, last verified effect and pending request IDs. Each step must reduce a named uncertainty or complete a subgoal. On a contradicted observation invalidate dependent facts and replan from the last verified checkpoint. Stop repeated identical action/state pairs. Reserve a final verification call. Reconcile uncertain writes before any retry.
 
 Example: the user switches a weekly report to monthly after a worker starts. Advance the goal revision, cancel the old worker and reject a late weekly result. Reuse raw records only if scope and snapshot still match. Recompute aggregates and compare their sum to the source. For a handoff send a scoped evidence locator and deadline, collect results by revision, and resolve disagreement with an authoritative read. Track wasted calls and unresolved conflicts.

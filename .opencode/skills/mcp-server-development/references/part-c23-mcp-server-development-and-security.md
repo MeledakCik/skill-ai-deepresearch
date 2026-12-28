@@ -1,5 +1,7 @@
 ## C23. MCP Server Development and Security
 
+Build a compatibility matrix from the actual client and server SDK versions, transport, negotiated capabilities and auth configuration. Test each supported pairing for discovery, denied scope, wrong audience, cancellation, reconnect and duplicate writes. Preserve a stable operation ID across uncertain responses. Record untested cells and redact credentials from traces. A local same-SDK test covers only that pairing. For the 2026-07-28 revision, check per-request protocol metadata and routing headers, optional discovery and multi-round-trip responses. Legacy initialization and session handling require a separate compatibility test. Follow the versioned specification and the SDK's actual support.
+
 Keep a compatibility matrix keyed by actual client and server SDK versions, transport, negotiated features, registration method and authentication policy. Exercise a disconnect before and after acknowledgement. Reconnect with bounded backoff, renegotiate where needed and verify outstanding operation IDs before repeating a write. Include cancellation racing with completion, old credentials after rotation, a changed resource and failed refresh. Reject stale authorization and isolate per-session state. A local SDK exercising both sides covers one matrix cell. Record untested implementations explicitly.
 
 Use this reference to design, implement or review an MCP server. Connecting to or operating an existing server belongs to `mcp-workspace`. Application agent planning belongs to `ai-llm-engineering`.

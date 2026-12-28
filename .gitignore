@@ -5,3 +5,5 @@
 /evals/fixtures/android/app/build/
 __pycache__/
 *.py[cod]
+
+/evals/mcp-interop/node_modules/

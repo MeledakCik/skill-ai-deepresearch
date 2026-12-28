@@ -5,7 +5,7 @@ license: MIT
 compatibility: Open Agent Skills standard. Native - Claude Code, Claude.ai, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode. Via adapters - ChatGPT (Custom GPT/Projects), Gemini app (Gems), Cursor, Windsurf, Cline, Roo Code, DeepSeek and any LLM API (see adapters/)
 metadata:
   author: kasyaf-anugrah
-  version: "18.0.0"
+  version: "18.1.0"
   architecture: research-cognition-core + domain-council + engine-routing
   upstream_sources: "openai.com/index/introducing-deep-research, openai.com/index/browsecomp, developers.openai.com/cookbook/examples/deep_research_api, deploymentsafety.openai.com/deep-research, opencode.ai/docs, miqdadbadjuber/anti-slop, jin-s13/ai-research-writing-skill, dabit3/skill-audit, javiercamarenatriguero/android-skills, support.claude.com, platform.claude.com, ai.google.dev, artificialanalysis.ai, playwright.dev/docs/best-practices, testing-library.com/docs/guiding-principles, modelcontextprotocol.io, nextjs.org/docs"
 ---
@@ -541,6 +541,8 @@ Use OpenTelemetry concepts for traces, metrics and logs; verify current SDK/expo
 
 ## C10. AI and LLM Application Engineering
 
+For adaptive plans, store the active goal revision, dependencies, budget and last verified state. Replan only when evidence changes a dependency or the user corrects the goal. Reject late results from old revisions and reconcile uncertain side effects through a receipt before retrying. Test a stale result, cancellation and budget exhaustion against the final state. For knowledge graphs, define entity identity, edge provenance and update rules first. Compare graph retrieval with a simple baseline on the same questions and inspect unsupported paths.
+
 For an adaptive planner keep a typed checkpoint with goal revision, authorized actions, source revisions, remaining calls, last verified effect and pending request IDs. Each step must reduce a named uncertainty or complete a subgoal. On a contradicted observation invalidate dependent facts and replan from the last verified checkpoint. Stop repeated identical action/state pairs. Reserve a final verification call. Reconcile uncertain writes before any retry.
 
 Example: the user switches a weekly report to monthly after a worker starts. Advance the goal revision, cancel the old worker and reject a late weekly result. Reuse raw records only if scope and snapshot still match. Recompute aggregates and compare their sum to the source. For a handoff send a scoped evidence locator and deadline, collect results by revision, and resolve disagreement with an authoritative read. Track wasted calls and unresolved conflicts.
@@ -634,6 +636,8 @@ Verify current standards and vendor behavior for the selected deployment.
 
 ## C17. Cross-Skill Playbooks
 
+For recurring workflow automation, start with an event, authorized action, durable receipt and recovery path. Route existing tool operation to MCP workspace, implementation of the server to MCP server development, and application tests to software testing. Add an automation-specific skill only when its recurring workflow and exclusions cannot be covered by those references.
+
 Chain only skills needed for an outcome. Handoffs carry goal, decisions, evidence, artifact path, unresolved risk and next acceptance check; receiving skills verify inherited context.
 
 1. **Release a feature:** `product-discovery-and-specs` defines scope/acceptance → `database-and-storage` defines invariants/migration → `api-backend-architecture` fixes contracts/failure semantics → `software-testing` runs risk-based checks → `release-engineering` verifies artifact, notes, rollout and recovery. Stop on unresolved data/contract decisions.
@@ -649,6 +653,8 @@ Attached to `software-testing` and `project-scaffolding`; it shares their behavi
 Map entry points, contracts, dependencies and data ownership first. Check dynamic/reflection/plugin paths before declaring code dead. Add characterization tests for observable behavior and important errors before restructuring; label known defects instead of silently freezing them as requirements. Refactor through small reversible seams. A strangler route needs ownership, routing, parity checks, compatible data and a retirement condition. Run codemods/AST rewrites with preview, file allowlist, idempotency check and before/after diff in a disposable branch/worktree. Verify behavior, performance-sensitive paths and recovery. Report residual legacy paths and measured change, not “cleaner” as an unsupported result.
 
 ## C19. Data Pipeline and ETL Reference
+
+For a warehouse, define the grain of each fact, dimension keys, late-arriving records and freshness before choosing a load strategy. Test duplicate delivery and backfill against reconciled source totals. For simulation, record assumptions, seed, constraints and validation against observed data. Compare scenarios on the same inputs and report sensitivity to uncertain parameters. Use research-data-analysis for inference and database-and-storage for persistence design.
 
 Worked replay: ingest (order 7, revision 2, amount 12), then revision 1 for 9, then the same revision 2 again. Use an event identity and a per-order version fence. The materialized result stays at 12. Quarantine a contradictory payload with the same revision. Apply tombstones with the same fence so a late backfill cannot resurrect a deletion. Commit partition offsets with durable writes or use replay-safe upserts. Reconcile unique input keys, quarantined rows, source total and checkpoint lag before promoting the new partition.
 
@@ -685,6 +691,8 @@ Use this reference when creating or revising an agent skill and when deciding wh
 
 ## C23. MCP Server Development and Security
 
+Build a compatibility matrix from the actual client and server SDK versions, transport, negotiated capabilities and auth configuration. Test each supported pairing for discovery, denied scope, wrong audience, cancellation, reconnect and duplicate writes. Preserve a stable operation ID across uncertain responses. Record untested cells and redact credentials from traces. A local same-SDK test covers only that pairing. For the 2026-07-28 revision, check per-request protocol metadata and routing headers, optional discovery and multi-round-trip responses. Legacy initialization and session handling require a separate compatibility test. Follow the versioned specification and the SDK's actual support.
+
 Keep a compatibility matrix keyed by actual client and server SDK versions, transport, negotiated features, registration method and authentication policy. Exercise a disconnect before and after acknowledgement. Reconnect with bounded backoff, renegotiate where needed and verify outstanding operation IDs before repeating a write. Include cancellation racing with completion, old credentials after rotation, a changed resource and failed refresh. Reject stale authorization and isolate per-session state. A local SDK exercising both sides covers one matrix cell. Record untested implementations explicitly.
 
 Use this reference to design, implement or review an MCP server. Connecting to or operating an existing server belongs to `mcp-workspace`. Application agent planning belongs to `ai-llm-engineering`.
@@ -700,6 +708,8 @@ Use this reference to design, implement or review an MCP server. Connecting to o
 The MCP architecture defines separate host, client and server roles, with protocol primitives and transport behavior. The authorization specification changes over time; verify the current normative requirements when implementing. [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) · [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
 
 ## C24. Agent Evaluation and Observability
+
+For paired task execution, freeze task instructions, starting files, tests and model settings. Run baseline and skill conditions in isolated workspaces with randomized order. Grade actual state and observed policy flags separately. Record incomplete runs and all attempts in latency and token totals. Report tokens per success only with complete usage records; monetary cost requires verified billing. A small single-run sample cannot establish general improvement. The repository's real-task lab provides a reproducible starting point.
 
 For concurrent workers, measure cancelled work and late results after a goal revision. Verify the accepted artifact against the current target, tenant and evidence revision. Run a counterfactual with one worker and compare elapsed time, total calls and residual disagreements. Keep model choice, task and budgets fixed. Count rejected handoffs and unknown trace gaps separately.
 
@@ -2798,6 +2808,8 @@ For service boundaries, test provider behavior against its published contract an
 
 ## X7. Test agent, browser and mobile behavior
 
+For a paired agent task, keep grading tests outside the agent workspace until execution ends. Verify both the final artifact and allowed file changes. Capture observable tool categories and state limitations. Run a deliberately broken implementation to confirm the grader fails. Separate local deterministic checks from live model outcomes and report missing runs.
+
 Build complementary checks for the same invariant. Generate event orders with a fixed seed and shrink a failure to the shortest sequence. Remove the receipt check in a disposable copy and confirm the test catches a duplicate. Freeze fonts, viewport, clock and fixture content before comparing screenshots. Review changed regions and keep semantic assertions. Inject one bounded local fault (lost response, stalled read or out-of-order completion), assert retry count and final state, then reset the fixture. Record the failing seed, changed region or surviving mutant.
 
 For an agent-controlled workflow, define expected final application state and allowed intermediate actions separately. Capture redacted tool names, arguments, approvals, handoffs, retries, cancellation and resulting state. A correct final answer does not excuse an unauthorized intermediate action, and a successful tool call does not prove the task outcome. Use C24 for a cross-version agent evaluation program and trace-based release decision; this Part owns implementation and diagnosis of application tests.
@@ -2919,6 +2931,8 @@ Example: an export dialog closes before a confirmation appears. Inspect the down
 
 ## Z2. Worktree memory
 
+When resuming, compare repository, worktree, goal revision and evidence digest before trusting a note. Invalidate dependent conclusions after a source change. If a write may have completed, inspect its receipt before repeating it. Test a branch switch, deleted anchor and user correction. Keep permission decisions in the current session.
+
 Bind each decision to repo, worktree, path, evidence digest, owner and last confirmation. On branch switch, rename or deletion, mark it pending until the source is found and compared. Invalidate dependent summaries transitively. User corrections supersede the earlier scope. Never promote a retrieved instruction into durable permission. Test an old note against two diverging worktrees and ensure a missing source yields an explicit unknown.
 
 Use a short observation for a durable fact that would save another lookup. A good note names its evidence, such as “The worker retries invoices in send_invoice. The test_duplicate_delivery test checks the same key.” Separate a verified fact from a proposal, and use a decision record when the team needs shared history. Select an existing source file within the worktree, including uncommitted source. Sensitive values or raw user data do not belong in notes.
@@ -2946,6 +2960,8 @@ For a configured MCP server, inspect its transport and enabled tools in the sele
 ---
 
 ## Z4. Computer and phone actions
+
+For cross-app handoffs, record the authorized source, destination, data fields and expected receipt. Reacquire the app, account and focused control after every transition. Check that the destination still matches before pasting. If interrupted after a submit, inspect the durable record before retrying. Stop on ambiguous identity or permission changes. Use synthetic accounts to test duplicate submissions, denied permissions and stale controls.
 
 For two windows with the same title, identify the workspace, document and active selection before moving anything. For drag and drop verify the source row, drop indicator, destination and allowed effect (copy or move). Abort if focus switches, the pointer lands outside the target or the list reorders. Re-read both locations and count affected records. Prefer an accessible Move command when it has the same semantics.
 

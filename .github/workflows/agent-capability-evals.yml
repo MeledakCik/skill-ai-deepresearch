@@ -48,6 +48,28 @@ jobs:
           python -m unittest discover -s evals/agent-capabilities -p 'test_*.py' -v
           python -m unittest discover -s evals/deep-research/scripts -p 'test_*.py' -v
 
+  mcp-sdk-interop:
+    name: Local MCP SDK interoperability
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Install pinned SDKs
+        run: |
+          python -m pip install --disable-pip-version-check -r evals/agent-capabilities/adapters/mcp/requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund --prefix evals/mcp-interop
+      - name: Check four local stdio pairings
+        run: python evals/mcp-interop/run_matrix.py
+
   browser-fixture:
     name: Playwright browser fixture contract
     runs-on: ubuntu-latest

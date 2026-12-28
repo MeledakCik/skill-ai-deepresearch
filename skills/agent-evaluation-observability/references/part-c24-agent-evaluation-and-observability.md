@@ -1,5 +1,7 @@
 ## C24. Agent Evaluation and Observability
 
+For paired task execution, freeze task instructions, starting files, tests and model settings. Run baseline and skill conditions in isolated workspaces with randomized order. Grade actual state and observed policy flags separately. Record incomplete runs and all attempts in latency and token totals. Report tokens per success only with complete usage records; monetary cost requires verified billing. A small single-run sample cannot establish general improvement. The repository's real-task lab provides a reproducible starting point.
+
 For concurrent workers, measure cancelled work and late results after a goal revision. Verify the accepted artifact against the current target, tenant and evidence revision. Run a counterfactual with one worker and compare elapsed time, total calls and residual disagreements. Keep model choice, task and budgets fixed. Count rejected handoffs and unknown trace gaps separately.
 
 Use this reference to design or review a benchmark and observability program for existing LLM agent configurations across task sets, versions or repeated runs. A one-off test matrix or application/integration test implementation belongs to `software-testing`; evaluating skill trigger quality belongs to `skill-development-and-evaluation`; ordinary runtime incident diagnosis belongs to `debugging-and-observability`.

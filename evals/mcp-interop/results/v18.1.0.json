@@ -1,0 +1,32 @@
+{
+  "python_sdk": "2.4.1",
+  "typescript_sdk": "1.32.3",
+  "scope": "Local stdio discovery, allowed read and denied tenant",
+  "limitations": "No HTTP OAuth, cancellation or production interoperability coverage",
+  "rows": [
+    {
+      "client": "python",
+      "server": "python",
+      "transport": "stdio",
+      "status": "pass"
+    },
+    {
+      "client": "python",
+      "server": "typescript",
+      "transport": "stdio",
+      "status": "pass"
+    },
+    {
+      "client": "typescript",
+      "server": "python",
+      "transport": "stdio",
+      "status": "pass"
+    },
+    {
+      "client": "typescript",
+      "server": "typescript",
+      "transport": "stdio",
+      "status": "pass"
+    }
+  ]
+}

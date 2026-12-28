@@ -1,5 +1,7 @@
 ## Z4. Computer and phone actions
 
+For cross-app handoffs, record the authorized source, destination, data fields and expected receipt. Reacquire the app, account and focused control after every transition. Check that the destination still matches before pasting. If interrupted after a submit, inspect the durable record before retrying. Stop on ambiguous identity or permission changes. Use synthetic accounts to test duplicate submissions, denied permissions and stale controls.
+
 For two windows with the same title, identify the workspace, document and active selection before moving anything. For drag and drop verify the source row, drop indicator, destination and allowed effect (copy or move). Abort if focus switches, the pointer lands outside the target or the list reorders. Re-read both locations and count affected records. Prefer an accessible Move command when it has the same semantics.
 
 For phone tasks bind the session to one authorized device, app and account. Scope a swipe to its scroll container, compare visible anchors and stop after a repeated end state. Reacquire the active scene, keyboard, visible target and draft after rotation, an app switch, a permission sheet or a deep link. Respect denial and use a permitted fallback. A notification preview belongs outside the task. Check the durable record after resume before retrying a tap.

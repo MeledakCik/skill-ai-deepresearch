@@ -1,5 +1,9 @@
 # Changelog
 
+## v18.1.0
+
+Added paired executable code grading, local Python/TypeScript MCP interoperability checks, cross-app recovery fixtures, twelve routing boundary cases and field labs. Deepened planning, memory, research, security and testing references. Updated bilingual catalog search, exercises and benchmark reporting in Depup Studio.
+
 ## v18.0.0
 
 Added six focused skills for iOS, desktop, accessibility, document extraction, business intelligence and localization. Expanded routing to 117 prompts, paired decision evaluation to 24 scenarios, and synthetic capability cases to 172. Package checks now include both Gemini skill directories. Added bilingual detail pages and learning paths in Depup Studio.

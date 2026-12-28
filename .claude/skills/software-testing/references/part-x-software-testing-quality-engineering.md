@@ -32,6 +32,8 @@ For service boundaries, test provider behavior against its published contract an
 
 ## X7. Test agent, browser and mobile behavior
 
+For a paired agent task, keep grading tests outside the agent workspace until execution ends. Verify both the final artifact and allowed file changes. Capture observable tool categories and state limitations. Run a deliberately broken implementation to confirm the grader fails. Separate local deterministic checks from live model outcomes and report missing runs.
+
 Build complementary checks for the same invariant. Generate event orders with a fixed seed and shrink a failure to the shortest sequence. Remove the receipt check in a disposable copy and confirm the test catches a duplicate. Freeze fonts, viewport, clock and fixture content before comparing screenshots. Review changed regions and keep semantic assertions. Inject one bounded local fault (lost response, stalled read or out-of-order completion), assert retry count and final state, then reset the fixture. Record the failing seed, changed region or surviving mutant.
 
 For an agent-controlled workflow, define expected final application state and allowed intermediate actions separately. Capture redacted tool names, arguments, approvals, handoffs, retries, cancellation and resulting state. A correct final answer does not excuse an unauthorized intermediate action, and a successful tool call does not prove the task outcome. Use C24 for a cross-version agent evaluation program and trace-based release decision; this Part owns implementation and diagnosis of application tests.

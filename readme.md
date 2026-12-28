@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.0.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.1.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 18.0.0 |
+| Versi | 18.1.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -26,6 +26,8 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 - **Referensi on-demand:** detail mendalam dipisah dari instruksi inti agar hanya dimuat saat relevan.
 - **Dukungan lintas host:** direktori native dan adaptor instruksi; kemampuan tiap host dapat berbeda.
 - **Riset yang dapat diperiksa:** sumber primer, pemeriksaan silang, bukti berlawanan, batasan, dan tautan pendukung.
+- **Evaluasi tugas kode:** enam tugas berpasangan memeriksa kode hasil model dengan tes lokal, waktu dan token.
+- **MCP lintas SDK:** matriks stdio Python dan TypeScript memeriksa discovery dan batas tenant.
 - **Training dan evaluasi:** eval kemampuan agen memiliki 172 kasus sintetis dalam 18 suite, dengan materi untuk browser, Android, MCP, dan metode evaluasi.
 - **Pemeriksaan distribusi:** uji paket memeriksa keenam arsip platform, seluruh skill dan referensi, berkas host wajib, serta versi manifest.
 - **OAuth MCP:** fixture end-to-end lokal memeriksa discovery, PKCE, state/issuer, resource binding, penggunaan kode satu kali, panggilan tool, dan refresh token.
@@ -193,6 +195,11 @@ Petunjuk Android terdapat di [README adapter Android](evals/agent-capabilities/a
 
 ## Training dan dokumentasi
 
+- [Lab pendalaman v18.1](training/agent-capabilities/field-labs-v18.1.md)
+- [Evaluasi tugas kode dan hasil](evals/real-task-benchmark/README.md)
+- [Matriks MCP lintas SDK](evals/mcp-interop/README.md)
+- [Audit pendalaman v18.1](docs/skill-expansion-audit-v18.1.0.md)
+
 - [Kurikulum training agen](training/agent-capabilities/curriculum.md)
 - [Lab OAuth MCP end-to-end](training/agent-capabilities/mcp-oauth-end-to-end-lab.md)
 - [Lab smoke test paket skill](training/agent-capabilities/platform-package-smoke-lab.md)
@@ -218,3 +225,13 @@ Jalankan ulang benchmark dengan python evals/skill-routing/paired/run.py --model
 [Lab evaluasi v18](training/agent-capabilities/evaluation-v18.md) · [Audit katalog](docs/skill-expansion-audit-v18.0.0.md)
 
 Run routing tambahan [v2-02](evals/skill-routing/runs/v2-20261228-02/summary.json) juga mencatat 113/117 benar. Kedua run memakai prompt yang sama.
+
+## Evaluasi v18.1
+
+Enam tugas kode sintetis lulus pada kedua kondisi, masing-masing 6/6 pada dua run dengan tugas yang sama. Model mengembalikan kode tanpa memakai alat, lalu harness menjalankan tes lokal. Hasil ini belum menunjukkan manfaat umum skill. [Ringkasan dan batas evaluasi](evals/real-task-benchmark/runs/v18.1.0-02/summary.json)
+
+Untuk mengulang dengan Codex CLI yang sudah masuk:
+~~~powershell
+python evals/real-task-benchmark/run.py --model MODEL --out DIREKTORI_BARU
+~~~
+Panggilan dapat memakai kuota akun. Pemeriksaan kebijakan terbatas dan biaya tagihan belum tersedia. Matriks MCP lokal lulus pada empat pasangan SDK melalui stdio. HTTP OAuth dan perangkat nyata memerlukan pengujian terpisah.
