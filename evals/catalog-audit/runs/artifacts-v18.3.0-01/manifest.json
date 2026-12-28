@@ -1,0 +1,6 @@
+{
+  "model": "gpt-6-luna",
+  "scope": "Synthetic written recommendations, keyword checks, no tools",
+  "rubric_sha256": "5fbaeb377443a462e136fd6cac9ce5c7b1badb1787c7364a2f352f9b70bcab11",
+  "case_sha256": "f2a9a9907c5a404a8f4b5ad701895436928517d7f41f4aa36365196f16ac8695"
+}

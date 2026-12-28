@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6-luna",
+  "cases": 37,
+  "modes": {
+    "base": {
+      "passed": 27,
+      "failed": 10,
+      "incomplete": 0
+    },
+    "skill": {
+      "passed": 33,
+      "failed": 4,
+      "incomplete": 0
+    }
+  }
+}

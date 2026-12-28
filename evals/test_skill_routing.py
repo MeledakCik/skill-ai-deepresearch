@@ -30,7 +30,7 @@ class SkillRoutingTests(unittest.TestCase):
         for case in cases:
             with self.subTest(case=case["id"]):
                 self.assertTrue(case["prompt"].strip())
-                self.assertIn(case["expected_skill"], sync.SKILLS)
+                self.assertIn(case["expected_skill"], {*sync.SKILLS, "no_skill", "clarify"})
                 self.assertNotIn(case["expected_skill"], case["must_not_activate"])
                 self.assertTrue(set(case["must_not_activate"]).issubset(sync.SKILLS))
                 if "expected_reference" in case:

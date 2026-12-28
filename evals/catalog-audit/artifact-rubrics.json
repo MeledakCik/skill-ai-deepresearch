@@ -1,0 +1,150 @@
+{
+  "ios-development": [
+    "stale|outdated|cancel|discard|identity|revision",
+    "select|current|latest|request|state"
+  ],
+  "desktop-development": [
+    "conflict|version|revision|merge",
+    "draft|both|conflict|preserv"
+  ],
+  "accessibility-engineering": [
+    "focus",
+    "trigger|visible|keyboard|modal"
+  ],
+  "document-intelligence": [
+    "flag|review|uncertain|unreadable",
+    "page|source|evidence|location"
+  ],
+  "business-intelligence": [
+    "definition|grain|metric|kpi",
+    "reconcile|source|owner|validate"
+  ],
+  "localization-engineering": [
+    "plural|locale|icu",
+    "test|language|translation|format"
+  ],
+  "database-and-storage": [
+    "backfill|migration|schema",
+    "reconcile|rollback|verify|count"
+  ],
+  "software-testing": [
+    "test|reproduce|fixture",
+    "assert|fail|pass|verify"
+  ],
+  "mcp-server-development": [
+    "scope|audience|authorization|token",
+    "deny|reject|test|validat"
+  ],
+  "mcp-workspace": [
+    "receipt|status|verify|check",
+    "retry|operation|duplicate|record"
+  ],
+  "ai-llm-engineering": [
+    "revision|stale|cancel|state",
+    "reject|current|verify|discard"
+  ],
+  "codebase-memory": [
+    "source|evidence|commit|file",
+    "stale|verify|invalid|revision"
+  ],
+  "application-security": [
+    "authorize|permission|scope|tenant",
+    "deny|reject|test|isolation"
+  ],
+  "infrastructure-iac": [
+    "plan|rollback|rollout",
+    "approval|health|verify|monitor"
+  ],
+  "release-engineering": [
+    "rollback|release|artifact",
+    "verify|version|check|health"
+  ],
+  "deep-research-council": [
+    "primary|source|evidence",
+    "independent|uncertainty|verify|citation"
+  ],
+  "research-data-analysis": [
+    "missing|bias|uncertainty",
+    "sensitivity|assumption|compare|validate"
+  ],
+  "agent-evaluation-observability": [
+    "baseline|paired|version|trace",
+    "metric|success|cost|compare"
+  ],
+  "token-efficiency": [
+    "token|context|cache",
+    "measure|quality|usage|verify"
+  ],
+  "platform-migration": [
+    "feasibility|target|platform|build",
+    "risk|test|sign|verify"
+  ],
+  "android-compose": [
+    "state|rotation|restore|stale",
+    "request|revision|duplicate|verify"
+  ],
+  "skill-security-audit": [
+    "unverified|provenance|remote|risk",
+    "reject|review|hash|audit"
+  ],
+  "skill-development-and-evaluation": [
+    "holdout|consumed|leak",
+    "new|fresh|separate|regression"
+  ],
+  "incident-response-and-forensics": [
+    "preserve|copy|evidence",
+    "hash|timestamp|provenance|chain"
+  ],
+  "academic-writing": [
+    "causal|causation|association|correlat",
+    "cross.sectional|design|limit|qualif"
+  ],
+  "ai-video-production": [
+    "rights|license|permission",
+    "verify|check|approved|reference"
+  ],
+  "api-backend-architecture": [
+    "idempotency|same key|existing",
+    "retry|duplicate|receipt|order"
+  ],
+  "debugging-and-observability": [
+    "trace|metrics|telemetry",
+    "baseline|compare|hypothes|cache"
+  ],
+  "hermes-agent": [
+    "profile|toolset|config",
+    "connection|mcp|discover|check"
+  ],
+  "natural-writing": [
+    "rewrite|edit|revise|remove",
+    "fact|meaning|audience|preserv"
+  ],
+  "performance-and-cost-engineering": [
+    "cost|unit economics",
+    "success|latency|workload|compare"
+  ],
+  "product-discovery-and-specs": [
+    "user|audience|outcome",
+    "acceptance|metric|criteria|measure"
+  ],
+  "project-scaffolding": [
+    "version|stack|slice",
+    "test|verify|build|registry"
+  ],
+  "technical-docs-and-adr": [
+    "adr|decision record",
+    "alternative|consequence|context"
+  ],
+  "ui-component-motion": [
+    "focus|keyboard",
+    "reduced.motion|visibility|hidden|state"
+  ],
+  "usage-limit-recovery": [
+    "checkpoint|record|reconcile",
+    "write|receipt|verify|resume"
+  ],
+  "web-ui-design": [
+    "hierarchy|typography|layout",
+    "mobile|desktop|responsive|viewport"
+  ]
+}

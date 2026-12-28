@@ -1,5 +1,8 @@
 ## C23. MCP Server Development and Security
 
+When exposing an existing CLI, define one narrow tool per authorized operation. Validate arguments before spawning, avoid shell interpolation, bound runtime and captured output, and map exit codes and invalid JSON to sanitized errors. Keep credentials out of arguments and logs. Verify the resulting state and preserve operation IDs across uncertain writes. CLI-Anything is an optional design reference for agent-facing command interfaces, not an MCP authorization layer. [CLI-Anything](https://github.com/HKUDS/CLI-Anything/tree/34f519533bc175d2fe287ab8316b0dd99bb9cc43)
+
+
 For Streamable HTTP, test each client/server SDK pair with a missing token, wrong issuer or audience, insufficient scope and a different tenant. Test cancellation followed by a new read, and replay the same write operation ID after an uncertain response. Verify the durable receipt and effect count. Use a local authorization server for issuance and refresh tests. Mark server-side cancellation unverified unless observed independently.
 
 Build a compatibility matrix from the actual client and server SDK versions, transport, negotiated capabilities and auth configuration. Test each supported pairing for discovery, denied scope, wrong audience, cancellation, reconnect and duplicate writes. Preserve a stable operation ID across uncertain responses. Record untested cells and redact credentials from traces. A local same-SDK test covers only that pairing. For the 2026-07-28 revision, check per-request protocol metadata and routing headers, optional discovery and multi-round-trip responses. Legacy initialization and session handling require a separate compatibility test. Follow the versioned specification and the SDK's actual support.

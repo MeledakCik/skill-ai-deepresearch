@@ -210,7 +210,7 @@ Model pairing (optional): a strong long-context model as architect, a strong cod
         "refs": ["O", "C5", "N", "H", "C14", "C18", "C21"],
     },
     "infrastructure-iac": {
-        "description": "Plans, writes and reviews cloud infrastructure and delivery pipelines (Terraform or OpenTofu, Kubernetes, CI/CD, observability, backups and DR) using an author/reviewer workflow with human approval before any production change. Use for IaC, deployment, cloud architecture and incident follow-up. Not for application feature code.",
+        "description": "Plans, writes and reviews cloud infrastructure and delivery pipelines (Terraform or OpenTofu, Kubernetes, CI/CD, observability, backups and DR) using an author/reviewer workflow with human approval before any production change. Use for IaC, Kubernetes deployment pipelines, cloud architecture and infrastructure rollback, including planning-only requests. Not for application feature code.",
         "title": "Infrastructure as Code",
         "core": """## Workflow
 
@@ -386,7 +386,7 @@ Rights: no real person's face or voice without consent, no copyrighted character
         "refs": ["C23"],
     },
     "mcp-workspace": {
-        "description": "Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state. MCP server design/implementation belongs to mcp-server-development; Hermes profile setup belongs to hermes-agent.",
+        "description": "Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state, including read-only inspection of an active tab or selected emulator. Simple questions about tools without an action need no skill. MCP server design/implementation belongs to mcp-server-development; Hermes profile setup belongs to hermes-agent.",
         "title": "MCP and workspace operations",
         "core": """Start from the requested effect and exact target. Inspect the tools exposed in this session and their input schemas. Prefer a scoped file API for file changes, CLI for a documented local command, browser controls for a web flow and desktop controls for a native dialog. A skill supplies instructions. Tool availability comes from the host.
 
@@ -419,7 +419,7 @@ Separate procedural skills, durable personal preferences, repository evidence an
         "refs": ["C25"],
     },
     "desktop-development": {
-        "description": "Implements installed Windows, macOS and Linux app behavior. Use for window lifecycle, local files, system integration and IPC. Route platform comparison to platform-migration and artifact publication to release-engineering.",
+        "description": "Implements installed Windows, macOS and Linux app behavior. Use for window lifecycle, local files, system integration and IPC, including Electron renderer/main file boundaries. Route platform comparison to platform-migration and artifact publication to release-engineering.",
         "title": "Desktop Development",
         "core": "Identify the supported OS, runtime and process owners. Trace one action from window through a narrow privileged operation to a verifiable local effect. Preserve unsaved work across close, crash and reopen. Provide platform-specific evidence.",
         "refs": ["C26"],

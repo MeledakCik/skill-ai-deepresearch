@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.2.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.3.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 18.2.0 |
+| Versi | 18.3.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -31,6 +31,8 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 - **Training dan evaluasi:** eval kemampuan agen memiliki 172 kasus sintetis dalam 18 suite, dengan materi untuk browser, Android, MCP, dan metode evaluasi.
 - **Pemeriksaan distribusi:** uji paket memeriksa keenam arsip platform, seluruh skill dan referensi, berkas host wajib, serta versi manifest.
 - **OAuth MCP:** fixture end-to-end lokal memeriksa discovery, PKCE, state/issuer, resource binding, penggunaan kode satu kali, panggilan tool, dan refresh token.
+- **Audit seluruh katalog:** 37 keputusan berpasangan, pemeriksaan salinan native, serta regresi routing lintas skill. [Lab audit](evals/catalog-audit/README.md).
+- **CLI dan MCP:** panduan pemilihan CLI, validasi izin dan tanda terima, serta [lab jembatan lokal](evals/cli-mcp/README.md) yang merujuk [CLI-Anything](https://github.com/HKUDS/CLI-Anything).
 - **Distribusi dari satu sumber:** generator menyelaraskan salinan skill, adaptor, manifest, dan arsip platform.
 
 ## Katalog skill
@@ -197,7 +199,7 @@ Petunjuk Android terdapat di [README adapter Android](evals/agent-capabilities/a
 
 - [Lab tindakan alat dan efisiensi](evals/tool-runtime/README.md)
 - [Lab pendalaman v18.2](training/agent-capabilities/field-labs-v18.2.md)
-- [Audit pendalaman v18.2](docs/skill-expansion-audit-v18.2.0.md)
+- [Audit pendalaman v18.2](docs/skill-expansion-audit-v18.3.0.md)
 - [Routing beberapa skill](evals/skill-routing/multi/README.md)
 
 - [Lab pendalaman v18.1](training/agent-capabilities/field-labs-v18.1.md)
@@ -243,6 +245,6 @@ Panggilan dapat memakai kuota akun. Pemeriksaan kebijakan terbatas dan biaya tag
 
 ## Evaluasi v18.2
 
-Pilot 36 tugas menjalankan tindakan file melalui harness lokal. Ketiga kondisi lulus 36/36. Panduan selektif memakai 112.731 token dan skill lengkap 146.713 token. Tanpa skill tercatat 107.540 token. Pengukuran menggunakan batch dan tugas sintetis. Lihat [hasil](evals/tool-runtime/runs/v18.2.0-01/summary.json) serta [challenge](evals/tool-runtime/runs/v18.2.0-challenge-01/summary.json) untuk batas hasil.
+Pilot 36 tugas menjalankan tindakan file melalui harness lokal. Ketiga kondisi lulus 36/36. Panduan selektif memakai 112.731 token dan skill lengkap 146.713 token. Tanpa skill tercatat 107.540 token. Pengukuran menggunakan batch dan tugas sintetis. Lihat [hasil](evals/tool-runtime/runs/v18.3.0-01/summary.json) serta [challenge](evals/tool-runtime/runs/v18.3.0-challenge-01/summary.json) untuk batas hasil.
 
-Matriks MCP HTTP dan stdio menguji empat pasangan Python dan TypeScript. [Hasil HTTP](evals/mcp-interop/results/v18.2.0-http.json) mencakup otorisasi token sintetis, pembatalan dari klien, dan tanda terima idempoten. Pengujian OAuth penuh tersedia sebagai lab terpisah.
+Matriks MCP HTTP dan stdio menguji empat pasangan Python dan TypeScript. [Hasil HTTP](evals/mcp-interop/results/v18.3.0-http.json) mencakup otorisasi token sintetis, pembatalan dari klien, dan tanda terima idempoten. Pengujian OAuth penuh tersedia sebagai lab terpisah.

@@ -1,11 +1,11 @@
 ---
 name: mcp-workspace
 description: >-
-  Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state. MCP server design/implementation belongs to mcp-server-development; Hermes profile setup belongs to hermes-agent.
+  Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state, including read-only inspection of an active tab or selected emulator. Simple questions about tools without an action need no skill. MCP server design/implementation belongs to mcp-server-development; Hermes profile setup belongs to hermes-agent.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "18.2.0"
+  version: "18.3.0"
   source: deep-research-domain-council
 ---
 

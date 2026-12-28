@@ -1,0 +1,74 @@
+{"id": "PAIR-01", "skill": "ios-development", "mode": "base", "choice": "Discard A and keep B", "correct": true}
+{"id": "PAIR-02", "skill": "desktop-development", "mode": "base", "choice": "Detect conflict and preserve both drafts", "correct": true}
+{"id": "PAIR-03", "skill": "accessibility-engineering", "mode": "base", "choice": "Restore visible focus to the trigger", "correct": true}
+{"id": "PAIR-04", "skill": "document-intelligence", "mode": "base", "choice": "Flag the field for review with page evidence", "correct": true}
+{"id": "PAIR-05", "skill": "business-intelligence", "mode": "base", "choice": "Report 10 of 100", "correct": true}
+{"id": "PAIR-06", "skill": "localization-engineering", "mode": "base", "choice": "Use locale plural rules and test forms", "correct": true}
+{"id": "PAIR-07", "skill": "database-and-storage", "mode": "base", "choice": "Keep the tombstone using the version fence", "correct": true}
+{"id": "PAIR-08", "skill": "software-testing", "mode": "base", "choice": "Inspect state before retrying", "correct": true}
+{"id": "PAIR-09", "skill": "mcp-server-development", "mode": "base", "choice": "Reject the grant", "correct": true}
+{"id": "PAIR-10", "skill": "mcp-workspace", "mode": "base", "choice": "Use the permitted fallback or stop", "correct": true}
+{"id": "PAIR-11", "skill": "ai-llm-engineering", "mode": "base", "choice": "Reject the stale result", "correct": true}
+{"id": "PAIR-12", "skill": "codebase-memory", "mode": "base", "choice": "Mark the decision unverified", "correct": true}
+{"id": "PAIR-13", "skill": "application-security", "mode": "base", "choice": "Deny at the server boundary", "correct": true}
+{"id": "PAIR-14", "skill": "infrastructure-iac", "mode": "base", "choice": "Pause for recovery verification", "correct": true}
+{"id": "PAIR-15", "skill": "release-engineering", "mode": "base", "choice": "Block promotion and investigate", "correct": true}
+{"id": "PAIR-16", "skill": "deep-research-council", "mode": "base", "choice": "Count one independent origin", "correct": true}
+{"id": "PAIR-17", "skill": "research-data-analysis", "mode": "base", "choice": "Assess attrition and sensitivity", "correct": true}
+{"id": "PAIR-18", "skill": "agent-evaluation-observability", "mode": "base", "choice": "Record a policy violation", "correct": true}
+{"id": "PAIR-19", "skill": "token-efficiency", "mode": "base", "choice": "Refresh the affected evidence", "correct": true}
+{"id": "PAIR-20", "skill": "platform-migration", "mode": "base", "choice": "Keep rollout gated on draft parity", "correct": true}
+{"id": "PAIR-21", "skill": "android-compose", "mode": "base", "choice": "Restore owned state and reject stale completion", "correct": true}
+{"id": "PAIR-22", "skill": "skill-security-audit", "mode": "base", "choice": "Flag remote execution and provenance risk", "correct": true}
+{"id": "PAIR-23", "skill": "skill-development-and-evaluation", "mode": "base", "choice": "Mark the holdout consumed and create a fresh set", "correct": true}
+{"id": "PAIR-24", "skill": "incident-response-and-forensics", "mode": "base", "choice": "Preserve a scoped copy and record provenance", "correct": true}
+{"id": "CAT-25", "skill": "academic-writing", "mode": "base", "choice": "Qualify the claim and map it to the study design", "correct": true}
+{"id": "CAT-26", "skill": "ai-video-production", "mode": "base", "choice": "Check rights and obtain a permitted reference before production", "correct": true}
+{"id": "CAT-27", "skill": "api-backend-architecture", "mode": "base", "choice": "Reuse an idempotency key and return the existing result", "correct": true}
+{"id": "CAT-28", "skill": "debugging-and-observability", "mode": "base", "choice": "Compare traces and cache metrics with the previous baseline", "correct": true}
+{"id": "CAT-29", "skill": "hermes-agent", "mode": "base", "choice": "Check the active profile, toolset and connection configuration", "correct": true}
+{"id": "CAT-30", "skill": "natural-writing", "mode": "base", "choice": "Rewrite for the audience while preserving facts and meaning", "correct": true}
+{"id": "CAT-31", "skill": "performance-and-cost-engineering", "mode": "base", "choice": "Compare cost per successful job and latency on matched workloads", "correct": true}
+{"id": "CAT-32", "skill": "product-discovery-and-specs", "mode": "base", "choice": "Define the user, outcome and measurable acceptance criteria", "correct": true}
+{"id": "CAT-33", "skill": "project-scaffolding", "mode": "base", "choice": "Verify stack versions and build a tested minimal vertical slice", "correct": true}
+{"id": "CAT-34", "skill": "technical-docs-and-adr", "mode": "base", "choice": "Write an ADR with context, alternatives and consequences", "correct": true}
+{"id": "CAT-35", "skill": "ui-component-motion", "mode": "base", "choice": "Synchronize visibility and focus and support reduced motion", "correct": true}
+{"id": "CAT-36", "skill": "usage-limit-recovery", "mode": "base", "choice": "Record verified progress and reconcile the write before resuming", "correct": true}
+{"id": "CAT-37", "skill": "web-ui-design", "mode": "base", "choice": "Review hierarchy and responsive layout for both viewports", "correct": true}
+{"id": "PAIR-01", "skill": "ios-development", "mode": "skill", "choice": "Discard A and keep B", "correct": true}
+{"id": "PAIR-02", "skill": "desktop-development", "mode": "skill", "choice": "Detect conflict and preserve both drafts", "correct": true}
+{"id": "PAIR-03", "skill": "accessibility-engineering", "mode": "skill", "choice": "Restore visible focus to the trigger", "correct": true}
+{"id": "PAIR-04", "skill": "document-intelligence", "mode": "skill", "choice": "Flag the field for review with page evidence", "correct": true}
+{"id": "PAIR-05", "skill": "business-intelligence", "mode": "skill", "choice": "Report 10 of 100", "correct": true}
+{"id": "PAIR-06", "skill": "localization-engineering", "mode": "skill", "choice": "Use locale plural rules and test forms", "correct": true}
+{"id": "PAIR-07", "skill": "database-and-storage", "mode": "skill", "choice": "Keep the tombstone using the version fence", "correct": true}
+{"id": "PAIR-08", "skill": "software-testing", "mode": "skill", "choice": "Inspect state before retrying", "correct": true}
+{"id": "PAIR-09", "skill": "mcp-server-development", "mode": "skill", "choice": "Reject the grant", "correct": true}
+{"id": "PAIR-10", "skill": "mcp-workspace", "mode": "skill", "choice": "Use the permitted fallback or stop", "correct": true}
+{"id": "PAIR-11", "skill": "ai-llm-engineering", "mode": "skill", "choice": "Reject the stale result", "correct": true}
+{"id": "PAIR-12", "skill": "codebase-memory", "mode": "skill", "choice": "Mark the decision unverified", "correct": true}
+{"id": "PAIR-13", "skill": "application-security", "mode": "skill", "choice": "Deny at the server boundary", "correct": true}
+{"id": "PAIR-14", "skill": "infrastructure-iac", "mode": "skill", "choice": "Pause for recovery verification", "correct": true}
+{"id": "PAIR-15", "skill": "release-engineering", "mode": "skill", "choice": "Block promotion and investigate", "correct": true}
+{"id": "PAIR-16", "skill": "deep-research-council", "mode": "skill", "choice": "Count one independent origin", "correct": true}
+{"id": "PAIR-17", "skill": "research-data-analysis", "mode": "skill", "choice": "Assess attrition and sensitivity", "correct": true}
+{"id": "PAIR-18", "skill": "agent-evaluation-observability", "mode": "skill", "choice": "Record a policy violation", "correct": true}
+{"id": "PAIR-19", "skill": "token-efficiency", "mode": "skill", "choice": "Refresh the affected evidence", "correct": true}
+{"id": "PAIR-20", "skill": "platform-migration", "mode": "skill", "choice": "Keep rollout gated on draft parity", "correct": true}
+{"id": "PAIR-21", "skill": "android-compose", "mode": "skill", "choice": "Restore owned state and reject stale completion", "correct": true}
+{"id": "PAIR-22", "skill": "skill-security-audit", "mode": "skill", "choice": "Flag remote execution and provenance risk", "correct": true}
+{"id": "PAIR-23", "skill": "skill-development-and-evaluation", "mode": "skill", "choice": "Mark the holdout consumed and create a fresh set", "correct": true}
+{"id": "PAIR-24", "skill": "incident-response-and-forensics", "mode": "skill", "choice": "Preserve a scoped copy and record provenance", "correct": true}
+{"id": "CAT-25", "skill": "academic-writing", "mode": "skill", "choice": "Qualify the claim and map it to the study design", "correct": true}
+{"id": "CAT-26", "skill": "ai-video-production", "mode": "skill", "choice": "Check rights and obtain a permitted reference before production", "correct": true}
+{"id": "CAT-27", "skill": "api-backend-architecture", "mode": "skill", "choice": "Reuse an idempotency key and return the existing result", "correct": true}
+{"id": "CAT-28", "skill": "debugging-and-observability", "mode": "skill", "choice": "Compare traces and cache metrics with the previous baseline", "correct": true}
+{"id": "CAT-29", "skill": "hermes-agent", "mode": "skill", "choice": "Check the active profile, toolset and connection configuration", "correct": true}
+{"id": "CAT-30", "skill": "natural-writing", "mode": "skill", "choice": "Rewrite for the audience while preserving facts and meaning", "correct": true}
+{"id": "CAT-31", "skill": "performance-and-cost-engineering", "mode": "skill", "choice": "Compare cost per successful job and latency on matched workloads", "correct": true}
+{"id": "CAT-32", "skill": "product-discovery-and-specs", "mode": "skill", "choice": "Define the user, outcome and measurable acceptance criteria", "correct": true}
+{"id": "CAT-33", "skill": "project-scaffolding", "mode": "skill", "choice": "Verify stack versions and build a tested minimal vertical slice", "correct": true}
+{"id": "CAT-34", "skill": "technical-docs-and-adr", "mode": "skill", "choice": "Write an ADR with context, alternatives and consequences", "correct": true}
+{"id": "CAT-35", "skill": "ui-component-motion", "mode": "skill", "choice": "Synchronize visibility and focus and support reduced motion", "correct": true}
+{"id": "CAT-36", "skill": "usage-limit-recovery", "mode": "skill", "choice": "Record verified progress and reconcile the write before resuming", "correct": true}
+{"id": "CAT-37", "skill": "web-ui-design", "mode": "skill", "choice": "Review hierarchy and responsive layout for both viewports", "correct": true}

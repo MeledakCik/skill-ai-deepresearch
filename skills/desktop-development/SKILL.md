@@ -1,11 +1,11 @@
 ---
 name: desktop-development
 description: >-
-  Implements installed Windows, macOS and Linux app behavior. Use for window lifecycle, local files, system integration and IPC. Route platform comparison to platform-migration and artifact publication to release-engineering.
+  Implements installed Windows, macOS and Linux app behavior. Use for window lifecycle, local files, system integration and IPC, including Electron renderer/main file boundaries. Route platform comparison to platform-migration and artifact publication to release-engineering.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "18.2.0"
+  version: "18.3.0"
   source: deep-research-domain-council
 ---
 

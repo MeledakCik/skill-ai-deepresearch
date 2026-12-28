@@ -1,5 +1,9 @@
 # Changelog
 
+## v18.3.0
+
+Added catalog-wide decision and distribution checks, reran routing regression with CLI boundaries, and added a synthetic MCP-to-CLI bridge with payload-bound approval and receipts. Clarified desktop, infrastructure and workspace triggers. Added the CLI-Anything design reference and refreshed site downloads and audit evidence.
+
 ## v18.2.0
 
 Added a filesystem tool runtime benchmark, selective guidance comparisons, multi-skill routing evaluation, HTTP MCP interoperability and runtime policy fixtures. Expanded cross-app browser and Android lifecycle tests, deepened existing references and refreshed the bilingual site dashboard.

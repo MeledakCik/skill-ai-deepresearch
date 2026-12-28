@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6-luna",
+  "cases": 37,
+  "scope": "One curated multiple-choice decision per skill; no tool execution",
+  "modes": {
+    "base": {
+      "correct": 37,
+      "incorrect": 0,
+      "incomplete": 0
+    },
+    "skill": {
+      "correct": 37,
+      "incorrect": 0,
+      "incomplete": 0
+    }
+  }
+}

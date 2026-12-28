@@ -1,0 +1,6 @@
+{
+  "model": "gpt-6-luna",
+  "catalog_sha256": "f34c2c2b1447eed7d01b4fd9784e9b14586452c016c6c115865761003a31619c",
+  "scope": "Reused regression corpus, not an independent holdout",
+  "seed": 1830
+}

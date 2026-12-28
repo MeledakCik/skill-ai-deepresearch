@@ -1,11 +1,11 @@
 ---
 name: infrastructure-iac
 description: >-
-  Plans, writes and reviews cloud infrastructure and delivery pipelines (Terraform or OpenTofu, Kubernetes, CI/CD, observability, backups and DR) using an author/reviewer workflow with human approval before any production change. Use for IaC, deployment, cloud architecture and incident follow-up. Not for application feature code.
+  Plans, writes and reviews cloud infrastructure and delivery pipelines (Terraform or OpenTofu, Kubernetes, CI/CD, observability, backups and DR) using an author/reviewer workflow with human approval before any production change. Use for IaC, Kubernetes deployment pipelines, cloud architecture and infrastructure rollback, including planning-only requests. Not for application feature code.
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "18.2.0"
+  version: "18.3.0"
   source: deep-research-domain-council
 ---
 

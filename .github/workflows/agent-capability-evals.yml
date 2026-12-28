@@ -75,6 +75,7 @@ jobs:
         run: |
           python evals/mcp-interop/run_matrix.py
           python evals/mcp-interop/run_http_matrix.py
+          python -m unittest discover -s evals/cli-mcp -p 'test_*.py'
 
   browser-fixture:
     name: Playwright browser fixture contract
