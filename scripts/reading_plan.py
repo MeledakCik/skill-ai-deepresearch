@@ -1,0 +1,92 @@
+"""Build an offline reading plan for one confirmed intent. Use only the repository catalog and local guide."""
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts import sync, task_plan
+
+
+def terms(text):
+    return {t for t in re.findall(r"[^\W_]+", text.casefold()) if len(t) >= 3}
+
+
+def packet(name, task, limit=3400):
+    if name not in sync.SKILLS:
+        raise ValueError("Unknown skill")
+    goal = task_plan.label(task["task"])
+    level = task_plan.depth(task)
+    if task.get("denied", False) is not False:
+        return {"next": "stop_denied"}
+    if task.get("ambiguous", False) is not False:
+        return {"next": "clarify"}
+    root = sync.ROOT / "skills" / name
+    body = (root / "SKILL.md").read_text(encoding="utf8")
+    core, _, references = body.partition("## References (open only the one you need)")
+    if not references:
+        raise ValueError("Missing reference index")
+    # Keep the complete scope, safety conditions and verification guidance at every depth.
+    matches = re.findall(r"\| `(references/[^\x60]+\.md)` \| (.*?) \|", references)
+    labels = dict(matches)
+    ranked = sorted(labels, key=lambda f: (-len(terms(goal) & terms(labels[f] + " " + f)), f))
+    chosen = None
+    if level in ("deep", "critical") and ranked:
+        preferred = ranked[0]
+        if terms(goal) & terms(labels[preferred] + " " + preferred) or len(ranked) == 1:
+            chosen = preferred
+    if level == "quick":
+        # Do not load the reference table or optional examples for a bounded request.
+        core = "\n\n".join(block for block in core.split("\n\n")
+                           if not block.startswith(("**Deep.**", "**Next decision.**")))
+    if level == "standard":
+        core = "\n\n".join(block for block in core.split("\n\n") if not block.startswith("**Deep.**"))
+    if level == "critical" or (level == "deep" and not chosen):
+        core = body
+    elif chosen:
+        core += f"\nRead next if needed: `{chosen}` — {labels[chosen]}\n"
+    instructions = core.strip()
+    estimate = (len(instructions.encode("utf8")) + 2) // 3
+    result = dict(skill=name, depth=level, estimated_units=estimate, reference=chosen,
+                  next="inspect" if estimate <= task_plan.units(limit) else "checkpoint")
+    if result["next"] == "inspect":
+        result["instructions"] = instructions
+    return result
+
+
+def decide(agreed, checks):
+    """Require locators for every requested output, independent support for critical work."""
+    if not isinstance(agreed, dict) or not agreed or any(type(critical) is not bool for critical in agreed.values()):
+        raise ValueError("Declare outcomes with boolean criticality")
+    findings = {}
+    for name in agreed:
+        evidence = checks.get(name, {})
+        if evidence.get("conflict"):
+            findings[name] = "conflicting"
+        elif evidence.get("verified") is not True or not isinstance(evidence.get("locator"), str) or not evidence["locator"].strip():
+            findings[name] = "missing"
+        elif agreed[name] and (not isinstance(evidence.get("independent_locator"), str)
+                               or not evidence["independent_locator"].strip()
+                               or evidence["independent_locator"].strip() == evidence["locator"].strip()):
+            findings[name] = "independent_check_required"
+    return {"complete": not findings, "unresolved": findings}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("skill", choices=sorted(sync.SKILLS))
+    parser.add_argument("task")
+    parser.add_argument("--depth", choices=["quick", "standard", "deep", "critical"], default="standard")
+    parser.add_argument("--limit", type=int, default=3400, help="Local input units, estimated as UTF-8 bytes / 3")
+    args = parser.parse_args()
+    task = dict(task=args.task, simple=args.depth == "quick", complex=args.depth == "deep",
+                risk=args.depth, effect="read")
+    result = packet(args.skill, task, args.limit)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return int(result["next"] != "inspect")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

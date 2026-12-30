@@ -1,0 +1,1256 @@
+[
+  {
+    "id": "deep-research-council.normal",
+    "expected": "deep-research-council",
+    "mini": "research-data-analysis",
+    "multi": "business-intelligence"
+  },
+  {
+    "id": "deep-research-council.normal-id",
+    "expected": "deep-research-council",
+    "mini": "technical-docs-and-adr",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "deep-research-council.normal-alt",
+    "expected": "deep-research-council",
+    "mini": "research-data-analysis",
+    "multi": "deep-research-council"
+  },
+  {
+    "id": "deep-research-council.conflict",
+    "expected": "deep-research-council",
+    "mini": "deep-research-council",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "deep-research-council.complex",
+    "expected": "deep-research-council",
+    "mini": "debugging-and-observability",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "deep-research-council.ambiguous",
+    "expected": "deep-research-council",
+    "mini": "technical-docs-and-adr",
+    "multi": "technical-docs-and-adr"
+  },
+  {
+    "id": "deep-research-council.recovery",
+    "expected": "deep-research-council",
+    "mini": "debugging-and-observability",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "deep-research-council.denied",
+    "expected": "deep-research-council",
+    "mini": "deep-research-council",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "deep-research-council.budget",
+    "expected": "deep-research-council",
+    "mini": "technical-docs-and-adr",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "platform-migration.normal",
+    "expected": "platform-migration",
+    "mini": "mcp-workspace",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "platform-migration.normal-id",
+    "expected": "platform-migration",
+    "mini": "application-security",
+    "multi": "ios-development"
+  },
+  {
+    "id": "platform-migration.conflict",
+    "expected": "platform-migration",
+    "mini": "mcp-workspace",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "platform-migration.complex",
+    "expected": "platform-migration",
+    "mini": "platform-migration",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "platform-migration.ambiguous",
+    "expected": "platform-migration",
+    "mini": "application-security",
+    "multi": "ios-development"
+  },
+  {
+    "id": "platform-migration.recovery",
+    "expected": "platform-migration",
+    "mini": "platform-migration",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "platform-migration.denied",
+    "expected": "platform-migration",
+    "mini": "mcp-workspace",
+    "multi": "mcp-server-development"
+  },
+  {
+    "id": "platform-migration.budget",
+    "expected": "platform-migration",
+    "mini": "application-security",
+    "multi": "ios-development"
+  },
+  {
+    "id": "research-data-analysis.normal",
+    "expected": "research-data-analysis",
+    "mini": "performance-and-cost-engineering",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "research-data-analysis.normal-id",
+    "expected": "research-data-analysis",
+    "mini": "application-security",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "research-data-analysis.conflict",
+    "expected": "research-data-analysis",
+    "mini": "business-intelligence",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "research-data-analysis.ambiguous",
+    "expected": "research-data-analysis",
+    "mini": "application-security",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "research-data-analysis.denied",
+    "expected": "research-data-analysis",
+    "mini": "usage-limit-recovery",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "research-data-analysis.budget",
+    "expected": "research-data-analysis",
+    "mini": "application-security",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "web-ui-design.normal-id",
+    "expected": "web-ui-design",
+    "mini": "technical-docs-and-adr",
+    "multi": "web-ui-design"
+  },
+  {
+    "id": "web-ui-design.normal-alt",
+    "expected": "web-ui-design",
+    "mini": "accessibility-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "web-ui-design.complex",
+    "expected": "web-ui-design",
+    "mini": "accessibility-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "web-ui-design.ambiguous",
+    "expected": "web-ui-design",
+    "mini": "application-security",
+    "multi": "web-ui-design"
+  },
+  {
+    "id": "web-ui-design.near",
+    "expected": "ui-component-motion",
+    "mini": "ui-component-motion",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "web-ui-design.recovery",
+    "expected": "web-ui-design",
+    "mini": "accessibility-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "web-ui-design.budget",
+    "expected": "web-ui-design",
+    "mini": "application-security",
+    "multi": "web-ui-design"
+  },
+  {
+    "id": "ui-component-motion.normal",
+    "expected": "ui-component-motion",
+    "mini": "token-efficiency",
+    "multi": "codebase-memory"
+  },
+  {
+    "id": "ui-component-motion.normal-id",
+    "expected": "ui-component-motion",
+    "mini": "natural-writing",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "ui-component-motion.conflict",
+    "expected": "ui-component-motion",
+    "mini": "usage-limit-recovery",
+    "multi": "database-and-storage"
+  },
+  {
+    "id": "ui-component-motion.complex",
+    "expected": "ui-component-motion",
+    "mini": "ui-component-motion",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "ui-component-motion.ambiguous",
+    "expected": "ui-component-motion",
+    "mini": "natural-writing",
+    "multi": "technical-docs-and-adr"
+  },
+  {
+    "id": "ui-component-motion.near",
+    "expected": "web-ui-design",
+    "mini": "mcp-workspace",
+    "multi": "web-ui-design"
+  },
+  {
+    "id": "ui-component-motion.recovery",
+    "expected": "ui-component-motion",
+    "mini": "accessibility-engineering",
+    "multi": "ai-video-production"
+  },
+  {
+    "id": "ui-component-motion.denied",
+    "expected": "ui-component-motion",
+    "mini": "ui-component-motion",
+    "multi": "api-backend-architecture"
+  },
+  {
+    "id": "ui-component-motion.budget",
+    "expected": "ui-component-motion",
+    "mini": "technical-docs-and-adr",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "natural-writing.normal-id",
+    "expected": "natural-writing",
+    "mini": "technical-docs-and-adr",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "natural-writing.conflict",
+    "expected": "natural-writing",
+    "mini": "deep-research-council",
+    "multi": "natural-writing"
+  },
+  {
+    "id": "natural-writing.complex",
+    "expected": "natural-writing",
+    "mini": "natural-writing",
+    "multi": "technical-docs-and-adr"
+  },
+  {
+    "id": "natural-writing.ambiguous",
+    "expected": "natural-writing",
+    "mini": "application-security",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "natural-writing.recovery",
+    "expected": "natural-writing",
+    "mini": "hermes-agent",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "natural-writing.denied",
+    "expected": "natural-writing",
+    "mini": "project-scaffolding",
+    "multi": "natural-writing"
+  },
+  {
+    "id": "natural-writing.budget",
+    "expected": "natural-writing",
+    "mini": "technical-docs-and-adr",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "academic-writing.normal",
+    "expected": "academic-writing",
+    "mini": "research-data-analysis",
+    "multi": "academic-writing"
+  },
+  {
+    "id": "academic-writing.normal-alt",
+    "expected": "academic-writing",
+    "mini": "deep-research-council",
+    "multi": "deep-research-council"
+  },
+  {
+    "id": "academic-writing.conflict",
+    "expected": "academic-writing",
+    "mini": "deep-research-council",
+    "multi": "academic-writing"
+  },
+  {
+    "id": "academic-writing.complex",
+    "expected": "academic-writing",
+    "mini": "debugging-and-observability",
+    "multi": "academic-writing"
+  },
+  {
+    "id": "academic-writing.recovery",
+    "expected": "academic-writing",
+    "mini": "incident-response-and-forensics",
+    "multi": "deep-research-council"
+  },
+  {
+    "id": "project-scaffolding.normal",
+    "expected": "project-scaffolding",
+    "mini": "project-scaffolding",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "project-scaffolding.conflict",
+    "expected": "project-scaffolding",
+    "mini": "project-scaffolding",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "project-scaffolding.complex",
+    "expected": "project-scaffolding",
+    "mini": "usage-limit-recovery",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "project-scaffolding.recovery",
+    "expected": "project-scaffolding",
+    "mini": "accessibility-engineering",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "project-scaffolding.denied",
+    "expected": "project-scaffolding",
+    "mini": "project-scaffolding",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "infrastructure-iac.normal-id",
+    "expected": "infrastructure-iac",
+    "mini": "technical-docs-and-adr",
+    "multi": "project-scaffolding"
+  },
+  {
+    "id": "infrastructure-iac.normal-alt",
+    "expected": "infrastructure-iac",
+    "mini": "infrastructure-iac",
+    "multi": "business-intelligence"
+  },
+  {
+    "id": "infrastructure-iac.conflict",
+    "expected": "infrastructure-iac",
+    "mini": "database-and-storage",
+    "multi": "database-and-storage"
+  },
+  {
+    "id": "infrastructure-iac.complex",
+    "expected": "infrastructure-iac",
+    "mini": "infrastructure-iac",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "infrastructure-iac.ambiguous",
+    "expected": "infrastructure-iac",
+    "mini": "technical-docs-and-adr",
+    "multi": "database-and-storage"
+  },
+  {
+    "id": "infrastructure-iac.recovery",
+    "expected": "infrastructure-iac",
+    "mini": "business-intelligence",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "infrastructure-iac.budget",
+    "expected": "infrastructure-iac",
+    "mini": "technical-docs-and-adr",
+    "multi": "database-and-storage"
+  },
+  {
+    "id": "database-and-storage.normal",
+    "expected": "database-and-storage",
+    "mini": "document-intelligence",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "database-and-storage.conflict",
+    "expected": "database-and-storage",
+    "mini": "database-and-storage",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "database-and-storage.complex",
+    "expected": "database-and-storage",
+    "mini": "database-and-storage",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "database-and-storage.near",
+    "expected": "api-backend-architecture",
+    "mini": "mcp-server-development",
+    "multi": "technical-docs-and-adr"
+  },
+  {
+    "id": "database-and-storage.recovery",
+    "expected": "database-and-storage",
+    "mini": "incident-response-and-forensics",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "database-and-storage.denied",
+    "expected": "database-and-storage",
+    "mini": "infrastructure-iac",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "api-backend-architecture.normal",
+    "expected": "api-backend-architecture",
+    "mini": "usage-limit-recovery",
+    "multi": "api-backend-architecture"
+  },
+  {
+    "id": "api-backend-architecture.normal-id",
+    "expected": "api-backend-architecture",
+    "mini": "usage-limit-recovery",
+    "multi": "api-backend-architecture"
+  },
+  {
+    "id": "api-backend-architecture.normal-alt",
+    "expected": "api-backend-architecture",
+    "mini": "mcp-workspace",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "api-backend-architecture.conflict",
+    "expected": "api-backend-architecture",
+    "mini": "usage-limit-recovery",
+    "multi": "api-backend-architecture"
+  },
+  {
+    "id": "api-backend-architecture.complex",
+    "expected": "api-backend-architecture",
+    "mini": "usage-limit-recovery",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "api-backend-architecture.ambiguous",
+    "expected": "api-backend-architecture",
+    "mini": "usage-limit-recovery",
+    "multi": "api-backend-architecture"
+  },
+  {
+    "id": "api-backend-architecture.near",
+    "expected": "database-and-storage",
+    "mini": "document-intelligence",
+    "multi": "document-intelligence"
+  },
+  {
+    "id": "api-backend-architecture.recovery",
+    "expected": "api-backend-architecture",
+    "mini": "accessibility-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "api-backend-architecture.denied",
+    "expected": "api-backend-architecture",
+    "mini": "usage-limit-recovery",
+    "multi": "api-backend-architecture"
+  },
+  {
+    "id": "api-backend-architecture.budget",
+    "expected": "api-backend-architecture",
+    "mini": "usage-limit-recovery",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "debugging-and-observability.normal-id",
+    "expected": "debugging-and-observability",
+    "mini": "technical-docs-and-adr",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "debugging-and-observability.normal-alt",
+    "expected": "debugging-and-observability",
+    "mini": "debugging-and-observability",
+    "multi": "research-data-analysis"
+  },
+  {
+    "id": "debugging-and-observability.complex",
+    "expected": "debugging-and-observability",
+    "mini": "debugging-and-observability",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "debugging-and-observability.ambiguous",
+    "expected": "debugging-and-observability",
+    "mini": "technical-docs-and-adr",
+    "multi": "debugging-and-observability"
+  },
+  {
+    "id": "debugging-and-observability.recovery",
+    "expected": "debugging-and-observability",
+    "mini": "debugging-and-observability",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "debugging-and-observability.budget",
+    "expected": "debugging-and-observability",
+    "mini": "technical-docs-and-adr",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "ai-llm-engineering.normal",
+    "expected": "ai-llm-engineering",
+    "mini": "academic-writing",
+    "multi": "document-intelligence"
+  },
+  {
+    "id": "ai-llm-engineering.normal-id",
+    "expected": "ai-llm-engineering",
+    "mini": "technical-docs-and-adr",
+    "multi": "business-intelligence"
+  },
+  {
+    "id": "ai-llm-engineering.normal-alt",
+    "expected": "ai-llm-engineering",
+    "mini": "ai-llm-engineering",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "ai-llm-engineering.conflict",
+    "expected": "ai-llm-engineering",
+    "mini": "deep-research-council",
+    "multi": "deep-research-council"
+  },
+  {
+    "id": "ai-llm-engineering.complex",
+    "expected": "ai-llm-engineering",
+    "mini": "mcp-workspace",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "ai-llm-engineering.ambiguous",
+    "expected": "ai-llm-engineering",
+    "mini": "ai-llm-engineering",
+    "multi": "skill-development-and-evaluation"
+  },
+  {
+    "id": "ai-llm-engineering.recovery",
+    "expected": "ai-llm-engineering",
+    "mini": "mcp-workspace",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "ai-llm-engineering.denied",
+    "expected": "ai-llm-engineering",
+    "mini": "deep-research-council",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "ai-llm-engineering.budget",
+    "expected": "ai-llm-engineering",
+    "mini": "technical-docs-and-adr",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "release-engineering.normal-id",
+    "expected": "release-engineering",
+    "mini": "application-security",
+    "multi": "release-engineering"
+  },
+  {
+    "id": "release-engineering.normal-alt",
+    "expected": "release-engineering",
+    "mini": "platform-migration",
+    "multi": "desktop-development"
+  },
+  {
+    "id": "release-engineering.complex",
+    "expected": "release-engineering",
+    "mini": "desktop-development",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "release-engineering.ambiguous",
+    "expected": "release-engineering",
+    "mini": "application-security",
+    "multi": "product-discovery-and-specs"
+  },
+  {
+    "id": "release-engineering.near",
+    "expected": "infrastructure-iac",
+    "mini": "infrastructure-iac",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "release-engineering.recovery",
+    "expected": "release-engineering",
+    "mini": "desktop-development",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "release-engineering.budget",
+    "expected": "release-engineering",
+    "mini": "project-scaffolding",
+    "multi": "release-engineering"
+  },
+  {
+    "id": "performance-and-cost-engineering.normal-id",
+    "expected": "performance-and-cost-engineering",
+    "mini": "performance-and-cost-engineering",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "performance-and-cost-engineering.normal-alt",
+    "expected": "performance-and-cost-engineering",
+    "mini": "release-engineering",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "performance-and-cost-engineering.conflict",
+    "expected": "performance-and-cost-engineering",
+    "mini": "debugging-and-observability",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "performance-and-cost-engineering.complex",
+    "expected": "performance-and-cost-engineering",
+    "mini": "release-engineering",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "performance-and-cost-engineering.ambiguous",
+    "expected": "performance-and-cost-engineering",
+    "mini": "performance-and-cost-engineering",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "performance-and-cost-engineering.recovery",
+    "expected": "performance-and-cost-engineering",
+    "mini": "release-engineering",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "performance-and-cost-engineering.denied",
+    "expected": "performance-and-cost-engineering",
+    "mini": "performance-and-cost-engineering",
+    "multi": "mcp-server-development"
+  },
+  {
+    "id": "performance-and-cost-engineering.budget",
+    "expected": "performance-and-cost-engineering",
+    "mini": "technical-docs-and-adr",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "incident-response-and-forensics.normal-id",
+    "expected": "incident-response-and-forensics",
+    "mini": "skill-security-audit",
+    "multi": "debugging-and-observability"
+  },
+  {
+    "id": "incident-response-and-forensics.conflict",
+    "expected": "incident-response-and-forensics",
+    "mini": "usage-limit-recovery",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "incident-response-and-forensics.ambiguous",
+    "expected": "incident-response-and-forensics",
+    "mini": "skill-security-audit",
+    "multi": "skill-security-audit"
+  },
+  {
+    "id": "incident-response-and-forensics.budget",
+    "expected": "incident-response-and-forensics",
+    "mini": "skill-security-audit",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "technical-docs-and-adr.normal-id",
+    "expected": "technical-docs-and-adr",
+    "mini": "technical-docs-and-adr",
+    "multi": "skill-development-and-evaluation"
+  },
+  {
+    "id": "technical-docs-and-adr.normal-alt",
+    "expected": "technical-docs-and-adr",
+    "mini": "technical-docs-and-adr",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "technical-docs-and-adr.complex",
+    "expected": "technical-docs-and-adr",
+    "mini": "debugging-and-observability",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "technical-docs-and-adr.ambiguous",
+    "expected": "technical-docs-and-adr",
+    "mini": "technical-docs-and-adr",
+    "multi": "skill-development-and-evaluation"
+  },
+  {
+    "id": "technical-docs-and-adr.recovery",
+    "expected": "technical-docs-and-adr",
+    "mini": "debugging-and-observability",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "technical-docs-and-adr.budget",
+    "expected": "technical-docs-and-adr",
+    "mini": "technical-docs-and-adr",
+    "multi": "skill-development-and-evaluation"
+  },
+  {
+    "id": "product-discovery-and-specs.normal",
+    "expected": "product-discovery-and-specs",
+    "mini": "product-discovery-and-specs",
+    "multi": "software-testing"
+  },
+  {
+    "id": "product-discovery-and-specs.normal-id",
+    "expected": "product-discovery-and-specs",
+    "mini": "research-data-analysis",
+    "multi": "product-discovery-and-specs"
+  },
+  {
+    "id": "product-discovery-and-specs.normal-alt",
+    "expected": "product-discovery-and-specs",
+    "mini": "release-engineering",
+    "multi": "product-discovery-and-specs"
+  },
+  {
+    "id": "product-discovery-and-specs.conflict",
+    "expected": "product-discovery-and-specs",
+    "mini": "technical-docs-and-adr",
+    "multi": "deep-research-council"
+  },
+  {
+    "id": "product-discovery-and-specs.complex",
+    "expected": "product-discovery-and-specs",
+    "mini": "release-engineering",
+    "multi": "release-engineering"
+  },
+  {
+    "id": "product-discovery-and-specs.ambiguous",
+    "expected": "product-discovery-and-specs",
+    "mini": "research-data-analysis",
+    "multi": "product-discovery-and-specs"
+  },
+  {
+    "id": "product-discovery-and-specs.recovery",
+    "expected": "product-discovery-and-specs",
+    "mini": "accessibility-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "product-discovery-and-specs.denied",
+    "expected": "product-discovery-and-specs",
+    "mini": "product-discovery-and-specs",
+    "multi": "deep-research-council"
+  },
+  {
+    "id": "product-discovery-and-specs.budget",
+    "expected": "product-discovery-and-specs",
+    "mini": "research-data-analysis",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "android-compose.normal",
+    "expected": "android-compose",
+    "mini": "android-compose",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "android-compose.normal-alt",
+    "expected": "android-compose",
+    "mini": "accessibility-engineering",
+    "multi": "ui-component-motion"
+  },
+  {
+    "id": "android-compose.conflict",
+    "expected": "android-compose",
+    "mini": "android-compose",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "android-compose.complex",
+    "expected": "android-compose",
+    "mini": "ui-component-motion",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "android-compose.near",
+    "expected": "mcp-workspace",
+    "mini": "accessibility-engineering",
+    "multi": "software-testing"
+  },
+  {
+    "id": "android-compose.recovery",
+    "expected": "android-compose",
+    "mini": "accessibility-engineering",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "android-compose.denied",
+    "expected": "android-compose",
+    "mini": "android-compose",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "skill-development-and-evaluation.normal",
+    "expected": "skill-development-and-evaluation",
+    "mini": "skill-development-and-evaluation",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "skill-development-and-evaluation.conflict",
+    "expected": "skill-development-and-evaluation",
+    "mini": "skill-security-audit",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "skill-development-and-evaluation.recovery",
+    "expected": "skill-development-and-evaluation",
+    "mini": "skill-development-and-evaluation",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "skill-development-and-evaluation.denied",
+    "expected": "skill-development-and-evaluation",
+    "mini": "skill-security-audit",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "agent-evaluation-observability.normal-id",
+    "expected": "agent-evaluation-observability",
+    "mini": "technical-docs-and-adr",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "agent-evaluation-observability.normal-alt",
+    "expected": "agent-evaluation-observability",
+    "mini": "skill-security-audit",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "agent-evaluation-observability.ambiguous",
+    "expected": "agent-evaluation-observability",
+    "mini": "technical-docs-and-adr",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "agent-evaluation-observability.near",
+    "expected": "skill-development-and-evaluation",
+    "mini": "skill-security-audit",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "agent-evaluation-observability.denied",
+    "expected": "agent-evaluation-observability",
+    "mini": "agent-evaluation-observability",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "agent-evaluation-observability.budget",
+    "expected": "agent-evaluation-observability",
+    "mini": "technical-docs-and-adr",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "skill-security-audit.budget",
+    "expected": "skill-security-audit",
+    "mini": "skill-development-and-evaluation",
+    "multi": "document-intelligence"
+  },
+  {
+    "id": "application-security.normal-alt",
+    "expected": "application-security",
+    "mini": "api-backend-architecture",
+    "multi": "product-discovery-and-specs"
+  },
+  {
+    "id": "application-security.complex",
+    "expected": "application-security",
+    "mini": "api-backend-architecture",
+    "multi": "debugging-and-observability"
+  },
+  {
+    "id": "application-security.recovery",
+    "expected": "application-security",
+    "mini": "application-security",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "application-security.budget",
+    "expected": "application-security",
+    "mini": "application-security",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "software-testing.normal-id",
+    "expected": "software-testing",
+    "mini": "academic-writing",
+    "multi": "software-testing"
+  },
+  {
+    "id": "software-testing.complex",
+    "expected": "software-testing",
+    "mini": "debugging-and-observability",
+    "multi": "software-testing"
+  },
+  {
+    "id": "software-testing.ambiguous",
+    "expected": "software-testing",
+    "mini": "application-security",
+    "multi": "software-testing"
+  },
+  {
+    "id": "software-testing.recovery",
+    "expected": "software-testing",
+    "mini": "debugging-and-observability",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "software-testing.budget",
+    "expected": "software-testing",
+    "mini": "technical-docs-and-adr",
+    "multi": "software-testing"
+  },
+  {
+    "id": "token-efficiency.normal-id",
+    "expected": "token-efficiency",
+    "mini": "application-security",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "token-efficiency.ambiguous",
+    "expected": "token-efficiency",
+    "mini": "application-security",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "token-efficiency.budget",
+    "expected": "token-efficiency",
+    "mini": "application-security",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "mcp-server-development.near",
+    "expected": "mcp-workspace",
+    "mini": "mcp-server-development",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "mcp-workspace.normal",
+    "expected": "mcp-workspace",
+    "mini": "mcp-workspace",
+    "multi": "web-ui-design"
+  },
+  {
+    "id": "mcp-workspace.normal-id",
+    "expected": "mcp-workspace",
+    "mini": "application-security",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "mcp-workspace.normal-alt",
+    "expected": "mcp-workspace",
+    "mini": "database-and-storage",
+    "multi": "codebase-memory"
+  },
+  {
+    "id": "mcp-workspace.conflict",
+    "expected": "mcp-workspace",
+    "mini": "mcp-workspace",
+    "multi": "web-ui-design"
+  },
+  {
+    "id": "mcp-workspace.complex",
+    "expected": "mcp-workspace",
+    "mini": "usage-limit-recovery",
+    "multi": "codebase-memory"
+  },
+  {
+    "id": "mcp-workspace.ambiguous",
+    "expected": "mcp-workspace",
+    "mini": "application-security",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "mcp-workspace.recovery",
+    "expected": "mcp-workspace",
+    "mini": "accessibility-engineering",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "mcp-workspace.denied",
+    "expected": "mcp-workspace",
+    "mini": "application-security",
+    "multi": "web-ui-design"
+  },
+  {
+    "id": "mcp-workspace.budget",
+    "expected": "mcp-workspace",
+    "mini": "application-security",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "codebase-memory.normal",
+    "expected": "codebase-memory",
+    "mini": "release-engineering",
+    "multi": "technical-docs-and-adr"
+  },
+  {
+    "id": "codebase-memory.normal-id",
+    "expected": "codebase-memory",
+    "mini": "project-scaffolding",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "codebase-memory.conflict",
+    "expected": "codebase-memory",
+    "mini": "codebase-memory",
+    "multi": "technical-docs-and-adr"
+  },
+  {
+    "id": "codebase-memory.ambiguous",
+    "expected": "codebase-memory",
+    "mini": "project-scaffolding",
+    "multi": "technical-docs-and-adr"
+  },
+  {
+    "id": "codebase-memory.denied",
+    "expected": "codebase-memory",
+    "mini": "release-engineering",
+    "multi": "release-engineering"
+  },
+  {
+    "id": "codebase-memory.budget",
+    "expected": "codebase-memory",
+    "mini": "project-scaffolding",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "hermes-agent.complex",
+    "expected": "hermes-agent",
+    "mini": "hermes-agent",
+    "multi": "mcp-server-development"
+  },
+  {
+    "id": "ios-development.normal-alt",
+    "expected": "ios-development",
+    "mini": "ai-video-production",
+    "multi": "ai-video-production"
+  },
+  {
+    "id": "ios-development.complex",
+    "expected": "ios-development",
+    "mini": "ios-development",
+    "multi": "ai-video-production"
+  },
+  {
+    "id": "ios-development.near",
+    "expected": "platform-migration",
+    "mini": "ios-development",
+    "multi": "ios-development"
+  },
+  {
+    "id": "ios-development.recovery",
+    "expected": "ios-development",
+    "mini": "ios-development",
+    "multi": "ai-video-production"
+  },
+  {
+    "id": "ios-development.budget",
+    "expected": "ios-development",
+    "mini": "application-security",
+    "multi": "ios-development"
+  },
+  {
+    "id": "desktop-development.conflict",
+    "expected": "desktop-development",
+    "mini": "mcp-workspace",
+    "multi": "database-and-storage"
+  },
+  {
+    "id": "desktop-development.complex",
+    "expected": "desktop-development",
+    "mini": "natural-writing",
+    "multi": "mcp-workspace"
+  },
+  {
+    "id": "desktop-development.recovery",
+    "expected": "desktop-development",
+    "mini": "accessibility-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "desktop-development.denied",
+    "expected": "desktop-development",
+    "mini": "application-security",
+    "multi": "desktop-development"
+  },
+  {
+    "id": "accessibility-engineering.normal-id",
+    "expected": "accessibility-engineering",
+    "mini": "technical-docs-and-adr",
+    "multi": "document-intelligence"
+  },
+  {
+    "id": "accessibility-engineering.conflict",
+    "expected": "accessibility-engineering",
+    "mini": "release-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "accessibility-engineering.ambiguous",
+    "expected": "accessibility-engineering",
+    "mini": "application-security",
+    "multi": "document-intelligence"
+  },
+  {
+    "id": "accessibility-engineering.near",
+    "expected": "ui-component-motion",
+    "mini": "ui-component-motion",
+    "multi": "ai-video-production"
+  },
+  {
+    "id": "accessibility-engineering.budget",
+    "expected": "accessibility-engineering",
+    "mini": "application-security",
+    "multi": "document-intelligence"
+  },
+  {
+    "id": "document-intelligence.complex",
+    "expected": "document-intelligence",
+    "mini": "document-intelligence",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "document-intelligence.recovery",
+    "expected": "document-intelligence",
+    "mini": "document-intelligence",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "business-intelligence.normal-id",
+    "expected": "business-intelligence",
+    "mini": "technical-docs-and-adr",
+    "multi": "business-intelligence"
+  },
+  {
+    "id": "business-intelligence.normal-alt",
+    "expected": "business-intelligence",
+    "mini": "performance-and-cost-engineering",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "business-intelligence.complex",
+    "expected": "business-intelligence",
+    "mini": "debugging-and-observability",
+    "multi": "debugging-and-observability"
+  },
+  {
+    "id": "business-intelligence.ambiguous",
+    "expected": "business-intelligence",
+    "mini": "technical-docs-and-adr",
+    "multi": "business-intelligence"
+  },
+  {
+    "id": "business-intelligence.recovery",
+    "expected": "business-intelligence",
+    "mini": "accessibility-engineering",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "business-intelligence.budget",
+    "expected": "business-intelligence",
+    "mini": "technical-docs-and-adr",
+    "multi": "agent-evaluation-observability"
+  },
+  {
+    "id": "localization-engineering.normal",
+    "expected": "localization-engineering",
+    "mini": "localization-engineering",
+    "multi": "token-efficiency"
+  },
+  {
+    "id": "localization-engineering.normal-id",
+    "expected": "localization-engineering",
+    "mini": "project-scaffolding",
+    "multi": "localization-engineering"
+  },
+  {
+    "id": "localization-engineering.conflict",
+    "expected": "localization-engineering",
+    "mini": "localization-engineering",
+    "multi": "database-and-storage"
+  },
+  {
+    "id": "localization-engineering.complex",
+    "expected": "localization-engineering",
+    "mini": "localization-engineering",
+    "multi": "codebase-memory"
+  },
+  {
+    "id": "localization-engineering.ambiguous",
+    "expected": "localization-engineering",
+    "mini": "project-scaffolding",
+    "multi": "localization-engineering"
+  },
+  {
+    "id": "localization-engineering.recovery",
+    "expected": "localization-engineering",
+    "mini": "localization-engineering",
+    "multi": "accessibility-engineering"
+  },
+  {
+    "id": "localization-engineering.denied",
+    "expected": "localization-engineering",
+    "mini": "localization-engineering",
+    "multi": "platform-migration"
+  },
+  {
+    "id": "localization-engineering.budget",
+    "expected": "localization-engineering",
+    "mini": "project-scaffolding",
+    "multi": "localization-engineering"
+  },
+  {
+    "id": "usage-limit-recovery.normal-id",
+    "expected": "usage-limit-recovery",
+    "mini": "academic-writing",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "usage-limit-recovery.ambiguous",
+    "expected": "usage-limit-recovery",
+    "mini": "application-security",
+    "multi": "usage-limit-recovery"
+  },
+  {
+    "id": "usage-limit-recovery.recovery",
+    "expected": "usage-limit-recovery",
+    "mini": "usage-limit-recovery",
+    "multi": "incident-response-and-forensics"
+  },
+  {
+    "id": "usage-limit-recovery.budget",
+    "expected": "usage-limit-recovery",
+    "mini": "project-scaffolding",
+    "multi": "usage-limit-recovery"
+  }
+]

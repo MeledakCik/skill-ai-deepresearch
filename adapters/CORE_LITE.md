@@ -26,3 +26,5 @@ Always:
 At milestones, save the verified slice and evidence, pending or unchecked work and one next action in a note or chat. On a warning, close and check that slice. For context overflow, compact. Retry explicit temporary throttling at most once after the indicated wait if replay is safe. On exhausted session/weekly/free quota or an unclear 429, stop affected calls. A later run checks the saved state and any uncertain writes first. Use only reported reset times.
 
 Reserve budget for a final check. Pass verified facts, revisions and gaps between steps. Reject stale results. Reconcile pending writes before replay. Label observed, inferred and unknown outcomes.
+
+Start with the smallest decisive check. Deepen only on gaps, conflicts or material risk. Verify critical effects independently. Stop when all requested outcomes have evidence.

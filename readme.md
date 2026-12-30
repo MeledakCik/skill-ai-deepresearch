@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **18.5.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **18.6.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 18.5.0 |
+| Versi | 18.6.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -22,6 +22,7 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 
 ## Fitur utama
 
+- **Empat tingkat pemeriksaan** menyesuaikan kedalaman dengan risiko dan kompleksitas. Pelajari [25 latihan](training/agent-capabilities/precision-v18.6.md) dan [hasil dua model pemilihan skill](evals/precision/README.md).
 - **Cara mengecek hasil** di setiap skill menjelaskan tindakan, bukti yang harus dicari dan kapan tugas perlu diteruskan ke skill lain.
 - **Perencana lokal** membandingkan estimasi waktu, token dan biaya, serta menandai penyimpanan yang belum terkonfirmasi. Lihat [contoh penggunaan dan 20 latihan](training/agent-capabilities/foundation-v18.5.md).
 - **Skill fokus:** 37 panduan dengan pemicu positif dan batas cakupan yang jelas.
@@ -191,6 +192,8 @@ deep-research-domain-council-plugin/
 
 ~~~bash
 python scripts/test_distribution.py
+python evals/precision/run.py
+python -m unittest evals.test_precision
 python evals/foundation/run.py
 python -m unittest evals.test_foundation evals.test_workflow_recovery
 python -m unittest discover -s evals/agent-capabilities -p "test_*.py"
@@ -263,3 +266,7 @@ Matriks MCP HTTP dan stdio menguji empat pasangan Python dan TypeScript. [Hasil 
 ## Evaluasi v18.5
 
 Pada penilaian v18.4, 16 dari 37 jawaban dengan skill memenuhi seluruh kriteria. Dari 21 jawaban parsial, 12 kurang dalam verifikasi, delapan dalam tindakan dan satu dalam keduanya. Rilis ini menambahkan langkah khusus per skill dan memeriksa 37 contoh catatan bukti dengan 370 variasi termasuk kontrol. Angka tersebut mengukur perilaku pemeriksa terhadap data sintetis. Peningkatan kualitas jawaban memerlukan pengujian model baru pada tugas terpisah.
+
+## Evaluasi v18.6
+
+Teks inti 37 panduan berubah dari 134.628 menjadi 113.355 karakter. Jumlah ini dihitung dengan akhir baris LF. Pada 370 skenario pemilihan skill, dua model lokal menempatkan tujuan yang benar di urutan pertama sebanyak 214 dan 213 kali menggunakan ringkasan sesuai bahasa. Dengan deskripsi lengkap hasilnya 168 dan 161. [Laporan](evals/precision/report.json) menyertakan rincian kedua bahasa, kecocokan tiga teratas, dan hasil per skill. Pengurangan karakter tidak mengukur token jawaban atau peningkatan keberhasilan tugas pengguna.

@@ -1,0 +1,298 @@
+{
+  "deep-research-council": {
+    "en": "Fact check a claim against original sources",
+    "id": "Cek fakta dan asal sumber",
+    "quick": "Trace the most consequential claim first.",
+    "deep": "If dates or definitions differ, show which conclusion survives each interpretation.",
+    "quick_id": "Telusuri klaim yang paling memengaruhi keputusan terlebih dahulu.",
+    "deep_id": "Jika tanggal atau definisinya berbeda, tunjukkan kesimpulan yang tetap berlaku pada setiap penafsiran."
+  },
+  "platform-migration": {
+    "en": "Plan cross-platform migration and feature parity",
+    "id": "Migrasi aplikasi antar platform",
+    "quick": "Trace one user journey across platforms.",
+    "deep": "Compare lost capabilities, recovery paths and the cost of keeping both clients.",
+    "quick_id": "Telusuri satu alur pengguna di kedua platform.",
+    "deep_id": "Bandingkan fitur yang hilang, jalur pemulihan, dan biaya pemeliharaan kedua aplikasi."
+  },
+  "research-data-analysis": {
+    "en": "Analyze statistical evidence and uncertainty",
+    "id": "Analisis statistik data penelitian",
+    "quick": "Check units, missingness and the sampling unit.",
+    "deep": "Re-estimate with a defensible alternative and show decision changes.",
+    "quick_id": "Periksa satuan, data kosong, dan unit sampel.",
+    "deep_id": "Hitung ulang dengan asumsi alternatif yang masuk akal dan jelaskan perubahan kesimpulan."
+  },
+  "web-ui-design": {
+    "en": "Design a responsive page layout",
+    "id": "Desain halaman web responsif",
+    "quick": "Test the primary action at the narrowest width first.",
+    "deep": "Compare the same state at both breakpoints, including keyboard and error states.",
+    "quick_id": "Uji tindakan utama pada lebar layar terkecil.",
+    "deep_id": "Bandingkan kondisi yang sama di dua ukuran layar, termasuk navigasi keyboard dan pesan kesalahan."
+  },
+  "ui-component-motion": {
+    "en": "Build component interactions and motion",
+    "id": "Interaksi dan animasi komponen",
+    "quick": "Test opening, cancellation and closing.",
+    "deep": "Interrupt the transition midway and check focus, cleanup and reduced motion.",
+    "quick_id": "Uji saat komponen dibuka, dibatalkan, dan ditutup.",
+    "deep_id": "Hentikan transisi di tengah lalu periksa fokus, pembersihan efek, dan pengaturan pengurangan gerak."
+  },
+  "natural-writing": {
+    "en": "Edit prose for voice and clarity",
+    "id": "Sunting tulisan agar alami dan jelas",
+    "quick": "Pin facts and intended audience before rewriting.",
+    "deep": "Compare original and final obligations, exceptions and tone sentence by sentence.",
+    "quick_id": "Tentukan pembaca dan fakta yang harus dipertahankan.",
+    "deep_id": "Bandingkan kewajiban, pengecualian, dan nada setiap kalimat dengan naskah asli."
+  },
+  "academic-writing": {
+    "en": "Write a thesis or scientific paper with citations",
+    "id": "Penulisan skripsi tesis jurnal ilmiah",
+    "quick": "Map the main inference to its citation.",
+    "deep": "Check that the study design and population support the scope of each claim.",
+    "quick_id": "Hubungkan kesimpulan utama dengan kutipan sumber.",
+    "deep_id": "Periksa apakah desain dan populasi studi mendukung cakupan tiap klaim."
+  },
+  "project-scaffolding": {
+    "en": "Initialize a new project and working starter",
+    "id": "Siapkan proyek perangkat lunak baru",
+    "quick": "Build the smallest useful feature first.",
+    "deep": "Repeat a clean install from the lockfile and list avoidable dependencies.",
+    "quick_id": "Bangun bagian terkecil yang sudah bermanfaat.",
+    "deep_id": "Ulangi pemasangan dari berkas pengunci di lingkungan bersih dan catat dependensi yang bisa dihilangkan."
+  },
+  "infrastructure-iac": {
+    "en": "Plan cloud infrastructure and deployment automation",
+    "id": "Infrastruktur cloud dan otomasi deployment",
+    "quick": "Review the plan for replacements and permission changes.",
+    "deep": "Estimate rollback time and test restoring one real-shaped fixture in isolation.",
+    "quick_id": "Cari penggantian sumber daya dan perubahan izin pada rencana.",
+    "deep_id": "Perkirakan waktu pemulihan dan uji satu contoh data realistis di lingkungan terpisah."
+  },
+  "database-and-storage": {
+    "en": "Design data storage and database changes",
+    "id": "Penyimpanan dan migrasi basis data",
+    "quick": "Check the query plan on a representative key.",
+    "deep": "Test interruption, resumption and reconciliation by count and content.",
+    "quick_id": "Periksa rencana kueri dengan kunci data yang mewakili penggunaan sehari-hari.",
+    "deep_id": "Uji interupsi dan kelanjutan proses. Cocokkan jumlah dan isi data."
+  },
+  "api-backend-architecture": {
+    "en": "Specify API behavior and compatibility",
+    "id": "Kontrak API dan layanan backend",
+    "quick": "State one client-visible invariant.",
+    "deep": "Replay a request across the version boundary and compare effects and error semantics.",
+    "quick_id": "Tentukan satu perilaku yang harus konsisten bagi pengguna API.",
+    "deep_id": "Ulangi permintaan pada dua versi dan bandingkan efek serta arti respons kesalahan."
+  },
+  "debugging-and-observability": {
+    "en": "Diagnose production errors from logs and traces",
+    "id": "Diagnosis kesalahan aplikasi dan log",
+    "quick": "Rank two hypotheses by the cost of distinguishing them.",
+    "deep": "Hold input volume fixed. Compare cache hit rate, miss latency and origin calls.",
+    "quick_id": "Urutkan dua dugaan berdasarkan biaya untuk membedakannya.",
+    "deep_id": "Pada beban yang sama, bandingkan rasio cache hit, waktu saat cache kosong, dan panggilan ke sumber."
+  },
+  "ai-llm-engineering": {
+    "en": "Build LLM assistants, retrieval and memory",
+    "id": "Bangun asisten AI dan pencarian dokumen",
+    "quick": "Inspect the retrieved passages before changing the model.",
+    "deep": "Compare grounded answers and retrieval misses under the same context limit.",
+    "quick_id": "Periksa potongan sumber yang ditemukan sebelum mengubah model.",
+    "deep_id": "Bandingkan dukungan sumber dan kegagalan pencarian pada batas konteks yang sama."
+  },
+  "release-engineering": {
+    "en": "Package and verify a software release",
+    "id": "Paket rilis dan distribusi aplikasi",
+    "quick": "Match the artifact checksum to its recorded build.",
+    "deep": "Install the previous release over the candidate in isolation and check data compatibility.",
+    "quick_id": "Cocokkan sidik digital paket dengan catatan pembuatannya.",
+    "deep_id": "Uji kembali ke versi lama di lingkungan terpisah dan cek kompatibilitas data."
+  },
+  "performance-and-cost-engineering": {
+    "en": "Measure application speed and operating costs",
+    "id": "Kinerja aplikasi dan biaya operasional",
+    "quick": "Separate slow work from repeated work.",
+    "deep": "Compare tail latency and total spend per successful task including failures.",
+    "quick_id": "Pisahkan operasi yang lambat dari pekerjaan yang berulang.",
+    "deep_id": "Bandingkan latensi persentil tinggi dan total biaya per hasil berhasil, termasuk biaya kegagalan."
+  },
+  "incident-response-and-forensics": {
+    "en": "Preserve incident evidence and coordinate recovery",
+    "id": "Penanganan insiden dan bukti digital",
+    "quick": "Preserve the original and record a time source.",
+    "deep": "Reconcile conflicting clocks and track every evidence transfer before drawing a timeline.",
+    "quick_id": "Amankan bukti asli dan catat acuan waktu.",
+    "deep_id": "Selaraskan perbedaan jam dan catat perpindahan bukti sebelum menyusun kronologi."
+  },
+  "technical-docs-and-adr": {
+    "en": "Write engineering documentation and decision records",
+    "id": "Dokumentasi teknis dan keputusan arsitektur",
+    "quick": "Locate the implementation behind the main instruction.",
+    "deep": "Replay the documented path in a clean environment and note version drift.",
+    "quick_id": "Temukan implementasi di balik petunjuk utama.",
+    "deep_id": "Ikuti panduan di lingkungan bersih dan tandai perbedaan versi."
+  },
+  "product-discovery-and-specs": {
+    "en": "Define requirements and acceptance criteria",
+    "id": "Spesifikasi produk dan kriteria penerimaan",
+    "quick": "Turn one user need into a measurable outcome.",
+    "deep": "Check pass, fail and boundary examples with a fixed population and time window.",
+    "quick_id": "Ubah satu kebutuhan pengguna menjadi hasil yang terukur.",
+    "deep_id": "Periksa contoh lulus, gagal, dan tepat di ambang batas untuk kelompok dan periode yang tetap."
+  },
+  "android-compose": {
+    "en": "Build native Android features with Jetpack Compose",
+    "id": "Pengembangan aplikasi Android Kotlin",
+    "quick": "Trace state ownership through one recomposition.",
+    "deep": "Test backgrounding and process recreation with an unfinished operation.",
+    "quick_id": "Telusuri pemilik data saat Compose menggambar ulang komponen.",
+    "deep_id": "Uji saat aplikasi masuk latar belakang dan proses dibuat ulang ketika operasi belum selesai."
+  },
+  "skill-development-and-evaluation": {
+    "en": "Author and evaluate skill instructions and triggers",
+    "id": "Pembuatan dan evaluasi skill agen",
+    "quick": "Test one positive request and one close negative.",
+    "deep": "Score ambiguous requests separately and inspect false activations across languages.",
+    "quick_id": "Uji satu permintaan yang cocok dan satu yang hampir cocok.",
+    "deep_id": "Nilai permintaan ambigu secara terpisah dan periksa salah pilih lintas bahasa."
+  },
+  "agent-evaluation-observability": {
+    "en": "Compare AI agent evaluations and execution traces",
+    "id": "Evaluasi agen dan jejak tindakan",
+    "quick": "Inspect one failed trace before aggregating scores.",
+    "deep": "Stratify by task family and report all failed attempts in cost per success.",
+    "quick_id": "Periksa satu jejak kegagalan sebelum merangkum nilai.",
+    "deep_id": "Kelompokkan hasil per jenis tugas dan masukkan biaya semua percobaan gagal."
+  },
+  "skill-security-audit": {
+    "en": "Review plugin and agent skill package safety",
+    "id": "Audit izin dan sumber paket skill",
+    "quick": "Read the manifest and identify executable entry points without running them.",
+    "deep": "Match each permission to a documented need and trusted source record.",
+    "quick_id": "Baca manifes dan tandai bagian yang bisa dieksekusi tanpa menjalankannya.",
+    "deep_id": "Cocokkan setiap izin dengan kebutuhan yang terdokumentasi dan bukti asal yang tepercaya."
+  },
+  "application-security": {
+    "en": "Review application access control and tenant isolation",
+    "id": "Keamanan aplikasi dan hak akses",
+    "quick": "Start with an allowed control on isolated records.",
+    "deep": "Check server denial plus the absence of protected fields, writes and queued effects.",
+    "quick_id": "Mulai dengan akses sah pada data uji terpisah.",
+    "deep_id": "Periksa respons penolakan dan pastikan tidak ada data terlindungi, perubahan, atau pekerjaan tertunda yang lolos."
+  },
+  "software-testing": {
+    "en": "Write and debug software tests",
+    "id": "Pengujian perangkat lunak dan tes regresi",
+    "quick": "Reproduce the failure with the smallest stable input.",
+    "deep": "Vary event order and record flaky failures before retrying with the same seed.",
+    "quick_id": "Reproduksi kegagalan dengan masukan terkecil yang konsisten.",
+    "deep_id": "Variasikan urutan kejadian dan catat kegagalan yang tidak konsisten sebelum mengulang dengan kondisi awal sama."
+  },
+  "ai-video-production": {
+    "en": "Plan video scenes and visual continuity",
+    "id": "Perencanaan produksi video AI",
+    "quick": "Confirm asset rights before any rendering cost.",
+    "deep": "Compare continuity and remaining budget before approving a replacement shot.",
+    "quick_id": "Periksa hak penggunaan aset sebelum mengeluarkan biaya produksi.",
+    "deep_id": "Bandingkan kesinambungan adegan dan sisa anggaran sebelum menyetujui pengambilan ulang."
+  },
+  "token-efficiency": {
+    "en": "Reduce token consumption in prompts and context",
+    "id": "Hemat token dan ringkas konteks AI",
+    "quick": "Identify the largest repeated input first.",
+    "deep": "Compare total usage including retries per verified outcome under matched settings.",
+    "quick_id": "Cari masukan terbesar yang berulang.",
+    "deep_id": "Bandingkan pemakaian total per hasil terverifikasi, termasuk percobaan ulang, dengan pengaturan yang sama."
+  },
+  "mcp-server-development": {
+    "en": "Implement MCP server tools and transports",
+    "id": "Pengembangan alat server MCP",
+    "quick": "Test request and response schemas locally.",
+    "deep": "Check valid and mismatched resources against the issuer log and reconcile cancelled operations.",
+    "quick_id": "Uji struktur permintaan dan respons secara lokal.",
+    "deep_id": "Cocokkan sumber daya yang sesuai dan tidak sesuai dengan log penerbit, lalu cek hasil operasi yang dibatalkan."
+  },
+  "mcp-workspace": {
+    "en": "Operate an existing tool, browser, computer or phone",
+    "id": "Gunakan alat komputer browser atau ponsel",
+    "quick": "Read only the active target and visible control.",
+    "deep": "Reacquire the destination after focus changes and compare saved state by operation ID.",
+    "quick_id": "Baca hanya sasaran aktif dan kontrol yang terlihat.",
+    "deep_id": "Temukan kembali tujuan setelah fokus berganti dan cocokkan hasil tersimpan dengan ID operasi."
+  },
+  "codebase-memory": {
+    "en": "Save and recall repository knowledge",
+    "id": "Memori proyek dan riwayat kode Git",
+    "quick": "Read branch and revision before consulting saved notes.",
+    "deep": "Invalidate notes pointing to missing files and recheck only dependent decisions.",
+    "quick_id": "Periksa cabang dan revisi sebelum memakai catatan lama.",
+    "deep_id": "Tandai catatan yang mengarah ke berkas hilang dan tinjau ulang keputusan yang bergantung padanya."
+  },
+  "hermes-agent": {
+    "en": "Configure Hermes Agent profiles and tools",
+    "id": "Konfigurasi profil dan alat Hermes Agent",
+    "quick": "Confirm the current profile first.",
+    "deep": "Compare configured and discovered tools under the same workspace and identity.",
+    "quick_id": "Pastikan profil yang aktif terlebih dahulu.",
+    "deep_id": "Bandingkan alat yang dikonfigurasi dan yang terdeteksi pada ruang kerja serta akun yang sama."
+  },
+  "ios-development": {
+    "en": "Build iPhone and iPad features with SwiftUI",
+    "id": "Pengembangan aplikasi iOS SwiftUI",
+    "quick": "Trace selection to its request identity.",
+    "deep": "Test concurrent scenes, cancelled tasks and state restoration separately.",
+    "quick_id": "Telusuri pilihan pengguna hingga ID permintaan.",
+    "deep_id": "Uji beberapa jendela, tugas yang dibatalkan, dan pemulihan keadaan secara terpisah."
+  },
+  "desktop-development": {
+    "en": "Build installed desktop apps on Windows macOS or Linux",
+    "id": "Pengembangan aplikasi desktop",
+    "quick": "Confirm platform and document ownership.",
+    "deep": "Check file conflicts, denied paths and safe cancellation on each supported OS.",
+    "quick_id": "Pastikan platform dan kepemilikan dokumen.",
+    "deep_id": "Uji konflik berkas, penolakan izin, dan pembatalan aman pada setiap sistem operasi yang didukung."
+  },
+  "accessibility-engineering": {
+    "en": "Audit keyboard and screen reader accessibility",
+    "id": "Aksesibilitas keyboard dan pembaca layar",
+    "quick": "Walk the main journey without a mouse.",
+    "deep": "Check accessible names, announcements and focus order after errors and zoom.",
+    "quick_id": "Ikuti alur utama tanpa mouse.",
+    "deep_id": "Periksa label pembaca layar, pengumuman, dan urutan fokus setelah kesalahan atau pembesaran."
+  },
+  "document-intelligence": {
+    "en": "Extract records from scanned PDFs and tables",
+    "id": "Ekstraksi data tabel PDF dan dokumen",
+    "quick": "Locate one row on its source page.",
+    "deep": "Reconcile page breaks and subtotals, leaving ambiguous cells for review.",
+    "quick_id": "Temukan satu baris pada halaman sumber.",
+    "deep_id": "Cocokkan sambungan halaman dan subtotal. Sisakan sel ambigu untuk ditinjau."
+  },
+  "business-intelligence": {
+    "en": "Reconcile dashboard KPIs and recurring reports",
+    "id": "Indikator bisnis dan laporan operasional",
+    "quick": "Pin the metric grain, denominator and period.",
+    "deep": "Recompute from source rows and isolate duplicates, exclusions and late arrivals.",
+    "quick_id": "Pastikan tingkat perincian, penyebut, dan periode metrik.",
+    "deep_id": "Hitung ulang dari data asal dan pisahkan duplikasi, pengecualian, serta data terlambat."
+  },
+  "localization-engineering": {
+    "en": "Localize interface strings and formats",
+    "id": "Lokalisasi antarmuka multibahasa",
+    "quick": "Compare placeholders across locales.",
+    "deep": "Test plural categories, fallback, expansion and mixed text direction with real UI strings.",
+    "quick_id": "Bandingkan parameter teks pada setiap bahasa.",
+    "deep_id": "Uji bentuk jamak, bahasa cadangan, perubahan panjang teks, serta arah tulisan di tampilan aplikasi."
+  },
+  "usage-limit-recovery": {
+    "en": "Resume interrupted tasks after quota limits",
+    "id": "Pulihkan tugas saat kuota sesi habis",
+    "quick": "Save the last verified artifact and next check.",
+    "deep": "Reconcile pending effects before replay and discard steps from superseded goals.",
+    "quick_id": "Simpan hasil terakhir yang terverifikasi dan pemeriksaan berikutnya.",
+    "deep_id": "Pastikan efek operasi tertunda sebelum mengulang dan singkirkan langkah dari tujuan lama."
+  }
+}

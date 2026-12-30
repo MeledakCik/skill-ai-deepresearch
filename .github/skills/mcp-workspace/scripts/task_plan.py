@@ -1,7 +1,8 @@
-"""Rank a bounded operation from declared facts. No tools, file reads or grants."""
+"""Rank the next operation using local estimates. Never grants permission or executes a tool."""
 import argparse
 import json
 import sys
+
 
 EXAMPLE = {
     "task": "Compare the current report",
@@ -31,16 +32,43 @@ def units(value):
     return value
 
 
+
+def depth(task):
+    if task.get("risk") == "critical" or task["effect"] == "write" or task.get("denied"):
+        return "critical"
+    if task.get("conflict") or task.get("complex") or task.get("failed"):
+        return "deep"
+    return "quick" if task.get("simple") is True else "standard"
+
+
+def reserve_for(task):
+    """Honor explicit reserves. Defaults are planning heuristics, not measured provider limits."""
+    budget = task["budget"]
+    if "reserve" in budget:
+        return units(budget["reserve"])
+    percent = {"quick": 15, "standard": 25, "deep": 30, "critical": 40}[depth(task)]
+    return (units(budget["tokens"]) * percent + 99) // 100
+
+
+def labels(values):
+    if type(values) is not list:
+        raise ValueError("Expected a list of labels")
+    return {label(value) for value in values}
+
+
 def plan(task):
-    """Return a suggested next check. A route is never self-authorizing."""
     scope, revision = label(task["scope"]), label(task["revision"])
     effect = task["effect"]
     if effect not in ("read", "write"):
         raise ValueError("Unsupported effect")
     budget = task["budget"]
-    capacity = units(budget["tokens"]) - units(budget["reserve"])
+    reserve = reserve_for(task)
+    capacity = units(budget["tokens"]) - reserve
     deadline, limit = units(budget["time_ms"]), units(budget["cost_units"])
-    result = dict(task=label(task["task"]), scope=scope, revision=revision)
+    result = dict(task=label(task["task"]), scope=scope, revision=revision, depth=depth(task), reserve=reserve,
+                  assumptions=sorted(labels(task.get("assumptions", []))))
+    if task.get("denied", False) is not False:
+        return dict(result, next="stop_denied")
     if effect == "write":
         result["operation"] = label(task["operation"])
         state = task.get("receipt", "unknown")
@@ -50,31 +78,73 @@ def plan(task):
             return dict(result, next="reconcile")
         if state == "absent" and task.get("idempotent") is not True:
             return dict(result, next="review_retry")
+    if task.get("ambiguous", False) is not False:
+        return dict(result, next="clarify")
+    if effect == "write":
+        if task.get("conflict", False) is not False:
+            return dict(result, next="resolve_conflict")
         if task.get("approved") is not True:
             return dict(result, next="confirm_scope")
+    if capacity < 0:
+        return dict(result, next="checkpoint", reason="verification reserve unavailable")
 
-    reusable = set()
+    # Keep only current verified observations. Invalidate changed dependencies before reuse.
+    changed = labels(task.get("changed", []))
+    sources = set()
     for item in task.get("observations", []):
-        if (item["scope"] == scope and item["revision"] == revision
-                and item.get("task") == result["task"]
-                and item.get("verified") is True and item.get("covers_task") is True):
-            reusable.add(label(item["source"]))
-    if effect == "read" and reusable and task.get("conflict", False) is False:
-        return dict(result, next="reuse", sources=sorted(reusable))
+        if (item.get("verified") is True and item.get("covers_task") is True
+                and all(item.get(k) == result[k] for k in ("scope", "revision", "task"))
+                and not changed.intersection(labels(item.get("depends_on", [])))):
+            source = label(item["source"])
+            if source not in changed and (not changed or "depends_on" in item):
+                sources.add(source)
+    if (effect == "read" and sources and task.get("conflict", False) is False
+            and result["depth"] != "critical"):
+        return dict(result, next="reuse", sources=sorted(sources))
+
+    # Failed routes may be revisited only after a new observation and a new plan.
+    failed = labels(task.get("failed", []))
     feasible = []
     for route in task["routes"]:
         if (route.get("allowed") is not True or route.get("verifiable") is not True
-                or route["effect"] != effect):
+                or route["effect"] != effect or label(route["name"]) in failed
+                or route.get("scope", scope) != scope or route.get("revision", revision) != revision):
             continue
         cost, tokens, delay = (units(route[k]) for k in ("cost_units", "tokens", "time_ms"))
         if tokens <= capacity and delay <= deadline and cost <= limit:
-            feasible.append((cost, tokens, delay, label(route["name"])))
+            feasible.append((cost, tokens, delay, route["name"]))
     if not feasible:
-        return dict(result, next="checkpoint", reason="no permitted, verifiable route within estimates")
-    cost, tokens, delay, route = min(feasible)
-    return dict(result, next="confirm_current_state", route=route,
+        return dict(result, next="checkpoint", reason="no permitted verifiable route fits")
+    priority = {"cost": 0, "tokens": 1, "time": 2}[task.get("priority", "cost")]
+    cost, tokens, delay, route = min(feasible, key=lambda row: (row[priority], row))
+    step = "switch_route" if failed else "confirm_current_state"
+    if task.get("conflict", False) is not False:
+        step = "resolve_conflict"
+    return dict(result, next=step, route=route,
                 estimated=dict(tokens=tokens, time_ms=delay, cost_units=cost),
                 remaining_before_reserve=capacity - tokens)
+
+
+def batches(steps):
+    """Return conservative read batches and single write barriers in input order."""
+    groups, done, pending = [], set(), set()
+    for step in steps:
+        name = label(step["id"])
+        deps = labels(step.get("requires", []))
+        if name in done or not deps <= done:
+            raise ValueError("Duplicate ID or missing prior dependency")
+        if step["effect"] not in ("read", "write"):
+            raise ValueError("Unknown effect")
+        independent = step["effect"] == "read" and step.get("independent") is True
+        if not independent or deps & pending:
+            pending.clear()
+        if not pending:
+            groups.append([])
+        groups[-1].append(name)
+        if independent:
+            pending.add(name)
+        done.add(name)
+    return groups
 
 
 def main():
@@ -82,7 +152,13 @@ def main():
     parser.add_argument("--example", action="store_true", help="Print an example task instead of reading stdin")
     args = parser.parse_args()
     try:
-        data = EXAMPLE if args.example else plan(json.load(sys.stdin))
+        if args.example:
+            data = EXAMPLE
+        else:
+            task = json.load(sys.stdin)
+            data = plan(task)
+            if "steps" in task and data["next"] in ("confirm_current_state", "switch_route"):
+                data["suggested_groups"] = batches(task["steps"])
     except (KeyError, TypeError, ValueError, AttributeError) as error:
         parser.error(f"Invalid input ({type(error).__name__}). See --example.")
     print(json.dumps(data, indent=2))

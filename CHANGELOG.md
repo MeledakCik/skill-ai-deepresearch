@@ -1,5 +1,9 @@
 # Changelog
 
+## v18.6.0
+
+Added quick and deep checks for all 37 skills, four reading depths, evidence invalidation, explicit stop decisions, dependency-aware read batches and cost priorities. The offline routing suite compares two local encoders on 370 scenarios, preserving disagreements and errors. Added 25 exercises and a separate evaluation sheet for complete task outcomes. Model answer quality and provider cost savings remain unmeasured.
+
 ## v18.5.0
 
 Added action, verification and handoff guidance to every existing skill, with 20 practice exercises and an optional offline budget planner. Extended the synthetic CLI bridge with a read-only preview and receipt validation. Added cross-device recovery checks, 37 example records and 370 synthetic field checks. The earlier model evaluation remains historical.
