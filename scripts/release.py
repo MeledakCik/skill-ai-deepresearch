@@ -1,12 +1,14 @@
 """Release checks for the managed source, native copies, package integrity and routing contracts."""
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
 import re
 import sys
 from zipfile import ZipFile
+from urllib.request import urlopen
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -23,6 +25,29 @@ RULES = {"Cursor": ".cursor/rules/deep-research-domain-council.mdc",
 def require(condition, reason):
     if not condition:
         raise ValueError(reason)
+
+
+def audit_pin(pin):
+    match = re.fullmatch(r'([A-Za-z0-9_-]+)==([0-9.]+)(?:; sys_platform == "win32")?', pin)
+    require(match, "Unexpected package pin")
+    name, version = match.groups()
+    with urlopen(f"https://pypi.org/pypi/{name}/{version}/json", timeout=15) as raw:
+        data = json.load(raw)
+    require(data["info"]["version"] == version and
+            re.sub("[-_.]+", "-", data["info"]["name"].lower()) == name.lower().replace("_", "-"),
+            "Registry identity mismatch " + pin)
+    require(data["info"]["yanked"] is False, "Withdrawn version " + pin)
+    require(isinstance(data["vulnerabilities"], list), "No advisory response " + pin)
+    return [name + "==" + version + " " + v["id"] for v in data["vulnerabilities"]
+            if not v.get("withdrawn")]
+
+
+def audit_python():
+    pins = (ROOT / "requirements-test.txt").read_text("utf8").splitlines()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        findings = [message for batch in pool.map(audit_pin, pins) for message in batch]
+    require(not findings, "Review Python advisories: " + ", ".join(findings))
+    print("PyPI advisories checked for", len(pins), "versions")
 
 
 def validate():
@@ -98,8 +123,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archives", type=Path)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--audit-python", action="store_true", help="Check each pinned version against PyPI")
     args = parser.parse_args()
     summary = validate()
+    if args.audit_python:
+        audit_python()
     if args.archives:
         archives(args.archives)
     for name, text in (("inventory.json", json.dumps(summary, indent=2) + "\n"), ("notes.md", notes(summary))):

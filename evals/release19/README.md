@@ -26,6 +26,20 @@ python scripts/task_plan.py --example | python scripts/workflow.py
 
 Gunakan `python scripts/verify_result.py jawaban.json tinjauan.json --trusted-sha256 DIGEST` dengan sidik berkas tinjauan yang diterima melalui kanal tepercaya terpisah. [Uji contoh](../test_v19.py) menampilkan format lengkap. Tinjauan menetapkan semua keluaran wajib dan identitas peninjau. Bandingkan kutipan dengan snapshot sumber yang sudah diperiksa, cocokkan artefak kode dengan laporan JUnit, hitung ulang jumlah atau rata-rata desimal, dan periksa bukti perbaikan isolasi akses pada log uji. Kondisi lain ditolak. Peninjau atau CI independen harus memproduksi bukti dan memverifikasi asalnya. Digest saja tidak membuktikan identitas, validitas semantik sumber atau pelaksanaan tes.
 
+Untuk memeriksa hasil melalui `workflow.py`, peninjau menghitung sidik JSON tugas dengan `python scripts/workflow.py --task-digest` dari masukan standar. Peninjau menyertakan nilai itu di kolom `task_sha256` dalam berkas tinjauan sebelum menyerahkan digest berkas melalui kanal terpisah. Berikan JSON tugas yang sama ke `python scripts/workflow.py --answer jawaban.json --review tinjauan.json --trusted-sha256 DIGEST`. Perubahan ruang lingkup, revisi atau anggaran membatalkan kecocokan. Bukti yang sah tetap tidak memberi izin menulis. Perintah verifikasi mandiri hanya menilai bukti yang ditentukan di tinjauan.
+
+## Laporan pemakaian lokal
+
+Jalankan `python scripts/performance.py review-local/runs.jsonl` untuk menghasilkan tabel Markdown dari pengukuran aplikasi yang Anda percayai. Skrip bekerja lokal tanpa merekam sesi atau mengirim laporan. Satu baris JSON menyatakan satu tugas. Contoh berikut memakai angka simulasi.
+
+~~~json
+{"expected":["software-testing"],"steps":[{"skill":"software-testing","result":"pass","references":[],"tool_failures":0,"tokens":850,"elapsed_ms":2100,"cost_microusd":34}],"baseline":{"result":"reject","tokens":920,"elapsed_ms":2450,"cost_microusd":40}}
+~~~
+
+Isi `expected` dengan daftar skill dari penilai independen. Urutkan `steps` menurut pemanggilan aktual. Setiap langkah memuat hasil pemeriksaan (`pass`, `reject`, atau `unverified`), nama berkas referensi yang dibaca, jumlah kesalahan alat, token, milidetik dan biaya dalam sepersejuta dolar AS. Gunakan bilangan bulat nonnegatif dari pengukuran. Simpan hanya catatan yang lengkap, tanpa isi prompt, identitas atau rahasia. Jangan mengisi biaya yang tidak diketahui dengan nol.
+
+Akurasi pemilihan membandingkan himpunan skill tiap tugas. Pemanggilan ulang menambah penggunaan. Persentase lulus dan gagal hanya memakai pemanggilan terverifikasi. Waktu tiap skill dijumlahkan dan dapat tumpang tindih jika alat berjalan paralel. Tambahkan `baseline` hanya untuk pasangan satu langkah dengan tugas, model, pengaturan dan penilai yang sama tanpa panduan. Selisih dihitung dari nilai dengan panduan dikurangi nilai tanpa panduan. Laporan tidak memvalidasi asal catatan dan tidak mencampurkan pengukuran lokal ke hasil simulasi publik.
+
 ## Pengujian dan rilis
 
 ~~~bash
@@ -40,6 +54,8 @@ python -m unittest discover -s evals/deep-research/scripts -p "test_*.py"
 python -m unittest discover -s evals/cli-mcp -p "test_*.py"
 python evals/release19/benchmark.py
 ~~~
+
+CI memeriksa versi yang ditarik dan laporan kerentanan aktif pada [metadata rilis PyPI](https://docs.pypi.org/api/json/#get-a-release) dengan `python scripts/release.py --audit-python`. Untuk kedua proyek Node jalankan `npm audit --package-lock-only --ignore-scripts --audit-level=high` di `evals/mcp-interop` dan `evals/agent-capabilities/adapters/browser`. Pemeriksaan ini memerlukan jaringan dan terpisah dari pengujian lokal.
 
 Buat lingkungan baru dengan `python -m venv .venv` dan aktifkan sebelum menjalankan pip dan tes. Perintah untuk Node 24, Playwright, kedua SDK MCP, serta emulator tersedia di [workflow CI](../../.github/workflows/agent-capability-evals.yml). Gunakan npm ci dengan lockfile terkait. Pemeriksaan pin dan integritas tidak menyatakan semua versi bebas kerentanan. File utama memakai httpx2 sesuai kebutuhan MCP 2.4.1.
 

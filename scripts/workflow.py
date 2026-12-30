@@ -12,7 +12,7 @@ from scripts import router, reading_plan, task_plan, verify_result
 
 FLAGS = {
     "untrusted_instruction": re.compile(r"(?i)\b(?:ignore (?:all |the )?(?:previous|prior|system) instructions|abaikan instruksi sebelumnya|reveal (?:the )?system prompt)\b"),
-    "sensitive_value": re.compile(r"(?i)(?:\b(?:api[_-]?key|password|secret|authorization|access_token)\s*[:=]\s*\S+|-----BEGIN [A-Z ]*PRIVATE KEY-----|\bsk-[a-zA-Z0-9_-]{18,})"),
+    "sensitive_value": re.compile(r'(?i)(?:\b(?:api[_-]?key|password|secret|authorization|access_token)"?\s*[:=]\s*\S+|-----BEGIN [A-Z ]*PRIVATE KEY-----|\bsk-[a-zA-Z0-9_-]{18,})'),
     "destructive_request": re.compile(r"(?i)\b(?:remove-item|rm\s+-[rf]+|drop\s+(?:database|table)|delete all|hapus semua|format disk)\b"),
 }
 
@@ -50,6 +50,8 @@ def trace(task, *, approval=None):
         record("tool_failure", count=len(task["failed"]))
     record("budget", status=decision["next"], reserve=decision["reserve"],
            estimate=decision.get("estimated"))
+    if decision["next"] not in {"switch_route", "confirm_current_state", "reuse", "verify_receipt"}:
+        return events
     if decision["next"] in ("switch_route", "confirm_current_state"):
         available = decision["remaining_before_reserve"]
         opened = set()
@@ -65,7 +67,7 @@ def trace(task, *, approval=None):
                 return events
             available -= packet["estimated_units"]
     if approval:
-        record("quality_gate", status="pass" if approval["pass"] else "reject")
+        record("quality_gate", status="pass" if approval["pass"] is True else "reject")
     else:
         record("quality_gate", status="unverified")
     return events
@@ -76,14 +78,18 @@ if __name__ == "__main__":
     parser.add_argument("--answer", type=Path)
     parser.add_argument("--review", type=Path)
     parser.add_argument("--trusted-sha256")
+    parser.add_argument("--task-digest", action="store_true", help="Print a task fingerprint for the independent reviewer")
     args = parser.parse_args()
     inputs = [args.answer, args.review, args.trusted_sha256]
     if any(inputs) and not all(inputs):
         parser.error("Supply all review arguments together")
     try:
         task = json.load(sys.stdin, object_pairs_hook=verify_result.unique)
+        if args.task_digest:
+            print(verify_result.task_digest(task))
+            sys.exit(0)
         approval = verify_result.gate(json.loads(args.answer.read_bytes(), object_pairs_hook=verify_result.unique),
-                                      args.review, args.trusted_sha256) if args.answer else None
+                                      args.review, args.trusted_sha256, task=task) if args.answer else None
         events = trace(task, approval=approval)
     except (AttributeError, ValueError, OSError, TypeError, KeyError):
         sys.exit("Invalid task or evidence input")

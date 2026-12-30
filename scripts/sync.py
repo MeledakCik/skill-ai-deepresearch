@@ -840,7 +840,7 @@ EXTRAS = {
     *("scripts/" + file for file in (
         "managed.py install.py install.sh install.ps1 sync.py test_distribution.py export_site_downloads.py "
         "cache_guard.py host_cache_guard.py task_plan.py reading_plan.py router.py checkpoint.py codebase_memory.py "
-        "verify_result.py workflow.py release.py skill_focus.json skill_checks.json contracts.json").split())
+        "verify_result.py workflow.py performance.py release.py skill_focus.json skill_checks.json contracts.json").split())
 }
 
 

@@ -30,9 +30,40 @@ def number(v):
     return Decimal(v)
 
 
+def task_digest(task):
+    """Bind an external review to the exact request, including scope and revision."""
+    return managed.digest(json.dumps(task, sort_keys=True, allow_nan=False,
+                                     separators=(",", ":")).encode("ascii"))
+
+
+def junit_passed(report, required):
+    if b"<!" in report or b"\x00" in report or type(required) is not list or not required:
+        return False
+    root = ET.fromstring(report)
+    if root.tag not in {"testsuites", "testsuite"}:
+        return False
+    names = set()
+    for node in root.iter():
+        if node.tag in {"failure", "error", "skipped"}:
+            return False
+        if node.tag in {"testsuites", "testsuite"}:
+            if any(int(node.get(k, "0")) for k in ("errors", "failures", "skipped", "disabled")):
+                return False
+            if "tests" in node.attrib and int(node.get("tests")) != sum(1 for _ in node.iter("testcase")):
+                return False
+        if node.tag == "testcase":
+            if not node.get("name", "").strip() or node.get("status", "run") not in {"run", "pass", "passed"}:
+                return False
+            names.add(node.get("name"))
+    return set(required) <= names
+
+
 def validate(item, fact, root):
     kind = fact["kind"]
-    if item["kind"] != kind or fact.get("accepted") is not True:
+    fields = {"research": {"kind", "claim", "source", "quote", "locator"},
+              "code": {"kind", "sha256"}, "data": {"kind", "metric", "unit", "value"},
+              "security": {"kind", "finding", "status"}}
+    if item.keys() != fields.get(kind) or item["kind"] != kind or fact.get("accepted") is not True:
         return False
 
     def blob(name):
@@ -53,14 +84,8 @@ def validate(item, fact, root):
                         for k in ("claim", "source", "quote", "locator"))
                 and item["quote"] in text and fact["reviewed_support"] is True)
     if kind == "code":
-        report = blob("junit")
-        if b"<!" in report or b"\x00" in report:
-            return False
-        tests = list(ET.fromstring(report).iter("testcase"))
         return (managed.digest(blob("artifact")) == item["sha256"] == fact["tested_sha256"]
-                and len(tests) > 0 and bool(fact["required_tests"])
-                and set(fact["required_tests"]) <= {test.get("name") for test in tests}
-                and not any(tag.tag in {"failure", "error", "skipped"} for test in tests for tag in test.iter()))
+                and junit_passed(blob("junit"), fact["required_tests"]))
     if kind == "data":
         values = json.loads(blob("records"), object_pairs_hook=unique)
         if not isinstance(values, list) or not 0 < len(values) <= 100000:
@@ -80,14 +105,16 @@ def validate(item, fact, root):
     return False
 
 
-def gate(response, review_path, trusted_digest):
+def gate(response, review_path, trusted_digest, *, task=None):
     errors = []
     try:
         raw = review_path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != trusted_digest:
             return {"pass": False, "errors": ["untrusted_review"]}
         review = json.loads(raw, object_pairs_hook=unique)
-        if (not review["reviewer"].strip() or not response["author"].strip()
+        if task is not None and review.get("task_sha256") != task_digest(task):
+            return {"pass": False, "errors": ["review_task_mismatch"]}
+        if (response.keys() != {"author", "items"} or not review["reviewer"].strip() or not response["author"].strip()
                 or response["author"].strip().casefold() == review["reviewer"].strip().casefold()
                 or not review["required"] or response["items"].keys() != review["required"].keys()):
             raise ValueError("Review scope mismatch")

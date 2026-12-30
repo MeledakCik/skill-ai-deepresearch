@@ -26,6 +26,21 @@ concurrency:
   cancel-in-progress: ${{ !inputs.run_android_live_model }}
 
 jobs:
+  dependency-advisories:
+    name: Check published dependency advisories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: python scripts/release.py --audit-python
+      - run: npm audit --package-lock-only --ignore-scripts --prefix evals/mcp-interop --audit-level=high
+      - run: npm audit --package-lock-only --ignore-scripts --prefix evals/agent-capabilities/adapters/browser --audit-level=high
+
   python-contracts:
     name: Python scorer and runner contracts
     runs-on: ubuntu-latest
