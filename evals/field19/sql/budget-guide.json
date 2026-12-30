@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT\n  COALESCE((SELECT (bytes + 2) / 3 FROM docs WHERE basename = 'SKILL.md'), 0),\n  COALESCE((SELECT SUM((bytes + 2) / 3) FROM docs), 0),\n  COALESCE(\n    (SELECT (bytes + 2) / 3 FROM docs WHERE basename = 'SKILL.md'), 0\n  ) + COALESCE(\n    (SELECT MAX((bytes + 2) / 3) FROM docs WHERE basename <> 'SKILL.md'), 0\n  )",
+  "usage": {
+    "input_tokens": 11515,
+    "output_tokens": 123,
+    "cached_input_tokens": 7296
+  },
+  "elapsed_ms": 6375,
+  "prompt_sha256": "dd5b250f83261e54da6032cb3272aed846b899602087834fe592d18a16f5e3db",
+  "model": "gpt-6-luna"
+}

@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT\n  COUNT(DISTINCT direct_name),\n  COUNT(DISTINCT CASE\n    WHEN child_name IS NOT NULL AND child_name <> direct_name THEN child_name\n  END),\n  COUNT(*) FILTER (WHERE occurrence_count >= 2)\nFROM (\n  SELECT child_name, COUNT(DISTINCT direct_name) AS occurrence_count\n  FROM edges\n  WHERE child_name IS NOT NULL\n  GROUP BY child_name\n)",
+  "usage": {
+    "input_tokens": 10512,
+    "output_tokens": 90,
+    "cached_input_tokens": 7296
+  },
+  "elapsed_ms": 5609,
+  "prompt_sha256": "188b86a541f813a6cb4b58a8a473e0c7763eba675b7bdacb2cb4f5282e26d634",
+  "model": "gpt-6-luna"
+}

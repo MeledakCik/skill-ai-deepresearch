@@ -24,6 +24,7 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 
 - **Instalasi aman** dengan pratinjau, persetujuan, backup otomatis dan pemulihan.
 - **Pemilihan beberapa skill** berdasarkan tujuan dan dependensi, lengkap dengan pemeriksaan bukti terpisah. Lihat [panduan v19](evals/release19/README.md) dan [hasil 111 tugas](evals/release19/report.json).
+- **Pengujian pada data proyek** mencakup [108 kasus perhitungan](evals/field19/README.md) dan [cakupan sembilan platform](evals/field19/platforms.json). Bandingkan hitungan tanpa alat dengan kueri SQLite yang dijalankan dan diperiksa ulang.
 - **Empat tingkat pemeriksaan** menyesuaikan kedalaman dengan risiko dan kompleksitas. Pelajari [25 latihan](training/agent-capabilities/precision-v18.6.md) dan [hasil dua model pemilihan skill](evals/precision/README.md).
 - **Cara mengecek hasil** di setiap skill menjelaskan tindakan, bukti yang harus dicari dan kapan tugas perlu diteruskan ke skill lain.
 - **Perencana lokal** membandingkan estimasi waktu, token dan biaya, serta menandai penyimpanan yang belum terkonfirmasi. Lihat [contoh penggunaan dan 20 latihan](training/agent-capabilities/foundation-v18.5.md).

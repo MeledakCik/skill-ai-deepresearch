@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT COALESCE(MAX(CASE WHEN basename = 'SKILL.md' THEN (bytes + 2) / 3 END), 0), COALESCE(SUM((bytes + 2) / 3), 0), COALESCE(MAX(CASE WHEN basename <> 'SKILL.md' THEN (bytes + 2) / 3 ELSE 0 END), 0) + COALESCE(MAX(CASE WHEN basename = 'SKILL.md' THEN (bytes + 2) / 3 END), 0) FROM docs",
+  "usage": {
+    "input_tokens": 10525,
+    "output_tokens": 117,
+    "cached_input_tokens": 7296
+  },
+  "elapsed_ms": 6765,
+  "prompt_sha256": "6494bd1cfd40809e69eec47027cba994120b611342d6af31cdd8ae2118fd3500",
+  "model": "gpt-6-luna"
+}

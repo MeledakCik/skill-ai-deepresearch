@@ -1,0 +1,150 @@
+{
+  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c",
+  "cases": 108,
+  "batch_size": 9,
+  "runs": [
+    {
+      "model": "gpt-5.6-luna",
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "base": {
+        "correct": 98,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 279062,
+        "tokens": 140068,
+        "usage_records": 12,
+        "retries": 1,
+        "by_topic": {
+          "diff": 18,
+          "pairs": 13,
+          "zip": 18,
+          "ci": 18,
+          "deps": 13,
+          "budget": 18
+        },
+        "median_batch_ms": 18281.0,
+        "tokens_per_correct": null
+      },
+      "guide": {
+        "correct": 94,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 256765,
+        "tokens": 146248,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 17,
+          "pairs": 8,
+          "zip": 18,
+          "ci": 18,
+          "deps": 15,
+          "budget": 18
+        },
+        "median_batch_ms": 19312.5,
+        "tokens_per_correct": 1556
+      },
+      "paired": {
+        "gains": 3,
+        "losses": 7,
+        "both": 91,
+        "neither": 7
+      },
+      "billed_cost": null
+    },
+    {
+      "model": "gpt-6-luna",
+      "cli": "codex-cli 0.180.0-alpha.5.1",
+      "base": {
+        "correct": 47,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 75016,
+        "tokens": 132169,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 11,
+          "pairs": 3,
+          "zip": 3,
+          "ci": 18,
+          "deps": 8,
+          "budget": 4
+        },
+        "median_batch_ms": 6015.5,
+        "tokens_per_correct": 2812
+      },
+      "guide": {
+        "correct": 37,
+        "attempts": 108,
+        "ungraded": 0,
+        "invalid": 0,
+        "policy": 0,
+        "batches": 12,
+        "elapsed_ms": 81296,
+        "tokens": 138858,
+        "usage_records": 12,
+        "retries": 0,
+        "by_topic": {
+          "diff": 6,
+          "pairs": 0,
+          "zip": 4,
+          "ci": 18,
+          "deps": 4,
+          "budget": 5
+        },
+        "median_batch_ms": 6179.5,
+        "tokens_per_correct": 3753
+      },
+      "paired": {
+        "gains": 5,
+        "losses": 15,
+        "both": 32,
+        "neither": 56
+      },
+      "billed_cost": null
+    }
+  ],
+  "sql_model": "gpt-6-luna",
+  "sql": {
+    "base": {
+      "correct": 90,
+      "attempts": 108,
+      "queries": 6,
+      "elapsed_ms": 35593,
+      "tokens": 63531,
+      "by_topic": {
+        "ci": 18,
+        "diff": 18,
+        "deps": 0,
+        "zip": 18,
+        "budget": 18,
+        "pairs": 18
+      }
+    },
+    "guide": {
+      "correct": 108,
+      "attempts": 108,
+      "queries": 6,
+      "elapsed_ms": 36281,
+      "tokens": 66927,
+      "by_topic": {
+        "ci": 18,
+        "diff": 18,
+        "deps": 18,
+        "zip": 18,
+        "budget": 18,
+        "pairs": 18
+      }
+    }
+  }
+}

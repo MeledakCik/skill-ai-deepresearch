@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "answers": {
+    "deps-10": [
+      33,
+      37,
+      6
+    ],
+    "deps-11": [
+      2,
+      1,
+      1
+    ],
+    "deps-12": [
+      6,
+      1,
+      4
+    ],
+    "deps-13": [
+      10,
+      4,
+      1
+    ],
+    "deps-14": [
+      2,
+      4,
+      1
+    ],
+    "deps-15": [
+      5,
+      0,
+      5
+    ],
+    "deps-16": [
+      2,
+      0,
+      2
+    ],
+    "deps-17": [
+      2,
+      5,
+      1
+    ],
+    "deps-18": [
+      5,
+      1,
+      1
+    ]
+  },
+  "usage": {
+    "input_tokens": 11456,
+    "output_tokens": 95,
+    "cached_input_tokens": 7296
+  },
+  "model": "gpt-6-luna",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "elapsed_ms": 5812,
+  "prompt_sha256": "58cd45fc7e4191ca293facdccab5391ec27f3bef886d91b357f30b2a25288ac8",
+  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c"
+}

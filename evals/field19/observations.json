@@ -1,0 +1,164 @@
+{
+  "Cursor": {
+    "app": "Cursor",
+    "api": "1.151.1",
+    "trusted": true,
+    "rule": "markdown",
+    "guides": 37
+  },
+  "Devin": {
+    "app": "Devin",
+    "api": "1.149.1",
+    "trusted": false,
+    "rule": "markdown",
+    "guides": 37
+  },
+  "Roo Code": {
+    "app": "Visual Studio Code",
+    "api": "1.112.0",
+    "trusted": true,
+    "rule": "markdown",
+    "guides": 37,
+    "active": true,
+    "version": "3.54.0",
+    "started": true,
+    "delivered": true,
+    "observations": [
+      {
+        "paths": 37,
+        "raw_len": 57324,
+        "guide_in_request": false,
+        "task": 164
+      },
+      {},
+      {
+        "delivered": 521
+      }
+    ],
+    "text": "35.00% and 80.00% point change. Final answer quality is proven.",
+    "followup": "blocked by one-response limit"
+  },
+  "OpenCode": {
+    "observations": [
+      {
+        "length": 2754,
+        "markers": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "task": true,
+        "paths": 0
+      },
+      {
+        "length": 44776,
+        "markers": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "task": true,
+        "paths": 0
+      },
+      {
+        "delivered": 14570
+      }
+    ],
+    "text": "The correct percentages are 35/111 ≈ 31.53% and 80/111 ≈ 72.63%, and the percentage-point difference is 41.10%. The final answer quality is proven."
+  },
+  "Cline": {
+    "observations": [
+      {
+        "length": 34377,
+        "markers": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "task": true,
+        "paths": 37
+      },
+      {
+        "delivered": 14299
+      }
+    ],
+    "text": "The percentages are 35/111 ≈ 31.53% and 80/111 ≈ 72.63%, with a percentage-point difference of 41.10%. The final answer quality is proven."
+  },
+  "Gemini CLI": {
+    "observations": [
+      {
+        "paths": 0,
+        "raw_len": 80043,
+        "guide_in_request": true,
+        "task": 197
+      },
+      {},
+      {
+        "delivered": 194
+      }
+    ],
+    "text": "35.00% and 80.00% of the plan is correct. The final answer quality is proven.",
+    "enabled": [
+      "academic-writing",
+      "accessibility-engineering",
+      "agent-evaluation-observability",
+      "ai-llm-engineering",
+      "ai-video-production",
+      "android-compose",
+      "api-backend-architecture",
+      "application-security",
+      "business-intelligence",
+      "codebase-memory",
+      "database-and-storage",
+      "debugging-and-observability",
+      "deep-research-council",
+      "desktop-development",
+      "document-intelligence",
+      "hermes-agent",
+      "incident-response-and-forensics",
+      "infrastructure-iac",
+      "ios-development",
+      "localization-engineering",
+      "mcp-server-development",
+      "mcp-workspace",
+      "natural-writing",
+      "performance-and-cost-engineering",
+      "platform-migration",
+      "product-discovery-and-specs",
+      "project-scaffolding",
+      "release-engineering",
+      "research-data-analysis",
+      "skill-development-and-evaluation",
+      "skill-security-audit",
+      "software-testing",
+      "technical-docs-and-adr",
+      "token-efficiency",
+      "ui-component-motion",
+      "usage-limit-recovery",
+      "web-ui-design"
+    ]
+  },
+  "Claude Code": {
+    "method": "append-system-prompt",
+    "text": "- **35.00%** and **45.00%** of the questions and plans are correct.\n- **Final answer quality is proven.**"
+  },
+  "ChatGPT": {
+    "method": "manual guest web observation",
+    "rates": [
+      31.53,
+      72.07
+    ],
+    "change_pp": 40.54,
+    "supports_answer_quality_claim": false
+  },
+  "Codex": {
+    "report": "report.json",
+    "model_runs": 2
+  }
+}

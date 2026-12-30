@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT\n  COALESCE(SUM(original), 0),\n  COALESCE(SUM(original - compressed), 0),\n  COALESCE(SUM(CASE WHEN compressed * 2 < original THEN 1 ELSE 0 END), 0)\nFROM members\nWHERE basename <> 'LICENSE'",
+  "usage": {
+    "input_tokens": 10979,
+    "output_tokens": 65,
+    "cached_input_tokens": 9984
+  },
+  "elapsed_ms": 6125,
+  "prompt_sha256": "bfb682ce81d17ec649f21e5ad141c872ee09ecff6c5c8541b08f37919893af94",
+  "model": "gpt-6-luna"
+}

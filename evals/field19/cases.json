@@ -1,0 +1,3164 @@
+[
+  {
+    "skill": "business-intelligence",
+    "topic": "ci",
+    "instruction": "GitHub jobs [label,conclusion,duration seconds]. Return [sum of non-skipped job seconds, longest successful duration or 0, number of failures]. Count concurrent jobs separately.",
+    "items": [
+      {
+        "id": "ci-01",
+        "source": "52759847947",
+        "data": [
+          [
+            "Python",
+            "success",
+            23
+          ],
+          [
+            "Check",
+            "success",
+            12
+          ],
+          [
+            "Playwright",
+            "success",
+            27
+          ],
+          [
+            "Android",
+            "success",
+            204
+          ],
+          [
+            "Local",
+            "success",
+            28
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "ci-02",
+        "source": "52757968603",
+        "data": [
+          [
+            "Android",
+            "success",
+            218
+          ],
+          [
+            "Python",
+            "success",
+            25
+          ],
+          [
+            "Playwright",
+            "success",
+            30
+          ],
+          [
+            "Local",
+            "success",
+            29
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            86399
+          ]
+        ]
+      },
+      {
+        "id": "ci-03",
+        "source": "52669484172",
+        "data": [
+          [
+            "Python",
+            "success",
+            20
+          ],
+          [
+            "Playwright",
+            "success",
+            29
+          ],
+          [
+            "Local",
+            "success",
+            31
+          ],
+          [
+            "Android",
+            "success",
+            193
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            86399
+          ]
+        ]
+      },
+      {
+        "id": "ci-04",
+        "source": "52665295691",
+        "data": [
+          [
+            "Playwright",
+            "success",
+            30
+          ],
+          [
+            "Local",
+            "success",
+            25
+          ],
+          [
+            "Android",
+            "success",
+            218
+          ],
+          [
+            "Python",
+            "success",
+            23
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "ci-05",
+        "source": "52323756667",
+        "data": [
+          [
+            "Android",
+            "success",
+            217
+          ],
+          [
+            "Local",
+            "success",
+            30
+          ],
+          [
+            "Playwright",
+            "success",
+            30
+          ],
+          [
+            "Python",
+            "success",
+            23
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            86399
+          ]
+        ]
+      },
+      {
+        "id": "ci-06",
+        "source": "52297504201",
+        "data": [
+          [
+            "Python",
+            "success",
+            23
+          ],
+          [
+            "Local",
+            "success",
+            23
+          ],
+          [
+            "Playwright",
+            "success",
+            29
+          ],
+          [
+            "Android",
+            "success",
+            214
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            86399
+          ]
+        ]
+      },
+      {
+        "id": "ci-07",
+        "source": "52292106416",
+        "data": [
+          [
+            "Android",
+            "success",
+            203
+          ],
+          [
+            "Local",
+            "success",
+            29
+          ],
+          [
+            "Python",
+            "success",
+            17
+          ],
+          [
+            "Playwright",
+            "success",
+            33
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "ci-08",
+        "source": "52252081824",
+        "data": [
+          [
+            "Playwright",
+            "success",
+            29
+          ],
+          [
+            "Local",
+            "success",
+            16
+          ],
+          [
+            "Android",
+            "success",
+            178
+          ],
+          [
+            "Python",
+            "success",
+            22
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            86399
+          ]
+        ]
+      },
+      {
+        "id": "ci-09",
+        "source": "52244839637",
+        "data": [
+          [
+            "Android",
+            "success",
+            222
+          ],
+          [
+            "Python",
+            "success",
+            17
+          ],
+          [
+            "Playwright",
+            "success",
+            34
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "ci-10",
+        "source": "52188855018",
+        "data": [
+          [
+            "Android",
+            "success",
+            206
+          ],
+          [
+            "Playwright",
+            "success",
+            30
+          ],
+          [
+            "Python",
+            "success",
+            13
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            86399
+          ]
+        ]
+      },
+      {
+        "id": "ci-11",
+        "source": "52157413950",
+        "data": [
+          [
+            "Python",
+            "success",
+            17
+          ],
+          [
+            "Android",
+            "success",
+            207
+          ],
+          [
+            "Playwright",
+            "success",
+            26
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            86399
+          ]
+        ]
+      },
+      {
+        "id": "ci-12",
+        "source": "52155591663",
+        "data": [
+          [
+            "Android",
+            "success",
+            190
+          ],
+          [
+            "Python",
+            "success",
+            14
+          ],
+          [
+            "Playwright",
+            "success",
+            29
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "ci-13",
+        "source": "52155106190",
+        "data": [
+          [
+            "Android",
+            "success",
+            202
+          ],
+          [
+            "Python",
+            "success",
+            17
+          ],
+          [
+            "Playwright",
+            "success",
+            31
+          ],
+          [
+            "Model-controlled",
+            "skipped",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "ci-14",
+        "source": "52029008921",
+        "data": [
+          [
+            "Python",
+            "success",
+            10
+          ],
+          [
+            "Playwright",
+            "success",
+            31
+          ],
+          [
+            "Android",
+            "success",
+            189
+          ]
+        ]
+      },
+      {
+        "id": "ci-15",
+        "source": "52028458159",
+        "data": [
+          [
+            "Android",
+            "failure",
+            202
+          ],
+          [
+            "Playwright",
+            "success",
+            46
+          ],
+          [
+            "Python",
+            "success",
+            8
+          ]
+        ]
+      },
+      {
+        "id": "ci-16",
+        "source": "51991390625",
+        "data": [
+          [
+            "Playwright",
+            "success",
+            32
+          ],
+          [
+            "Android",
+            "success",
+            78
+          ],
+          [
+            "Python",
+            "success",
+            8
+          ]
+        ]
+      },
+      {
+        "id": "ci-17",
+        "source": "51746940760",
+        "data": [
+          [
+            "Playwright",
+            "success",
+            48
+          ],
+          [
+            "Android",
+            "success",
+            88
+          ],
+          [
+            "Python",
+            "success",
+            14
+          ]
+        ]
+      },
+      {
+        "id": "ci-18",
+        "source": "51728332988",
+        "data": [
+          [
+            "Playwright",
+            "success",
+            26
+          ],
+          [
+            "Android",
+            "success",
+            72
+          ],
+          [
+            "Python",
+            "success",
+            10
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "skill": "release-engineering",
+    "topic": "diff",
+    "instruction": "Largest changed scripts [additions, deletions] by commit, excluding binaries. For the displayed files return [total churn (additions plus deletions), net line growth, count of files with more deletions than additions].",
+    "items": [
+      {
+        "id": "diff-01",
+        "source": "414be14db31d395d0981b018c0b5a756c2d0f4df",
+        "data": [
+          [
+            108,
+            0
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            37,
+            10
+          ],
+          [
+            28,
+            0
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "diff-02",
+        "source": "8a37bc2289b973a141625feb1fe2048075ff2e6a",
+        "data": [
+          [
+            268,
+            0
+          ],
+          [
+            186,
+            0
+          ],
+          [
+            110,
+            22
+          ],
+          [
+            131,
+            0
+          ],
+          [
+            111,
+            0
+          ],
+          [
+            111,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-03",
+        "source": "15118042eadf9304191a7f5565f9158f65c73969",
+        "data": [
+          [
+            152,
+            0
+          ],
+          [
+            143,
+            0
+          ],
+          [
+            93,
+            17
+          ],
+          [
+            93,
+            17
+          ],
+          [
+            93,
+            17
+          ],
+          [
+            93,
+            17
+          ]
+        ]
+      },
+      {
+        "id": "diff-04",
+        "source": "d3340bebd835ac46d5799cb3ffc0e9618542881d",
+        "data": [
+          [
+            113,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            92,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-05",
+        "source": "47aacee661914cdaf3c27e5255e862a7db9d1099",
+        "data": [
+          [
+            361,
+            0
+          ],
+          [
+            228,
+            0
+          ],
+          [
+            106,
+            0
+          ],
+          [
+            87,
+            0
+          ],
+          [
+            78,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-06",
+        "source": "8a650b34d28fc10996bdbaef364eb019c21ac62e",
+        "data": [
+          [
+            110,
+            0
+          ],
+          [
+            93,
+            0
+          ],
+          [
+            88,
+            0
+          ],
+          [
+            87,
+            0
+          ],
+          [
+            87,
+            0
+          ],
+          [
+            81,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-07",
+        "source": "4f579677be69a151aae1c0dfc6af59742957faf7",
+        "data": [
+          [
+            226,
+            0
+          ],
+          [
+            107,
+            0
+          ],
+          [
+            104,
+            0
+          ],
+          [
+            97,
+            0
+          ],
+          [
+            85,
+            0
+          ],
+          [
+            77,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-08",
+        "source": "f880f4b6e13b0d8db76d86ea7bde37862d95459c",
+        "data": [
+          [
+            214,
+            0
+          ],
+          [
+            72,
+            0
+          ],
+          [
+            63,
+            0
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            52,
+            0
+          ],
+          [
+            51,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-09",
+        "source": "fa9b0b1d3b17548b652c823df7aab9faf4ce08af",
+        "data": [
+          [
+            81,
+            0
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            34,
+            0
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            9,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "diff-10",
+        "source": "6899a5efae45fde4b92ce6d572e08bbf9d61ac56",
+        "data": [
+          [
+            388,
+            0
+          ],
+          [
+            35,
+            7
+          ]
+        ]
+      },
+      {
+        "id": "diff-11",
+        "source": "8051f4630a9b12d47b7368e47bf3425d59a8da54",
+        "data": [
+          [
+            165,
+            0
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            26,
+            20
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-12",
+        "source": "5ace451f96537a1423dfa612f0fe5f9be758eeb0",
+        "data": [
+          [
+            403,
+            0
+          ],
+          [
+            141,
+            0
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "diff-13",
+        "source": "67b2f8e3f94ba7c4c075ace67e1199b45204add4",
+        "data": [
+          [
+            193,
+            0
+          ],
+          [
+            92,
+            77
+          ],
+          [
+            58,
+            8
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            46,
+            0
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "diff-14",
+        "source": "4627aa83b8e4873b186526124284b0598a0f574e",
+        "data": [
+          [
+            208,
+            0
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            19,
+            0
+          ],
+          [
+            12,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "diff-15",
+        "source": "1ec0d206d7ef39e39ae2c312f938124e247fc999",
+        "data": [
+          [
+            327,
+            0
+          ],
+          [
+            124,
+            0
+          ],
+          [
+            99,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "diff-16",
+        "source": "309157fef4428b3a05e757b0e3627c5c77a40f26",
+        "data": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "diff-17",
+        "source": "d6602db40c5322591216611ab95b639f377e30c5",
+        "data": [
+          [
+            15,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "diff-18",
+        "source": "8686b23105145ba411dae38194f711fa573c768f",
+        "data": [
+          [
+            19,
+            5
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "skill": "api-backend-architecture",
+    "topic": "deps",
+    "instruction": "MCP lockfile. Each key is a direct dependency, listing its own declared names in the top-level lock entry. Return [direct name count, distinct second-level names excluding direct names, number of second-level names listed by at least two keys (including direct names)].",
+    "items": [
+      {
+        "id": "deps-01",
+        "source": "node_modules/@modelcontextprotocol/sdk",
+        "data": {
+          "@hono/node-server": [],
+          "ajv": [
+            "fast-deep-equal",
+            "fast-uri",
+            "json-schema-traverse",
+            "require-from-string"
+          ],
+          "ajv-formats": [
+            "ajv"
+          ],
+          "content-type": [],
+          "cors": [
+            "object-assign",
+            "vary"
+          ],
+          "cross-spawn": [
+            "path-key",
+            "shebang-command",
+            "which"
+          ],
+          "eventsource": [
+            "eventsource-parser"
+          ],
+          "eventsource-parser": [],
+          "express": [
+            "accepts",
+            "body-parser",
+            "content-disposition",
+            "content-type",
+            "cookie",
+            "cookie-signature",
+            "debug",
+            "depd",
+            "encodeurl",
+            "escape-html",
+            "etag",
+            "finalhandler",
+            "fresh",
+            "http-errors",
+            "merge-descriptors",
+            "mime-types",
+            "on-finished",
+            "once",
+            "parseurl",
+            "proxy-addr",
+            "qs",
+            "range-parser",
+            "router",
+            "send",
+            "serve-static",
+            "statuses",
+            "type-is",
+            "vary"
+          ],
+          "express-rate-limit": [
+            "debug",
+            "ip-address"
+          ],
+          "hono": [],
+          "jose": [],
+          "json-schema-typed": [],
+          "pkce-challenge": [],
+          "raw-body": [
+            "bytes",
+            "http-errors",
+            "iconv-lite",
+            "unpipe"
+          ],
+          "zod": [],
+          "zod-to-json-schema": []
+        }
+      },
+      {
+        "id": "deps-02",
+        "source": "node_modules/accepts",
+        "data": {
+          "mime-types": [
+            "mime-db"
+          ],
+          "negotiator": [
+            "content-type"
+          ]
+        }
+      },
+      {
+        "id": "deps-03",
+        "source": "node_modules/ajv",
+        "data": {
+          "fast-deep-equal": [],
+          "fast-uri": [],
+          "json-schema-traverse": [],
+          "require-from-string": []
+        }
+      },
+      {
+        "id": "deps-04",
+        "source": "node_modules/body-parser",
+        "data": {
+          "bytes": [],
+          "content-type": [],
+          "debug": [
+            "ms"
+          ],
+          "http-errors": [
+            "depd",
+            "inherits",
+            "setprototypeof",
+            "statuses",
+            "toidentifier"
+          ],
+          "iconv-lite": [
+            "safer-buffer"
+          ],
+          "on-finished": [
+            "ee-first"
+          ],
+          "qs": [
+            "es-define-property",
+            "side-channel"
+          ],
+          "raw-body": [
+            "bytes",
+            "http-errors",
+            "iconv-lite",
+            "unpipe"
+          ],
+          "type-is": [
+            "content-type",
+            "media-typer",
+            "mime-types"
+          ]
+        }
+      },
+      {
+        "id": "deps-05",
+        "source": "node_modules/call-bind-apply-helpers",
+        "data": {
+          "es-errors": [],
+          "function-bind": []
+        }
+      },
+      {
+        "id": "deps-06",
+        "source": "node_modules/call-bound",
+        "data": {
+          "call-bind-apply-helpers": [
+            "es-errors",
+            "function-bind"
+          ],
+          "get-intrinsic": [
+            "call-bind-apply-helpers",
+            "es-define-property",
+            "es-errors",
+            "es-object-atoms",
+            "function-bind",
+            "get-proto",
+            "gopd",
+            "has-symbols",
+            "hasown",
+            "math-intrinsics"
+          ]
+        }
+      },
+      {
+        "id": "deps-07",
+        "source": "node_modules/cors",
+        "data": {
+          "object-assign": [],
+          "vary": []
+        }
+      },
+      {
+        "id": "deps-08",
+        "source": "node_modules/cross-spawn",
+        "data": {
+          "path-key": [],
+          "shebang-command": [
+            "shebang-regex"
+          ],
+          "which": [
+            "isexe"
+          ]
+        }
+      },
+      {
+        "id": "deps-09",
+        "source": "node_modules/dunder-proto",
+        "data": {
+          "call-bind-apply-helpers": [
+            "es-errors",
+            "function-bind"
+          ],
+          "es-errors": [],
+          "gopd": []
+        }
+      },
+      {
+        "id": "deps-10",
+        "source": "node_modules/express",
+        "data": {
+          "accepts": [
+            "mime-types",
+            "negotiator"
+          ],
+          "body-parser": [
+            "bytes",
+            "content-type",
+            "debug",
+            "http-errors",
+            "iconv-lite",
+            "on-finished",
+            "qs",
+            "raw-body",
+            "type-is"
+          ],
+          "content-disposition": [],
+          "content-type": [],
+          "cookie": [],
+          "cookie-signature": [],
+          "debug": [
+            "ms"
+          ],
+          "depd": [],
+          "encodeurl": [],
+          "escape-html": [],
+          "etag": [],
+          "finalhandler": [
+            "debug",
+            "encodeurl",
+            "escape-html",
+            "on-finished",
+            "parseurl",
+            "statuses"
+          ],
+          "fresh": [],
+          "http-errors": [
+            "depd",
+            "inherits",
+            "setprototypeof",
+            "statuses",
+            "toidentifier"
+          ],
+          "merge-descriptors": [],
+          "mime-types": [
+            "mime-db"
+          ],
+          "on-finished": [
+            "ee-first"
+          ],
+          "once": [
+            "wrappy"
+          ],
+          "parseurl": [],
+          "proxy-addr": [
+            "forwarded",
+            "ipaddr.js"
+          ],
+          "qs": [
+            "es-define-property",
+            "side-channel"
+          ],
+          "range-parser": [],
+          "router": [
+            "debug",
+            "depd",
+            "is-promise",
+            "parseurl",
+            "path-to-regexp"
+          ],
+          "send": [
+            "debug",
+            "encodeurl",
+            "escape-html",
+            "etag",
+            "fresh",
+            "http-errors",
+            "mime-types",
+            "ms",
+            "on-finished",
+            "range-parser",
+            "statuses"
+          ],
+          "serve-static": [
+            "encodeurl",
+            "escape-html",
+            "parseurl",
+            "send"
+          ],
+          "statuses": [],
+          "type-is": [
+            "content-type",
+            "media-typer",
+            "mime-types"
+          ],
+          "vary": []
+        }
+      },
+      {
+        "id": "deps-11",
+        "source": "node_modules/express-rate-limit",
+        "data": {
+          "debug": [
+            "ms"
+          ],
+          "ip-address": []
+        }
+      },
+      {
+        "id": "deps-12",
+        "source": "node_modules/finalhandler",
+        "data": {
+          "debug": [
+            "ms"
+          ],
+          "encodeurl": [],
+          "escape-html": [],
+          "on-finished": [
+            "ee-first"
+          ],
+          "parseurl": [],
+          "statuses": []
+        }
+      },
+      {
+        "id": "deps-13",
+        "source": "node_modules/get-intrinsic",
+        "data": {
+          "call-bind-apply-helpers": [
+            "es-errors",
+            "function-bind"
+          ],
+          "es-define-property": [],
+          "es-errors": [],
+          "es-object-atoms": [
+            "es-errors"
+          ],
+          "function-bind": [],
+          "get-proto": [
+            "dunder-proto",
+            "es-object-atoms"
+          ],
+          "gopd": [],
+          "has-symbols": [],
+          "hasown": [
+            "function-bind"
+          ],
+          "math-intrinsics": []
+        }
+      },
+      {
+        "id": "deps-14",
+        "source": "node_modules/get-proto",
+        "data": {
+          "dunder-proto": [
+            "call-bind-apply-helpers",
+            "es-errors",
+            "gopd"
+          ],
+          "es-object-atoms": [
+            "es-errors"
+          ]
+        }
+      },
+      {
+        "id": "deps-15",
+        "source": "node_modules/http-errors",
+        "data": {
+          "depd": [],
+          "inherits": [],
+          "setprototypeof": [],
+          "statuses": [],
+          "toidentifier": []
+        }
+      },
+      {
+        "id": "deps-16",
+        "source": "node_modules/proxy-addr",
+        "data": {
+          "forwarded": [],
+          "ipaddr.js": []
+        }
+      },
+      {
+        "id": "deps-17",
+        "source": "node_modules/qs",
+        "data": {
+          "es-define-property": [],
+          "side-channel": [
+            "es-errors",
+            "object-inspect",
+            "side-channel-list",
+            "side-channel-map",
+            "side-channel-weakmap"
+          ]
+        }
+      },
+      {
+        "id": "deps-18",
+        "source": "node_modules/raw-body",
+        "data": {
+          "bytes": [],
+          "http-errors": [
+            "depd",
+            "inherits",
+            "setprototypeof",
+            "statuses",
+            "toidentifier"
+          ],
+          "iconv-lite": [
+            "safer-buffer"
+          ],
+          "unpipe": []
+        }
+      }
+    ]
+  },
+  {
+    "skill": "performance-and-cost-engineering",
+    "topic": "zip",
+    "instruction": "Published zip members [basename, original bytes, compressed bytes]. Exclude LICENSE. Return [uncompressed bytes, bytes saved by compression excluding container overhead, number of members whose compressed size is strictly less than half the original].",
+    "items": [
+      {
+        "id": "zip-01",
+        "source": "academic-writing.zip",
+        "data": [
+          [
+            "part-a-research-cognition-core.md",
+            35751,
+            14723
+          ],
+          [
+            "part-c2-claim-evidence-research-writing-s1-s3-th.md",
+            2371,
+            1422
+          ],
+          [
+            "part-c21-document-and-pdf-engineering-reference.md",
+            1240,
+            698
+          ],
+          [
+            "part-g-natural-writing.md",
+            3527,
+            1942
+          ],
+          [
+            "part-k-expert-field-council.md",
+            9324,
+            4092
+          ],
+          [
+            "SKILL.md",
+            3369,
+            1738
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-02",
+        "source": "accessibility-engineering.zip",
+        "data": [
+          [
+            "part-c27-accessibility-journey-review.md",
+            1044,
+            612
+          ],
+          [
+            "SKILL.md",
+            2016,
+            1076
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-03",
+        "source": "agent-evaluation-observability.zip",
+        "data": [
+          [
+            "part-c24-agent-evaluation-and-observability.md",
+            5985,
+            2718
+          ],
+          [
+            "SKILL.md",
+            2829,
+            1389
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-04",
+        "source": "ai-llm-engineering.zip",
+        "data": [
+          [
+            "part-c10-ai-and-llm-application-engineering.md",
+            5027,
+            2202
+          ],
+          [
+            "part-c24-agent-evaluation-and-observability.md",
+            5985,
+            2718
+          ],
+          [
+            "SKILL.md",
+            2667,
+            1330
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-05",
+        "source": "ai-video-production.zip",
+        "data": [
+          [
+            "part-m2-dreamina.md",
+            4264,
+            2238
+          ],
+          [
+            "SKILL.md",
+            2801,
+            1495
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-06",
+        "source": "android-compose.zip",
+        "data": [
+          [
+            "part-c4-android-kotlin-architecture.md",
+            3354,
+            1833
+          ],
+          [
+            "part-n-pre-delivery-error-handling.md",
+            7125,
+            3543
+          ],
+          [
+            "SKILL.md",
+            2847,
+            1545
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-07",
+        "source": "api-backend-architecture.zip",
+        "data": [
+          [
+            "part-c8-api-and-backend-architecture.md",
+            1552,
+            899
+          ],
+          [
+            "SKILL.md",
+            2149,
+            1110
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-08",
+        "source": "application-security.zip",
+        "data": [
+          [
+            "part-c16-networking-and-edge-reference.md",
+            1226,
+            714
+          ],
+          [
+            "part-c17-cross-skill-playbooks.md",
+            1926,
+            972
+          ],
+          [
+            "part-c20-privacy-compliance-and-licensing-referen.md",
+            811,
+            487
+          ],
+          [
+            "part-v-application-security.md",
+            6713,
+            2991
+          ],
+          [
+            "SKILL.md",
+            3199,
+            1586
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-09",
+        "source": "business-intelligence.zip",
+        "data": [
+          [
+            "part-c29-kpi-contracts-and-dashboard-reconciliati.md",
+            1012,
+            606
+          ],
+          [
+            "SKILL.md",
+            2093,
+            1084
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-10",
+        "source": "codebase-memory.zip",
+        "data": [
+          [
+            "part-h-token-economy.md",
+            15523,
+            6874
+          ],
+          [
+            "part-z2-worktree-memory.md",
+            3425,
+            1530
+          ],
+          [
+            "codebase_memory.py",
+            5368,
+            2007
+          ],
+          [
+            "SKILL.md",
+            2673,
+            1336
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-11",
+        "source": "database-and-storage.zip",
+        "data": [
+          [
+            "part-c19-data-pipeline-and-etl-reference.md",
+            2229,
+            1073
+          ],
+          [
+            "part-c7-database-and-storage-engineering.md",
+            2028,
+            1110
+          ],
+          [
+            "SKILL.md",
+            2243,
+            1163
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-12",
+        "source": "debugging-and-observability.zip",
+        "data": [
+          [
+            "part-c9-debugging-and-observability.md",
+            1982,
+            1075
+          ],
+          [
+            "SKILL.md",
+            2183,
+            1140
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-13",
+        "source": "deep-research-council.zip",
+        "data": [
+          [
+            "part-a-research-cognition-core.md",
+            35751,
+            14723
+          ],
+          [
+            "part-c17-cross-skill-playbooks.md",
+            1926,
+            972
+          ],
+          [
+            "part-d-model-engine-routing.md",
+            6698,
+            3224
+          ],
+          [
+            "part-e-delivery-gates.md",
+            2918,
+            1601
+          ],
+          [
+            "part-h-token-economy.md",
+            15523,
+            6874
+          ],
+          [
+            "part-i-templates-worked-example.md",
+            2438,
+            1294
+          ],
+          [
+            "part-j-frontier-lab-research-playbooks.md",
+            5407,
+            2674
+          ],
+          [
+            "part-k-expert-field-council.md",
+            9324,
+            4092
+          ],
+          [
+            "part-l-evaluating-research-quality.md",
+            19011,
+            7606
+          ],
+          [
+            "part-m1-microsoft-365-copilot-researcher-analyst.md",
+            1713,
+            941
+          ],
+          [
+            "part-m3-apple-siri-apple-intelligence-privacy-ti.md",
+            1615,
+            888
+          ],
+          [
+            "part-m4-jarvis-mode-proactive-ambient-assistant.md",
+            2828,
+            1520
+          ],
+          [
+            "part-m5-mode-router.md",
+            1746,
+            896
+          ],
+          [
+            "part-n-pre-delivery-error-handling.md",
+            7125,
+            3543
+          ],
+          [
+            "part-q-multi-ai-deep-research-federation.md",
+            12617,
+            5501
+          ],
+          [
+            "part-r3-host-adapters-how-to-run-the-engine-on-e.md",
+            1688,
+            846
+          ],
+          [
+            "part-r5-reconciling-evidence-that-could-change-a.md",
+            3192,
+            1519
+          ],
+          [
+            "part-r6-choose-a-formal-review-only-when-the-req.md",
+            2189,
+            1064
+          ],
+          [
+            "part-y-researching-cross-platform-product-migra.md",
+            17280,
+            6835
+          ],
+          [
+            "SKILL.md",
+            9029,
+            3991
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-14",
+        "source": "desktop-development.zip",
+        "data": [
+          [
+            "part-c26-desktop-window-and-process-boundaries.md",
+            1097,
+            641
+          ],
+          [
+            "SKILL.md",
+            2100,
+            1113
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-15",
+        "source": "document-intelligence.zip",
+        "data": [
+          [
+            "part-c28-ocr-and-field-reconciliation.md",
+            1032,
+            594
+          ],
+          [
+            "SKILL.md",
+            2015,
+            1059
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-16",
+        "source": "hermes-agent.zip",
+        "data": [
+          [
+            "part-z3-hermes-agent-operations.md",
+            1983,
+            980
+          ],
+          [
+            "SKILL.md",
+            2576,
+            1259
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-17",
+        "source": "incident-response-and-forensics.zip",
+        "data": [
+          [
+            "part-c13-incident-response-and-forensics.md",
+            1330,
+            733
+          ],
+          [
+            "part-c16-networking-and-edge-reference.md",
+            1226,
+            714
+          ],
+          [
+            "part-c17-cross-skill-playbooks.md",
+            1926,
+            972
+          ],
+          [
+            "SKILL.md",
+            2422,
+            1201
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      },
+      {
+        "id": "zip-18",
+        "source": "infrastructure-iac.zip",
+        "data": [
+          [
+            "part-c16-networking-and-edge-reference.md",
+            1226,
+            714
+          ],
+          [
+            "part-c17-cross-skill-playbooks.md",
+            1926,
+            972
+          ],
+          [
+            "part-h-token-economy.md",
+            15523,
+            6874
+          ],
+          [
+            "part-n-pre-delivery-error-handling.md",
+            7125,
+            3543
+          ],
+          [
+            "part-p-infrastructure.md",
+            7310,
+            3628
+          ],
+          [
+            "SKILL.md",
+            3483,
+            1727
+          ],
+          [
+            "LICENSE",
+            1088,
+            1088
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "skill": "token-efficiency",
+    "topic": "budget",
+    "instruction": "Skill markdown [basename, UTF-8 bytes]. Under an estimate of ceil(bytes/3) units PER FILE, return [units for SKILL.md, units for all files combined (sum rounded units), units for SKILL.md plus only the largest other file, or just SKILL.md if alone].",
+    "items": [
+      {
+        "id": "budget-01",
+        "source": "localization-engineering",
+        "data": [
+          [
+            "SKILL.md",
+            2043
+          ],
+          [
+            "part-c30-locale-catalogs-and-format-parity.md",
+            1071
+          ]
+        ]
+      },
+      {
+        "id": "budget-02",
+        "source": "mcp-server-development",
+        "data": [
+          [
+            "SKILL.md",
+            2460
+          ],
+          [
+            "part-c23-mcp-server-development-and-security.md",
+            6784
+          ]
+        ]
+      },
+      {
+        "id": "budget-03",
+        "source": "mcp-workspace",
+        "data": [
+          [
+            "SKILL.md",
+            3310
+          ],
+          [
+            "part-z1-workspace-tool-operations.md",
+            5431
+          ],
+          [
+            "part-z4-computer-and-phone-actions.md",
+            8447
+          ]
+        ]
+      },
+      {
+        "id": "budget-04",
+        "source": "natural-writing",
+        "data": [
+          [
+            "SKILL.md",
+            3427
+          ],
+          [
+            "part-g-natural-writing.md",
+            3481
+          ]
+        ]
+      },
+      {
+        "id": "budget-05",
+        "source": "performance-and-cost-engineering",
+        "data": [
+          [
+            "SKILL.md",
+            2200
+          ],
+          [
+            "part-c12-performance-and-cost-engineering.md",
+            2738
+          ],
+          [
+            "part-c16-networking-and-edge-reference.md",
+            1211
+          ],
+          [
+            "part-f7-web-performance.md",
+            1808
+          ]
+        ]
+      },
+      {
+        "id": "budget-06",
+        "source": "platform-migration",
+        "data": [
+          [
+            "SKILL.md",
+            5418
+          ],
+          [
+            "part-u5-screenshot-to-responsive-layout.md",
+            6577
+          ],
+          [
+            "part-y-researching-cross-platform-product-migra.md",
+            17193
+          ]
+        ]
+      },
+      {
+        "id": "budget-07",
+        "source": "product-discovery-and-specs",
+        "data": [
+          [
+            "SKILL.md",
+            2248
+          ],
+          [
+            "part-c15-product-discovery-and-specifications.md",
+            1070
+          ],
+          [
+            "part-c17-cross-skill-playbooks.md",
+            1915
+          ]
+        ]
+      },
+      {
+        "id": "budget-08",
+        "source": "project-scaffolding",
+        "data": [
+          [
+            "SKILL.md",
+            3734
+          ],
+          [
+            "part-c14-technical-documentation-and-adr.md",
+            1297
+          ],
+          [
+            "part-c18-refactoring-and-legacy-code-reference.md",
+            1426
+          ],
+          [
+            "part-c21-document-and-pdf-engineering-reference.md",
+            1228
+          ],
+          [
+            "part-c5-full-stack-60fps-motion-distributed-back.md",
+            2196
+          ],
+          [
+            "part-h-token-economy.md",
+            15391
+          ],
+          [
+            "part-n-pre-delivery-error-handling.md",
+            7023
+          ],
+          [
+            "part-o-project-scaffolding.md",
+            7622
+          ]
+        ]
+      },
+      {
+        "id": "budget-09",
+        "source": "release-engineering",
+        "data": [
+          [
+            "SKILL.md",
+            2114
+          ],
+          [
+            "part-c11-release-engineering.md",
+            1092
+          ],
+          [
+            "part-c17-cross-skill-playbooks.md",
+            1915
+          ]
+        ]
+      },
+      {
+        "id": "budget-10",
+        "source": "research-data-analysis",
+        "data": [
+          [
+            "SKILL.md",
+            2709
+          ],
+          [
+            "part-c19-data-pipeline-and-etl-reference.md",
+            2218
+          ],
+          [
+            "part-w-research-data-analysis-and-statistics.md",
+            4922
+          ]
+        ]
+      },
+      {
+        "id": "budget-11",
+        "source": "skill-development-and-evaluation",
+        "data": [
+          [
+            "SKILL.md",
+            2470
+          ],
+          [
+            "part-c22-skill-authoring-and-evaluation.md",
+            3023
+          ]
+        ]
+      },
+      {
+        "id": "budget-12",
+        "source": "skill-security-audit",
+        "data": [
+          [
+            "SKILL.md",
+            2795
+          ],
+          [
+            "part-c6-skill-security-auditor.md",
+            2668
+          ],
+          [
+            "part-n-pre-delivery-error-handling.md",
+            7023
+          ]
+        ]
+      },
+      {
+        "id": "budget-13",
+        "source": "software-testing",
+        "data": [
+          [
+            "SKILL.md",
+            3624
+          ],
+          [
+            "part-c18-refactoring-and-legacy-code-reference.md",
+            1426
+          ],
+          [
+            "part-c21-document-and-pdf-engineering-reference.md",
+            1228
+          ],
+          [
+            "part-x-software-testing-quality-engineering.md",
+            7578
+          ]
+        ]
+      },
+      {
+        "id": "budget-14",
+        "source": "technical-docs-and-adr",
+        "data": [
+          [
+            "SKILL.md",
+            2082
+          ],
+          [
+            "part-c14-technical-documentation-and-adr.md",
+            1297
+          ]
+        ]
+      },
+      {
+        "id": "budget-15",
+        "source": "token-efficiency",
+        "data": [
+          [
+            "SKILL.md",
+            5091
+          ],
+          [
+            "part-b-efficiency-deep-thinking-doctrine.md",
+            3778
+          ],
+          [
+            "part-c1-opencode-agent-runtime.md",
+            813
+          ],
+          [
+            "part-h-token-economy.md",
+            15391
+          ]
+        ]
+      },
+      {
+        "id": "budget-16",
+        "source": "ui-component-motion",
+        "data": [
+          [
+            "SKILL.md",
+            3196
+          ],
+          [
+            "part-f-web-design-deep-module.md",
+            41867
+          ],
+          [
+            "part-s-custom-components-and-interaction-motion.md",
+            105
+          ],
+          [
+            "part-u4-adaptive-layouts-and-translucent-surface.md",
+            7562
+          ]
+        ]
+      },
+      {
+        "id": "budget-17",
+        "source": "usage-limit-recovery",
+        "data": [
+          [
+            "SKILL.md",
+            3921
+          ],
+          [
+            "part-h-token-economy.md",
+            15391
+          ],
+          [
+            "part-t-usage-limit-recovery.md",
+            4331
+          ]
+        ]
+      },
+      {
+        "id": "budget-18",
+        "source": "web-ui-design",
+        "data": [
+          [
+            "SKILL.md",
+            4486
+          ],
+          [
+            "part-c3-anti-slop-design-filter.md",
+            123
+          ],
+          [
+            "part-c5-full-stack-60fps-motion-distributed-back.md",
+            172
+          ],
+          [
+            "part-f-web-design-deep-module.md",
+            41867
+          ],
+          [
+            "part-g-natural-writing.md",
+            3481
+          ],
+          [
+            "part-s-custom-components-and-interaction-motion.md",
+            105
+          ],
+          [
+            "part-u1-reading-rhythm-grids-and-theme-contrast.md",
+            5946
+          ],
+          [
+            "part-u2-visual-hierarchy-and-task-research.md",
+            4135
+          ],
+          [
+            "part-u3-dashboard-judgments-and-component-states.md",
+            4595
+          ],
+          [
+            "part-u4-adaptive-layouts-and-translucent-surface.md",
+            7562
+          ],
+          [
+            "part-u5-screenshot-to-responsive-layout.md",
+            6577
+          ],
+          [
+            "part-u6-art-direction-from-product-evidence.md",
+            3059
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "skill": "agent-evaluation-observability",
+    "topic": "pairs",
+    "instruction": "Matched adaptive route ranks [A,B]. Rank zero means absent from top 3. Return [A-only first-place hits, B-only first-place hits, cases where neither got the target into top 3].",
+    "items": [
+      {
+        "id": "pairs-01",
+        "source": "academic-writing",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "pairs-02",
+        "source": "accessibility-engineering",
+        "data": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "pairs-03",
+        "source": "agent-evaluation-observability",
+        "data": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "pairs-04",
+        "source": "ai-llm-engineering",
+        "data": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "pairs-05",
+        "source": "ai-video-production",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "pairs-06",
+        "source": "android-compose",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "pairs-07",
+        "source": "api-backend-architecture",
+        "data": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "pairs-08",
+        "source": "application-security",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "pairs-09",
+        "source": "business-intelligence",
+        "data": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "pairs-10",
+        "source": "codebase-memory",
+        "data": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "pairs-11",
+        "source": "database-and-storage",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "pairs-12",
+        "source": "debugging-and-observability",
+        "data": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "pairs-13",
+        "source": "deep-research-council",
+        "data": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "pairs-14",
+        "source": "desktop-development",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "pairs-15",
+        "source": "document-intelligence",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "pairs-16",
+        "source": "hermes-agent",
+        "data": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "pairs-17",
+        "source": "incident-response-and-forensics",
+        "data": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "pairs-18",
+        "source": "infrastructure-iac",
+        "data": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+]

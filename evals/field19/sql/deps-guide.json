@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT\n  COUNT(DISTINCT direct_name),\n  COUNT(DISTINCT CASE\n    WHEN child_name IS NOT NULL\n      AND child_name NOT IN (SELECT direct_name FROM edges)\n    THEN child_name\n  END),\n  COUNT(DISTINCT CASE\n    WHEN child_name IS NOT NULL\n      AND child_name IN (\n        SELECT child_name\n        FROM edges\n        WHERE child_name IS NOT NULL\n        GROUP BY child_name\n        HAVING COUNT(DISTINCT direct_name) >= 2\n      )\n    THEN child_name\n  END)\nFROM edges",
+  "usage": {
+    "input_tokens": 10954,
+    "output_tokens": 121,
+    "cached_input_tokens": 9984
+  },
+  "elapsed_ms": 6312,
+  "prompt_sha256": "36da6435a4357d88932190436ee9ebea534d828f695c3bd43d16841acb96671e",
+  "model": "gpt-6-luna"
+}

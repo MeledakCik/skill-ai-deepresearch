@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "answers": {
+    "pairs-01": [
+      2,
+      1,
+      2
+    ],
+    "pairs-02": [
+      0,
+      0,
+      7
+    ],
+    "pairs-03": [
+      1,
+      0,
+      1
+    ],
+    "pairs-04": [
+      0,
+      0,
+      7
+    ],
+    "pairs-05": [
+      1,
+      0,
+      0
+    ],
+    "pairs-06": [
+      0,
+      0,
+      4
+    ],
+    "pairs-07": [
+      0,
+      2,
+      5
+    ],
+    "pairs-08": [
+      0,
+      1,
+      1
+    ],
+    "pairs-09": [
+      1,
+      1,
+      3
+    ]
+  },
+  "usage": {
+    "input_tokens": 11433,
+    "output_tokens": 95,
+    "cached_input_tokens": 7296
+  },
+  "model": "gpt-6-luna",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "elapsed_ms": 6078,
+  "prompt_sha256": "2bdc433c33e5e29b7065824dd8be0b0d25a9399006fd3ee72e12d59c84923786",
+  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c"
+}

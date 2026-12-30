@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "answers": {
+    "budget-10": [
+      903,
+      3249,
+      2559
+    ],
+    "budget-11": [
+      824,
+      1832,
+      1832
+    ],
+    "budget-12": [
+      932,
+      4162,
+      2344
+    ],
+    "budget-13": [
+      1208,
+      4627,
+      1208
+    ],
+    "budget-14": [
+      694,
+      1127,
+      1127
+    ],
+    "budget-15": [
+      1697,
+      6404,
+      2979
+    ],
+    "budget-16": [
+      1066,
+      18090,
+      13886
+    ],
+    "budget-17": [
+      1307,
+      1307,
+      1307
+    ],
+    "budget-18": [
+      1496,
+      21147,
+      1496
+    ]
+  },
+  "usage": {
+    "input_tokens": 12005,
+    "output_tokens": 118,
+    "cached_input_tokens": 7296
+  },
+  "model": "gpt-6-luna",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "elapsed_ms": 6343,
+  "prompt_sha256": "455ab2d27b478d427e1d858b20e510d065b3b7d8a861104010125ef49f7e9ebe",
+  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c"
+}

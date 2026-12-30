@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "answers": {
+    "diff-01": [
+      257,
+      228,
+      0
+    ],
+    "diff-02": [
+      939,
+      824,
+      0
+    ],
+    "diff-03": [
+      795,
+      639,
+      0
+    ],
+    "diff-04": [
+      665,
+      573,
+      0
+    ],
+    "diff-05": [
+      860,
+      860,
+      0
+    ],
+    "diff-06": [
+      633,
+      633,
+      0
+    ],
+    "diff-07": [
+      696,
+      696,
+      0
+    ],
+    "diff-08": [
+      508,
+      508,
+      0
+    ],
+    "diff-09": [
+      240,
+      184,
+      0
+    ]
+  },
+  "usage": {
+    "input_tokens": 11171,
+    "output_tokens": 95,
+    "cached_input_tokens": 7296
+  },
+  "model": "gpt-6-luna",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "elapsed_ms": 6000,
+  "prompt_sha256": "47f286971a75d84401e8891f48b71f5946e8bf6d9a8dac7ef9794ee5f4ee664c",
+  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c"
+}
