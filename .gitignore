@@ -14,3 +14,6 @@ __pycache__/
 /retry-input/
 /retry-judge/
 /merged/
+/.council-sync/
+/.council-install/
+/.venv/

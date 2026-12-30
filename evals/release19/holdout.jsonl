@@ -1,0 +1,111 @@
+{"id":"W001","prompt":"Prepare a recurring executive report that explains discrepancies with the finance ledger."}
+{"id":"W002","prompt":"Test a checkout form across invalid, empty and maximum length inputs."}
+{"id":"W003","prompt":"Recover a partially written analysis after session quota exhaustion."}
+{"id":"W004","prompt":"Extract container IDs and dates from a shipping manifest scan."}
+{"id":"W005","prompt":"Prepare a starter template for a small service including its first CI check."}
+{"id":"W006","prompt":"Write an MCP prompt template and validate its argument schema."}
+{"id":"W007","prompt":"Reweight survey answers after discovering a district was undersampled."}
+{"id":"W008","prompt":"Inspect the permissions and outbound connections declared by a third-party skill package."}
+{"id":"W009","prompt":"Transcribe a grid spanning two pages and identify the source region for each cell."}
+{"id":"W010","prompt":"Polish the limitations section for peer review and tie it to the study design."}
+{"id":"W011","prompt":"Assemble a release manifest matching installer binaries to their source revision."}
+{"id":"W012","prompt":"Choose a retrieval strategy for an assistant that answers from product manuals."}
+{"id":"W013","prompt":"Make this rejection note more considerate while preserving the deadline."}
+{"id":"W014","prompt":"Resolve differences between a museum catalogue date and the curator's correction using primary material."}
+{"id":"W015","prompt":"Prevent an obsolete conversation summary from steering a language model assistant."}
+{"id":"W016","prompt":"Explain why Hermes Agent cannot discover a skill after changing its profile."}
+{"id":"W017","prompt":"Recall which branch recorded our repository's payment rounding rule."}
+{"id":"W018","prompt":"Check whether a restored replica includes every write before last night's checkpoint."}
+{"id":"W019","prompt":"Register file associations for a packaged Windows editor."}
+{"id":"W020","prompt":"Inspect a connected phone's current screen without changing its settings."}
+{"id":"W021","prompt":"Keep a Kotlin Compose media selection through Android activity recreation."}
+{"id":"W022","prompt":"Reconcile monthly active account counts between two operational dashboards."}
+{"id":"W023","prompt":"Create a toast animation that can be dismissed halfway through entry."}
+{"id":"W024","prompt":"Reduce repeated tool descriptions in a long AI prompt while keeping constraints."}
+{"id":"W025","prompt":"Estimate the number of video generation attempts affordable within a production budget."}
+{"id":"W026","prompt":"Design a resumable upload endpoint with idempotent chunk acknowledgements."}
+{"id":"W027","prompt":"Implement a keyboard-friendly color popover with animated enter and exit."}
+{"id":"W028","prompt":"Prevent old stock events from recreating an already deleted SKU."}
+{"id":"W029","prompt":"Document the chain of custody for an audit export after a suspected compromise."}
+{"id":"W030","prompt":"Localize notification parameters for plural forms in Polish."}
+{"id":"W031","prompt":"Resume a paused agent task without repeating the last acknowledged file operation."}
+{"id":"W032","prompt":"Shorten a speech for volunteers without changing the fundraising figures."}
+{"id":"W033","prompt":"Align the research question in chapter one with the methods chapter of a dissertation."}
+{"id":"W034","prompt":"Store a concise architecture note tied to the current Git revision for later sessions."}
+{"id":"W035","prompt":"Start a new package repository with linting and a functioning example library."}
+{"id":"W036","prompt":"Persist window position across displays in a Linux desktop client."}
+{"id":"W037","prompt":"Redesign a restaurant reservation page for both a laptop and a small phone."}
+{"id":"W038","prompt":"Propose a compatible webhook schema evolution for a partner integration."}
+{"id":"W039","prompt":"Audit a registration journey using only keyboard and assistive technology."}
+{"id":"W040","prompt":"Determine whether two extreme rainfall observations change the estimated trend."}
+{"id":"W041","prompt":"Review whether the scripts bundled with an AI plugin match their published inventory."}
+{"id":"W042","prompt":"Support two independent editor scenes on iPad using native state restoration."}
+{"id":"W043","prompt":"Check the provenance of a downloaded automation skill without installing it."}
+{"id":"W044","prompt":"Evaluate whether a proposed agent skill overlaps an existing workflow."}
+{"id":"W045","prompt":"Assess drift between our declared cloud network and its deployed subnets."}
+{"id":"W046","prompt":"Compare two CDN configurations by latency and spend per completed request."}
+{"id":"W047","prompt":"Find why background jobs stall only after a cold restart."}
+{"id":"W048","prompt":"Write an infrastructure recovery plan for loss of one availability zone."}
+{"id":"W049","prompt":"Do all three news articles on a bridge closure trace to the same city bulletin?"}
+{"id":"W050","prompt":"Restore a ViewModel after the system kills a paused Android application."}
+{"id":"W051","prompt":"Define the smallest experiment that would justify building a supplier portal."}
+{"id":"W052","prompt":"Create near-miss triggers for a reusable skill that edits invoices."}
+{"id":"W053","prompt":"Validate upgrade and downgrade behavior of a packaged editor update."}
+{"id":"W054","prompt":"Define daily net order volume consistently across retail regions."}
+{"id":"W055","prompt":"Find dated evidence supporting or refuting a claim about library opening hours."}
+{"id":"W056","prompt":"Design server-side access controls for private attachments in a team workspace."}
+{"id":"W057","prompt":"Reconstruct the sequence of a service incident from approved log snapshots."}
+{"id":"W058","prompt":"Select a composite database index for a tenant-scoped audit table."}
+{"id":"W059","prompt":"Implement nested navigation for the Android tablet layout using Jetpack Compose."}
+{"id":"W060","prompt":"Create a visual continuity checklist for a short product trailer."}
+{"id":"W061","prompt":"Identify the cause of CPU spikes in a queue worker from these profiles."}
+{"id":"W062","prompt":"Handle the macOS close-window behavior of an installed tray utility."}
+{"id":"W063","prompt":"Design a bounded planning loop with tool outputs treated as untrusted data."}
+{"id":"W064","prompt":"Keep VoiceOver selection correct after SwiftUI loads a new result."}
+{"id":"W065","prompt":"Estimate the uncertainty of lift in a randomized newsletter trial with returning readers."}
+{"id":"W066","prompt":"Format dates and amounts in a bilingual interface with right-to-left support."}
+{"id":"W067","prompt":"Verify that the authorized browser tab shows the saved booking after refresh."}
+{"id":"W068","prompt":"Implement typed pagination for a new MCP resource server."}
+{"id":"W069","prompt":"Plan a sequence of original animated shots introducing a weather app."}
+{"id":"W070","prompt":"Assess whether an agent benchmark rewards repeated failed attempts."}
+{"id":"W071","prompt":"Make a draggable timeline thumb snap to the nearest chapter with reduced motion support."}
+{"id":"W072","prompt":"Read handwritten quantities on delivery notes and flag ambiguous digits."}
+{"id":"W073","prompt":"Find which Hermes Agent profile provides our local document tools."}
+{"id":"W074","prompt":"Specify how a server exposing MCP tools should handle cancellation after commit."}
+{"id":"W075","prompt":"Write a regression for undo after a document autosave."}
+{"id":"W076","prompt":"Fix screen reader announcements for an invalid field on the payment page."}
+{"id":"W077","prompt":"Show pricing tiers and plan selection on one uncluttered web page."}
+{"id":"W078","prompt":"Specify measurable acceptance tests for the first version of a shared wishlist."}
+{"id":"W079","prompt":"Write a decision record explaining why the team deferred message queues."}
+{"id":"W080","prompt":"Set up a blank workspace with dependency locks and a tested sample command."}
+{"id":"W081","prompt":"Outline the theoretical framework for a graduate research proposal with verified references."}
+{"id":"W082","prompt":"Remove a stale project memory when its linked implementation was deleted."}
+{"id":"W083","prompt":"Turn the maintainer's notes into an onboarding guide for local development."}
+{"id":"W084","prompt":"Audit enabled toolsets in an isolated Hermes Agent installation."}
+{"id":"W085","prompt":"Stage an infrastructure change to replace a node pool without dropping workloads."}
+{"id":"W086","prompt":"Design a trace schema for measuring agent task cost and policy violations."}
+{"id":"W087","prompt":"Set API error semantics for clients that submit expired cursors."}
+{"id":"W088","prompt":"Read the selected row from the open desktop spreadsheet using the available controls."}
+{"id":"W089","prompt":"Can our existing Windows tool be moved to the Mac while preserving its file format and shortcuts?"}
+{"id":"W090","prompt":"Separate development and unseen prompts before tuning a reusable SKILL.md."}
+{"id":"W091","prompt":"Review text expansion and fallback language in translated settings."}
+{"id":"W092","prompt":"Reduce the memory footprint of our image preview service under a fixed workload."}
+{"id":"W093","prompt":"Measure network and rendering costs of loading a large product gallery."}
+{"id":"W094","prompt":"Verify that zooming to 200 percent leaves a keyboard user's current location visible."}
+{"id":"W095","prompt":"Document the handoff between on-call teams in an operational runbook."}
+{"id":"W096","prompt":"Map our warehouse handheld functions onto a touchscreen desktop kiosk before changing platforms."}
+{"id":"W097","prompt":"Coordinate containment and service recovery after a confirmed exposure of test credentials."}
+{"id":"W098","prompt":"Create a handoff before the weekly limit interrupts a long export."}
+{"id":"W099","prompt":"Plan the transition from a native museum guide to an offline web app with equivalent accessibility."}
+{"id":"W100","prompt":"Review permission boundaries between our service and a delegated identity."}
+{"id":"W101","prompt":"Reproduce a flaky integration assertion caused by out-of-order responses."}
+{"id":"W102","prompt":"Trace intermittent gateway timeouts through distributed spans."}
+{"id":"W103","prompt":"Check tenant authorization for cached invoices in our staging application."}
+{"id":"W104","prompt":"Compare agent tool failures across three versions of the same model deployment."}
+{"id":"W105","prompt":"Build a responsive reading layout for a bilingual community newspaper."}
+{"id":"W106","prompt":"Prepare a phased software release with a stop condition and a rollback checklist."}
+{"id":"W107","prompt":"Implement a SwiftUI widget that opens the selected note on iPhone."}
+{"id":"W108","prompt":"Derive a product requirements document from five customer interviews."}
+{"id":"W109","prompt":"Rewrite a technical paragraph for parents of new pupils."}
+{"id":"W110","prompt":"Estimate the token savings from replacing the conversation history with a structured summary."}
+{"id":"W111","prompt":"Choose the smallest context needed to verify an answer from policy excerpts."}

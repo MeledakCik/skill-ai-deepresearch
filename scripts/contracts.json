@@ -1,0 +1,502 @@
+{
+  "deep-research-council": {
+    "input": "question and disputed claim",
+    "output": "claim ledger with source locations",
+    "keywords": [
+      "research evidence",
+      "cek fakta",
+      "verifikasi klaim",
+      "riset",
+      "investigate claim",
+      "independent sources",
+      "fact check"
+    ],
+    "after": []
+  },
+  "platform-migration": {
+    "input": "existing app and target platform",
+    "output": "migration plan with parity tests",
+    "keywords": [
+      "migration",
+      "migrasi",
+      "port app",
+      "feature parity",
+      "alih platform"
+    ],
+    "after": []
+  },
+  "research-data-analysis": {
+    "input": "dataset and study design",
+    "output": "reproducible estimates and uncertainty",
+    "keywords": [
+      "uncertainty",
+      "confidence interval",
+      "sampling",
+      "analisis data",
+      "statistik",
+      "statistical",
+      "regression analysis"
+    ],
+    "after": [
+      "document-intelligence"
+    ]
+  },
+  "web-ui-design": {
+    "input": "page goal and breakpoints",
+    "output": "responsive page with visual checks",
+    "keywords": [
+      "product page",
+      "web design",
+      "landing page",
+      "page layout",
+      "halaman",
+      "checkout design",
+      "responsive"
+    ],
+    "after": []
+  },
+  "ui-component-motion": {
+    "input": "component states and interaction",
+    "output": "interactive component with transition checks",
+    "keywords": [
+      "animated",
+      "animasi",
+      "interaction",
+      "transition",
+      "motion",
+      "disclosure",
+      "komponen"
+    ],
+    "after": [
+      "web-ui-design"
+    ]
+  },
+  "natural-writing": {
+    "input": "draft and intended audience",
+    "output": "revised text with facts preserved",
+    "keywords": [
+      "natural prose",
+      "paraphrase",
+      "rewrite",
+      "sunting",
+      "rapikan tulisan",
+      "paragraph"
+    ],
+    "after": []
+  },
+  "academic-writing": {
+    "input": "research question and verified literature",
+    "output": "academic section with citation map",
+    "keywords": [
+      "literature review",
+      "thesis",
+      "skripsi",
+      "tesis",
+      "disertasi",
+      "journal paper"
+    ],
+    "after": [
+      "deep-research-council",
+      "research-data-analysis"
+    ]
+  },
+  "project-scaffolding": {
+    "input": "empty project and required stack",
+    "output": "working starter and reproducible setup",
+    "keywords": [
+      "bootstrap",
+      "scaffold",
+      "starter project",
+      "proyek baru",
+      "initialize repo"
+    ],
+    "after": []
+  },
+  "infrastructure-iac": {
+    "input": "cloud target and change constraints",
+    "output": "infrastructure plan and recovery check",
+    "keywords": [
+      "terraform",
+      "kubernetes",
+      "cloud deployment",
+      "infrastructure",
+      "infra",
+      "cluster",
+      "klaster"
+    ],
+    "after": []
+  },
+  "database-and-storage": {
+    "input": "schema and data lifecycle",
+    "output": "storage plan with integrity tests",
+    "keywords": [
+      "database",
+      "sql",
+      "backfill",
+      "basis data",
+      "storage",
+      "replication",
+      "cdc"
+    ],
+    "after": []
+  },
+  "api-backend-architecture": {
+    "input": "API clients and invariants",
+    "output": "versioned contract with failure semantics",
+    "keywords": [
+      "pagination",
+      "api contract",
+      "kontrak api",
+      "idempotency",
+      "rate limits",
+      "backend"
+    ],
+    "after": []
+  },
+  "debugging-and-observability": {
+    "input": "symptom and observations",
+    "output": "ranked root cause with reproducer",
+    "keywords": [
+      "debug",
+      "latensi",
+      "trace",
+      "root cause",
+      "diagnosis",
+      "error spike",
+      "investigasi"
+    ],
+    "after": []
+  },
+  "ai-llm-engineering": {
+    "input": "model task and available tools",
+    "output": "agent workflow and evaluation criteria",
+    "keywords": [
+      "llm",
+      "rag",
+      "retrieval",
+      "planner",
+      "asisten ai",
+      "model routing"
+    ],
+    "after": []
+  },
+  "release-engineering": {
+    "input": "artifact and release targets",
+    "output": "verified release and rollback instructions",
+    "keywords": [
+      "release",
+      "rilis",
+      "installer",
+      "checksum",
+      "versioning"
+    ],
+    "after": [
+      "infrastructure-iac",
+      "software-testing"
+    ]
+  },
+  "performance-and-cost-engineering": {
+    "input": "workload and cost data",
+    "output": "before and after performance profile",
+    "keywords": [
+      "bottleneck",
+      "ukur biaya",
+      "performance",
+      "benchmark cost",
+      "p95",
+      "kinerja",
+      "profiling"
+    ],
+    "after": [
+      "debugging-and-observability"
+    ]
+  },
+  "incident-response-and-forensics": {
+    "input": "incident scope and authorized logs",
+    "output": "preserved timeline and recovery record",
+    "keywords": [
+      "compromise",
+      "insiden",
+      "forensics",
+      "containment",
+      "incident"
+    ],
+    "after": []
+  },
+  "technical-docs-and-adr": {
+    "input": "decision context and audience",
+    "output": "versioned engineering document",
+    "keywords": [
+      "adr",
+      "runbook",
+      "document",
+      "documentation",
+      "dokumentasi",
+      "technical guide"
+    ],
+    "after": [
+      "incident-response-and-forensics",
+      "mcp-workspace",
+      "database-and-storage"
+    ]
+  },
+  "product-discovery-and-specs": {
+    "input": "user problem and constraints",
+    "output": "scoped requirements and acceptance criteria",
+    "keywords": [
+      "prd",
+      "product requirements",
+      "spesifikasi",
+      "acceptance criteria",
+      "product discovery"
+    ],
+    "after": []
+  },
+  "android-compose": {
+    "input": "Android behavior and state ownership",
+    "output": "Compose feature with lifecycle evidence",
+    "keywords": [
+      "android",
+      "compose",
+      "kotlin",
+      "viewmodel"
+    ],
+    "after": []
+  },
+  "skill-development-and-evaluation": {
+    "input": "skill purpose and examples",
+    "output": "trigger contract and behavioral regressions",
+    "keywords": [
+      "skill authoring",
+      "trigger",
+      "pemicu",
+      "skill evaluation",
+      "buat skill"
+    ],
+    "after": [
+      "skill-security-audit"
+    ]
+  },
+  "agent-evaluation-observability": {
+    "input": "agent traces and comparison conditions",
+    "output": "matched scorecard with failures",
+    "keywords": [
+      "agent traces",
+      "agent benchmark",
+      "benchmark it",
+      "benchmark agent",
+      "evaluate agent",
+      "evaluasi agen",
+      "model versions"
+    ],
+    "after": [
+      "ai-llm-engineering",
+      "mcp-server-development"
+    ]
+  },
+  "skill-security-audit": {
+    "input": "skill bundle and trusted origin",
+    "output": "permission and provenance audit",
+    "keywords": [
+      "audit skill",
+      "plugin audit",
+      "skill package",
+      "skill security",
+      "plugin security"
+    ],
+    "after": []
+  },
+  "application-security": {
+    "input": "application scope and trust boundaries",
+    "output": "defensive control checks and residual risks",
+    "keywords": [
+      "threat model",
+      "tenant isolation",
+      "application security",
+      "keamanan aplikasi",
+      "access control"
+    ],
+    "after": []
+  },
+  "software-testing": {
+    "input": "expected behavior and reproducible input",
+    "output": "regression tests with failure evidence",
+    "keywords": [
+      "unit test",
+      "software test",
+      "tulis tes",
+      "tes regresi",
+      "buat tes",
+      "integration test",
+      "flaky",
+      "regression test"
+    ],
+    "after": [
+      "application-security",
+      "api-backend-architecture",
+      "android-compose",
+      "ios-development",
+      "accessibility-engineering",
+      "localization-engineering",
+      "web-ui-design",
+      "ui-component-motion"
+    ]
+  },
+  "ai-video-production": {
+    "input": "approved assets and video brief",
+    "output": "shot plan with usage rights and budget",
+    "keywords": [
+      "video",
+      "storyboard",
+      "shot list",
+      "adegan"
+    ],
+    "after": []
+  },
+  "token-efficiency": {
+    "input": "context and token measurements",
+    "output": "shorter context with evidence checks",
+    "keywords": [
+      "token waste",
+      "token efficiency",
+      "hemat token",
+      "token budget",
+      "reduce tokens",
+      "prompt tokens"
+    ],
+    "after": []
+  },
+  "mcp-server-development": {
+    "input": "MCP capabilities and transport",
+    "output": "server contract with interoperability tests",
+    "keywords": [
+      "mcp server",
+      "server mcp",
+      "tool schemas",
+      "mcp transport",
+      "implement mcp"
+    ],
+    "after": []
+  },
+  "mcp-workspace": {
+    "input": "authorized target and intended effect",
+    "output": "observed state or confirmed receipt",
+    "keywords": [
+      "browser",
+      "phone",
+      "ponsel",
+      "active tab",
+      "gunakan mcp",
+      "operate",
+      "connected tool"
+    ],
+    "after": []
+  },
+  "codebase-memory": {
+    "input": "repository and revision",
+    "output": "project note with source references",
+    "keywords": [
+      "codebase memory",
+      "project memory",
+      "memori proyek",
+      "repository memory"
+    ],
+    "after": []
+  },
+  "hermes-agent": {
+    "input": "Hermes profile and environment",
+    "output": "validated configuration and tool inventory",
+    "keywords": [
+      "hermes",
+      "hermes agent"
+    ],
+    "after": []
+  },
+  "ios-development": {
+    "input": "Apple app behavior and state",
+    "output": "native feature with restoration checks",
+    "keywords": [
+      "swiftui",
+      "iphone",
+      "ipad",
+      "native ios"
+    ],
+    "after": []
+  },
+  "desktop-development": {
+    "input": "desktop OS and app lifecycle",
+    "output": "installed app behavior and conflict tests",
+    "keywords": [
+      "desktop",
+      "windows tray",
+      "macos app",
+      "electron"
+    ],
+    "after": []
+  },
+  "accessibility-engineering": {
+    "input": "journey and assistive technology",
+    "output": "barriers and verified fixes",
+    "keywords": [
+      "accessibility",
+      "aksesibilitas",
+      "screen reader",
+      "keyboard",
+      "pembaca layar"
+    ],
+    "after": []
+  },
+  "document-intelligence": {
+    "input": "source document and target fields",
+    "output": "extracted records with page references",
+    "keywords": [
+      "invoice",
+      "pdf",
+      "ekstrak",
+      "scan",
+      "ocr",
+      "extract table"
+    ],
+    "after": []
+  },
+  "business-intelligence": {
+    "input": "metric definition and data sources",
+    "output": "reconciled KPI report",
+    "keywords": [
+      "dashboard",
+      "kpi",
+      "ledger",
+      "laporan bisnis"
+    ],
+    "after": [
+      "document-intelligence",
+      "research-data-analysis"
+    ]
+  },
+  "localization-engineering": {
+    "input": "locale and message inventory",
+    "output": "localized UI and formatting checks",
+    "keywords": [
+      "locale",
+      "plural",
+      "localization",
+      "localize",
+      "lokalisasi",
+      "bidirectional"
+    ],
+    "after": []
+  },
+  "usage-limit-recovery": {
+    "input": "quota state and unfinished operations",
+    "output": "verified checkpoint and next safe step",
+    "keywords": [
+      "usage limit",
+      "quota",
+      "kuota",
+      "batas sesi",
+      "session limit",
+      "recover progress"
+    ],
+    "after": []
+  }
+}

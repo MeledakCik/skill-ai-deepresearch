@@ -1,5 +1,9 @@
 # Changelog
 
+## v19.0.0
+
+Added managed synchronization, automatic file backups and rollback for the generator and both installers. The installers require Python 3.12 and explicit approval for replacements. Existing personal skills and legacy directories are preserved. Added input and output contracts, multi-skill planning, independent evidence checks, a pinned test suite, a 111-task retrieval benchmark, redacted traces and release checks.
+
 ## v18.6.0
 
 Added quick and deep checks for all 37 skills, four reading depths, evidence invalidation, explicit stop decisions, dependency-aware read batches and cost priorities. The offline routing suite compares two local encoders on 370 scenarios, preserving disagreements and errors. Added 25 exercises and a separate evaluation sheet for complete task outcomes. Model answer quality and provider cost savings remain unmeasured.

@@ -36,11 +36,14 @@ jobs:
         uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
         with:
           python-version: "3.12"
-      - name: Install pinned MCP SDK test dependency
-        run: python -m pip install --disable-pip-version-check -r evals/agent-capabilities/adapters/mcp/requirements.txt
+      - name: Install pinned test dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-test.txt
       - name: Validate cases and run scorer/runner tests
         run: |
-          python scripts/sync.py
+          python -m pip check
+          python scripts/sync.py --check
+          python scripts/release.py
+          python evals/release19/benchmark.py
           git diff --exit-code
           python scripts/test_distribution.py
           python evals/mutation-lab/run.py
@@ -69,7 +72,7 @@ jobs:
           node-version: "24"
       - name: Install pinned SDKs
         run: |
-          python -m pip install --disable-pip-version-check -r evals/agent-capabilities/adapters/mcp/requirements.txt
+          python -m pip install --disable-pip-version-check -r requirements-test.txt
           npm ci --ignore-scripts --no-audit --no-fund --prefix evals/mcp-interop
       - name: Check local stdio and HTTP pairings
         run: |

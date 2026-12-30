@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **18.6.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **19.0.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 18.6.0 |
+| Versi | 19.0.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -22,6 +22,8 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 
 ## Fitur utama
 
+- **Instalasi aman** dengan pratinjau, persetujuan, backup otomatis dan pemulihan.
+- **Pemilihan beberapa skill** berdasarkan tujuan dan dependensi, lengkap dengan pemeriksaan bukti terpisah. Lihat [panduan v19](evals/release19/README.md) dan [hasil 111 tugas](evals/release19/report.json).
 - **Empat tingkat pemeriksaan** menyesuaikan kedalaman dengan risiko dan kompleksitas. Pelajari [25 latihan](training/agent-capabilities/precision-v18.6.md) dan [hasil dua model pemilihan skill](evals/precision/README.md).
 - **Cara mengecek hasil** di setiap skill menjelaskan tindakan, bukti yang harus dicari dan kapan tugas perlu diteruskan ke skill lain.
 - **Perencana lokal** membandingkan estimasi waktu, token dan biaya, serta menandai penyimpanan yang belum terkonfirmasi. Lihat [contoh penggunaan dan 20 latihan](training/agent-capabilities/foundation-v18.5.md).
@@ -138,19 +140,21 @@ Untuk ChatGPT, Gemini app, DeepSeek, atau API, gunakan adaptor instruksi di `ada
 
 ### Pasang koleksi untuk CLI
 
-Windows PowerShell:
+Siapkan Python 3.12 dan tinjau daftar perubahan di Windows PowerShell.
 
 ~~~powershell
-powershell -ExecutionPolicy Bypass -File scripts\install.ps1
+pwsh -File scripts/install.ps1 -DryRun
+pwsh -File scripts/install.ps1
 ~~~
 
-macOS, Linux, atau WSL:
+Di macOS, Linux atau WSL jalankan pratinjau sebelum pemasangan.
 
 ~~~bash
+bash scripts/install.sh --dry-run
 bash scripts/install.sh
 ~~~
 
-Installer menyalin seluruh koleksi ke folder skill global. Installer mengganti folder dengan ID sama dan menghapus instalasi monolit lama `deep-research-domain-council`; periksa perubahan lokal Anda sebelum menjalankannya.
+Berkas lama dicadangkan sebelum penggantian. Konflik memerlukan persetujuan. Skill pribadi dan direktori lama tetap dipertahankan. [Panduan pemulihan, instalasi dan batas atomisitas](evals/release19/README.md).
 
 ### Buat arsip platform
 
@@ -192,6 +196,8 @@ deep-research-domain-council-plugin/
 
 ~~~bash
 python scripts/test_distribution.py
+python scripts/release.py
+python evals/release19/benchmark.py
 python evals/precision/run.py
 python -m unittest evals.test_precision
 python evals/foundation/run.py
