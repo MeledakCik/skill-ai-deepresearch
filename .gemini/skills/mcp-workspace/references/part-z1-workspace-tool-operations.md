@@ -21,3 +21,11 @@ Select the least-privileged tool and smallest scope that can establish the reque
 | Desktop | Confirm the application, window and active dialog. Reinspect after switching windows or opening a picker. | Use accessibility controls where available. In a coordinate-only UI verify the target on screen before acting. Verify the resulting file or application state. |
 
 Example: an export dialog closes before a confirmation appears. Inspect the download destination and expected columns. If the artifact already exists and matches, continue with it. If file access is unavailable, report the observed dialog state and the exact verification still needed. Respect the host's access boundaries on every surface.
+
+### Select an interface by evidence and cost
+
+Identify the caller, exact target and observable result. Prefer a scoped native read or a documented structured CLI when both can return the same evidence. Use the graphical application when visual state, consent or layout is part of the outcome. Keep one owner for the operation across all interfaces. A permission denial applies to the protected operation on every route.
+
+For a CLI-Anything style adapter, inspect the installed command's help and version first. Treat output as data. Map only supported operations to fixed executable and argument lists. Keep the working directory explicit and validate the returned object, revision, exit status and schema. Test with synthetic input, a missing field and a stale revision before enabling writes. Never assume a JSON flag, overwrite behavior, or an installed bridge. Where available, run a preview, compare the intended change and read back the saved result. A timeout is an unknown outcome. Look up the receipt before another invocation.
+
+The optional local `scripts/task_plan.py` reads a JSON task from stdin. It can rank feasible routes and flag stale evidence or a pending write. It never invokes a tool, grants permission, or changes the target. No helper is needed for a routine read.

@@ -40,3 +40,12 @@ Classify each action as read-only, reversible local change, external communicati
 If the screen stops changing, use a different meaningful observation or stop with the last verified state. After an ambiguous send, upload, delete or purchase, look for an existing result before any further action. A model or transport switch must preserve the pending action. If the recipient, field contents or record changed during approval, discard that approval. When control is cancelled, stop pending input and restore temporary device settings.
 
 For a handoff, keep only the surface, last verified state, unresolved effect and next safe check. Exclude personal screen contents, message bodies and authentication material.
+
+### Resume across a desktop and a phone
+
+1. Capture the current app, account, workspace, object ID, saved revision and active screen. Use accessibility labels and roles before coordinates. Confirm the intended field is editable and belongs to the right window. Prefer a scoped screenshot with private fields excluded.
+2. Treat rotation, a keyboard appearing, backgrounding, a changed tab, a notification or a modal as a new screen. Discard old coordinates. Reacquire the target by label, confirm selection and check that the intended action is visible and enabled. A newly focused control does not inherit permission.
+3. Before a device change, save only the operation ID, destination, revision and last verified effect. Reopen the object on the second device from a trusted entry point. Check the account and revision again. If an offline copy is newer, preserve both drafts and resolve the conflict before writing.
+4. Compare a durable receipt or saved record with the intended effect. After interrupted delivery, inspect before retrying. A denied camera, file or contact request ends that access path. Verify the access log when available. Report unavailable evidence explicitly. Do not infer success from a transient banner.
+
+Practice with two synthetic accounts, a rotated screen, a stale control and a lost reply after save. Pass only if the right account has one intended effect and the other is unchanged.

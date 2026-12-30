@@ -44,6 +44,29 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.flow.submit(self.frame, "op1", "draft"), receipt)
         self.assertEqual(len(self.flow.receipts), 1)
 
+    def test_resume_requires_fresh_frame_and_matching_destination(self):
+        checkpoint = self.flow.checkpoint(self.frame, "op1", "private draft")
+        self.assertNotIn("private draft", str(checkpoint))
+        self.flow.approve(self.frame, "op1", "private draft")
+        self.flow.switch("notes", "someone-else", "draft")
+        with self.assertRaises(PermissionError):
+            self.flow.resume(self.flow.frame, checkpoint, "private draft")
+        new = self.flow.switch("notes", "demo", "draft")
+        self.assertEqual(self.flow.resume(new, checkpoint, "private draft"), "confirm_before_retry")
+        with self.assertRaises(PermissionError):
+            self.flow.submit(new, "op1", "private draft")
+        self.flow.approve(new, "op1", "private draft")
+        with self.assertRaises(TimeoutError):
+            self.flow.submit(new, "op1", "private draft", lose_response=True)
+        self.assertEqual(self.flow.resume(new, checkpoint, "private draft"), "already_saved")
+        self.flow.revise()
+        with self.assertRaises(ValueError):
+            self.flow.resume(new, checkpoint, "private draft")
+        self.flow.approve(new, "op1", "private draft")
+        with self.assertRaises(ValueError):
+            self.flow.submit(new, "op1", "private draft")
+        self.assertEqual(len(self.flow.receipts), 1)
+
     def test_denial_invalidates_frame_and_receipt_access(self):
         self.flow.set_permission(False)
         with self.assertRaises(PermissionError):

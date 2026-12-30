@@ -1,5 +1,9 @@
 # Changelog
 
+## v18.5.0
+
+Added action, verification and handoff guidance to every existing skill, with 20 practice exercises and an optional offline budget planner. Extended the synthetic CLI bridge with a read-only preview and receipt validation. Added cross-device recovery checks, 37 example records and 370 synthetic field checks. The earlier model evaluation remains historical.
+
 ## v18.4.0
 
 Added scenario-specific grading for 37 paired responses, blinded review packets, evidence validation, reviewer agreement and adjudication. Critical checks use authoritative state when available. The pilot regrades the synthetic v18.3 answers and preserves failed attempts. Independent human calibration remains open.

@@ -28,7 +28,7 @@ class BridgeTests(unittest.TestCase):
                     async with ClientSession(read, write) as client:
                         await client.initialize()
                         tools = await client.list_tools()
-                        self.assertEqual({t.name for t in tools.tools}, {"inspect_project", "update_project"})
+                        self.assertEqual({t.name for t in tools.tools}, {"inspect_project", "preview_project", "update_project"})
 
                         async def call(name, args, error=False):
                             result = await client.call_tool(name, args)
@@ -37,6 +37,10 @@ class BridgeTests(unittest.TestCase):
 
                         before = await call("inspect_project", {})
                         self.assertEqual(before["revision"], 0)
+                        preview = await call("preview_project", {"title": "reviewed", "revision": 0})
+                        self.assertEqual(preview, {"before": "draft", "after": "reviewed", "base_revision": 0})
+                        await call("preview_project", {"title": "stale", "revision": 1}, True)
+                        self.assertEqual(await call("inspect_project", {}), before)
                         await call("update_project", {"title": "bad", "revision": 0, "operation": "unapproved"}, True)
                         request = {"title": "reviewed", "revision": 0, "operation": "approved1"}
                         receipt = await call("update_project", request)
@@ -48,6 +52,16 @@ class BridgeTests(unittest.TestCase):
                         self.assertEqual(after["receipts"]["approved1"], receipt["receipt"])
             asyncio.run(exercise())
             self.assertEqual(json.loads(state.read_text(encoding="utf8"))["revision"], 1)
+
+    def test_corrupt_and_mismatched_receipts_are_rejected(self):
+        from server import valid_result
+        payload = dict(title="new", revision=1, operation="op1")
+        receipt = dict(title="new", revision=2, base_revision=1, operation="op1")
+        self.assertTrue(valid_result("update", payload, {"receipt": receipt}))
+        for change in [dict(operation="other"), dict(title="wrong"), dict(revision=3),
+                       dict(base_revision=True), dict(extra=1)]:
+            self.assertFalse(valid_result("update", payload, {"receipt": {**receipt, **change}}))
+        self.assertFalse(valid_result("inspect", None, dict(title="draft", revision=1, receipts={"op1": receipt})))
 
     def test_cli_rejects_malformed_input_without_write(self):
         with tempfile.TemporaryDirectory() as temp:

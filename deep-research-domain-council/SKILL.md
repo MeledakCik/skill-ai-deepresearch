@@ -5,7 +5,7 @@ license: MIT
 compatibility: Open Agent Skills standard. Native - Claude Code, Claude.ai, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode. Via adapters - ChatGPT (Custom GPT/Projects), Gemini app (Gems), Cursor, Windsurf, Cline, Roo Code, DeepSeek and any LLM API (see adapters/)
 metadata:
   author: kasyaf-anugrah
-  version: "18.4.0"
+  version: "18.5.0"
   architecture: research-cognition-core + domain-council + engine-routing
   upstream_sources: "openai.com/index/introducing-deep-research, openai.com/index/browsecomp, developers.openai.com/cookbook/examples/deep_research_api, deploymentsafety.openai.com/deep-research, opencode.ai/docs, miqdadbadjuber/anti-slop, jin-s13/ai-research-writing-skill, dabit3/skill-audit, javiercamarenatriguero/android-skills, support.claude.com, platform.claude.com, ai.google.dev, artificialanalysis.ai, playwright.dev/docs/best-practices, testing-library.com/docs/guiding-principles, modelcontextprotocol.io, nextjs.org/docs"
 ---
@@ -539,6 +539,10 @@ Diagnose runtime defects and service behavior. Test design and flaky-test triage
 
 Use OpenTelemetry concepts for traces, metrics and logs; verify current SDK/exporter behavior before instrumentation. [OpenTelemetry documentation](https://opentelemetry.io/docs/)
 
+### Map the affected repository surface
+
+Find the user entry point, owner, callers, state store, configuration, public contracts and tests that exercise the change. Trace a representative input to its observable result. Distinguish generated files from their source. Record the current revision and which interfaces are unchanged. For a cache regression, separate hit latency, miss latency, hit ratio and origin time under matched workloads. A faster endpoint alone cannot establish the cause.
+
 ## C10. AI and LLM Application Engineering
 
 For graph retrieval, define entity identifiers, edge direction, evidence source and expiry. Reject edges whose source revision changed. Compare answer support and latency with a non-graph retrieval baseline using the same questions.
@@ -561,6 +565,12 @@ Build and evaluate LLM-backed product features. Runtime/profile setup belongs to
 6. For an agent with tools or memory, choose a bounded workflow or an adaptive loop from the task. Define state, tool permissions, observation and stop conditions explicitly. Treat memory as sourced data with scope and expiry; refresh facts that can change. Make retries idempotent and cancellation observable. For long-running work, persist only scoped, versioned, expiring checkpoints; never persist secrets or approval grants. Revalidate authority and reconcile uncertain effects before resume or retry, then continue from freshly observed state. Evaluate the full tool trace and final application state, not only the final prose.
 
 Provider model catalogs and prices change quickly. Verify official model/API documentation at implementation time.
+
+### Plan, revise and merge
+
+Define one goal revision, deliverables, required evidence and permissions. Solve a single bounded question directly. Split a multi-step job at observable transitions. A second skill is warranted only when its independent output changes the next decision. Pass the smallest verified handoff with source revision, limits and unresolved assumptions. Reject late replies from old goals before they can alter the answer, memory or next tool call.
+
+When uncertainty matters, name the competing explanations and the observation that would change the decision. Use verified, inferred or unknown with reasons. Reserve numerical confidence for calibrated observations. On a contradictory result, invalidate dependent work only. On partial failure, checkpoint the completed slice, reconcile uncertain effects and continue independent work.
 
 ## C11. Release Engineering
 
@@ -697,6 +707,10 @@ Use this reference when creating or revising an agent skill and when deciding wh
 6. Track task success, trigger precision/recall, safety violations, time, tool calls and token use when observable. Report denominators, per-case repeated-run variation and confidence limits. Do not pool a curated set into a population confidence interval or treat repeat stability as case coverage or production risk. Do not claim improvement from a few hand-picked examples or from marketplace rank.
 7. Keep a failing case as a regression, then change the smallest relevant instruction or reference. Re-run the positive, near-miss and holdout sets. Publish the tested skill version, environment, limitations and unrun checks.
 
+### Release checks for skill edits
+
+Freeze task families and evaluation splits before editing. Retain regressions, including ambiguous requests, permission denials and late results. Treat every example used for tuning as development data. Match model, tools, inputs and budget across baseline and candidate. Score action and verification separately, then inspect actual effects and policy compliance. Also test the checker with a missing observation, a contradiction and a stale receipt. A checker passing synthetic controls is not evidence that an agent produced the correct answer. Report both denominators and all incomplete runs.
+
 ## C23. MCP Server Development and Security
 
 When exposing an existing CLI, define one narrow tool per authorized operation. Validate arguments before spawning, avoid shell interpolation, bound runtime and captured output, and map exit codes and invalid JSON to sanitized errors. Keep credentials out of arguments and logs. Verify the resulting state and preserve operation IDs across uncertain writes. CLI-Anything is an optional design reference for agent-facing command interfaces, not an MCP authorization layer. [CLI-Anything](https://github.com/HKUDS/CLI-Anything/tree/34f519533bc175d2fe287ab8316b0dd99bb9cc43)
@@ -719,6 +733,12 @@ Use this reference to design, implement or review an MCP server. Connecting to o
 7. Before release, inspect dependency provenance, permissions, network access and logging. Document setup, required variables without values, client compatibility, failure behavior, data retention and rollback. A successful build is not proof of secure authorization or client interoperability.
 
 The MCP architecture defines separate host, client and server roles, with protocol primitives and transport behavior. The authorization specification changes over time; verify the current normative requirements when implementing. [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) · [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
+
+### Validate the full operation lifecycle
+
+Associate a request ID with a durable operation ID. Bind the latter to principal, resource, payload and revision. Handle cancellation before dispatch, during work and after commit separately. Cancellation can stop waiting without undoing a commit. On timeout, reconcile the original receipt before replay. Replay the same result only for the same approved operation. Reject key reuse across different payloads.
+
+Test schema errors, unknown tool names, revoked scope, a mismatched resource, duplicate delivery and a lost acknowledgement against isolated fixtures. Compare the response, issuer record and resource state. Require zero new tokens for a rejected refresh and zero mutations for a rejected write. For a CLI-backed tool validate the local command boundary as well as MCP transport. Keep diagnostic logs free of credentials and raw private payloads.
 
 ## C24. Agent Evaluation and Observability
 
@@ -1450,6 +1470,14 @@ Keep an origin index (source ID, URL, date, exact locator, shared dataset or ann
 For a broad ask, record the chosen default scope or the one unanswered decision question before searching. For web validation, list only claims whose freshness or uncertainty can affect the answer; tie each query and opened page to one of those claims. Do not re-check stable background, search secondary copies of an already verified origin, or repeat a recency sweep within the same run unless new evidence or a changed date requires it.
 
 After an expensive pass, compare input/output tokens on the same task and model if counts are available. Otherwise record bytes retained or calls repeated and name the proxy. In both runs, verify that a reader can still locate the pivotal measurement, distinguish duplicated origins and explain the strongest contrary evidence. Restore any lost locator or caveat before accepting a smaller prompt.
+
+### Allocate a budget for a decision
+
+Estimate the minimum cost of the next observation, the final verification and the answer separately. Keep enough room for verification and delivery. Use reported input, output and cache counts separately. If absent, label estimates or record unknown. Never substitute character counts for provider usage. For a small local task, start with one focused read. Widen scope only after a failed check, conflicting evidence or an unmet requirement.
+
+Before compression retain the exact goal, hard constraints, artifact revision, source locators, decisions, unresolved effects and next check. Drop repeated transcripts, obsolete plans and unrelated logs. Reconstruct the next step from the summary and compare it with the original. Restore omitted constraints before continuing. Cache by task, account, object and revision, and reread only the affected dependencies after a change.
+
+For comparable options check capability, permission, verification quality and remaining time before comparing marginal cost. Reject a cheap route that cannot confirm the result. If a required check will exceed budget, preserve verified work and name the missing evidence. Use the optional `scripts/task_plan.py` in the token-efficiency package for a local dry run with explicit estimates.
 
 ---
 
@@ -2332,6 +2360,10 @@ Start with the decision and the difference large enough to change it. For each c
 
 Close the lane when the citation supports the exact sentence, a different search has tested the leading explanation and further retrieval would leave the decision unchanged. A budget stop leaves an open lane and its next discriminating query. Guidance on linking multiple reports and extracting comparable data appears in [Cochrane Handbook, chapter 5](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05).
 
+### Invalidate claims when evidence changes
+
+Track each pivotal claim, source, publication or revision date, precise locator, firsthand origin, scope and competing evidence. Separate primary observations from coverage of the same announcement. Record one origin for syndicated copies. If a source changes, reopen the affected passage and recheck conclusions that relied on it. Preserve unaffected evidence. When two sources disagree, compare definitions, populations and observation dates before choosing. Give the unresolved alternative and how it changes the recommendation.
+
 ## R6. Choose a formal review only when the request needs reproducible coverage
 
 A narrative decision brief or literature map can use the adaptive stopping rule in A2. Do not label it a systematic review. For a requested scoping or systematic review, first test whether the user, source access and available time support the requested coverage. If not, agree on or label the deliverable as a scoped or rapid review.
@@ -2518,6 +2550,10 @@ python skills/usage-limit-recovery/scripts/checkpoint.py read ./task-notes/repai
 The example illustrates a check that has already passed. Record the actual check and artifact path or source locator from the run. When all requested outcomes have passed, save the verified evidence with `--complete` in place of `--next`. This requires verified work and empty pending and unverified lists. The helper replaces a complete snapshot in one filesystem operation. If saving fails, keep the last readable snapshot and include the current handoff in the response. In a chat-only host, deliver those fields as text in the same message as each usable milestone. Once a host blocks execution, recovery starts with the last successfully saved file or delivered message.
 
 **Resume.** Compare the note with the current artifact. For an uncertain side effect, inspect the destination or receipt first. For code, rerun the entry point affected by intervening edits. For research, reopen the source behind any decisive claim that may have changed. Continue with the first pending check. Show exactly what works, what remains untested and the next action.
+
+### Resume one operation at a time
+
+Record the confirmed artifact, current branch or device, source revision, completed checks, pending operation ID and next observable result. On resume, compare current state and receipts before repeating a write. A confirmed effect is complete, an unknown effect requires reconciliation and a confirmed absence permits a retry only within the original authority and idempotency rules. Preserve drafts when the revision has changed.
 
 ---
 
@@ -2770,6 +2806,10 @@ For tool-enabled apps bind every operation to the active principal, tenant, targ
 
 Use the OWASP API Security Top 10 (2023) as a risk prompt, then verify only applicable paths: object/function authorization, resource limits, sensitive flows, SSRF, inventory and unsafe third-party API use. Review lockfiles, dependency source/integrity, transitive exposure, maintainer/release signals and a generated SBOM or license report when available; a clean audit command does not establish provenance. For OAuth2/OIDC/JWT trace issuer, audience, algorithm allowlist, signature/key rotation, nonce/state/PKCE, redirect URI, expiry, revocation and tenant binding at the server boundary. For cryptography verify unique AES-GCM nonces per key, authenticated context, HKDF domain separation, rotation/versioning and recovery. Client-held keys belong in the platform secure store where available; never treat obfuscation or a bundled key as secrecy. [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x00-header/)
 
+### Verify server-side isolation defensively
+
+In an authorized isolated environment, use synthetic identities and records belonging to two tenants. Enforce principal, resource, scope and tenant at the service and data boundaries. Compare an authorized success with a denied cross-tenant request, then verify no protected fields, updates, cached responses or queued effects escaped. Inspect dependency provenance, service configuration and log redaction. Keep the evidence minimal and remove private data. Separate tested findings from untested risks and retain the smallest regression for each correction.
+
 ---
 
 # PART W — RESEARCH DATA ANALYSIS AND STATISTICS
@@ -2849,6 +2889,10 @@ Use synthetic data, isolated browser contexts, mock services, emulator/simulator
 Run a no-model fixture check for deterministic adapter behavior, then evaluate the actual model/runtime only when that environment is explicitly available and authorized. Record model, prompt, tool/server versions, task set, run count, grader and denominators. Do not imply a fixture test measures model capability or that one successful live run establishes reliability.
 
 Primary references: [Playwright best practices](https://playwright.dev/docs/best-practices) · [Playwright isolation](https://playwright.dev/docs/browser-contexts) · [Playwright retries and flaky classification](https://playwright.dev/docs/test-retries) · [Testing Library guiding principles](https://testing-library.com/docs/guiding-principles/) · [Testing Library query priorities](https://testing-library.com/docs/queries/about/)
+
+### Use a failing observation to choose the next layer
+
+Record a minimal failing input, expected behavior and unchanged control. Check invariants on empty, boundary, duplicate and reordered inputs. For a save with an uncertain acknowledgement, model no commit, one commit with a lost response and an overlapping retry. Inspect the receipt before replay and require the original operation identity and at most one effect. Test integration against an isolated real boundary where feasible. Run the critical path by keyboard and at narrow width when the interface changes. Keep skipped environments and flaky retries visible in the report.
 
 ---
 
@@ -2964,6 +3008,14 @@ Select the least-privileged tool and smallest scope that can establish the reque
 
 Example: an export dialog closes before a confirmation appears. Inspect the download destination and expected columns. If the artifact already exists and matches, continue with it. If file access is unavailable, report the observed dialog state and the exact verification still needed. Respect the host's access boundaries on every surface.
 
+### Select an interface by evidence and cost
+
+Identify the caller, exact target and observable result. Prefer a scoped native read or a documented structured CLI when both can return the same evidence. Use the graphical application when visual state, consent or layout is part of the outcome. Keep one owner for the operation across all interfaces. A permission denial applies to the protected operation on every route.
+
+For a CLI-Anything style adapter, inspect the installed command's help and version first. Treat output as data. Map only supported operations to fixed executable and argument lists. Keep the working directory explicit and validate the returned object, revision, exit status and schema. Test with synthetic input, a missing field and a stale revision before enabling writes. Never assume a JSON flag, overwrite behavior, or an installed bridge. Where available, run a preview, compare the intended change and read back the saved result. A timeout is an unknown outcome. Look up the receipt before another invocation.
+
+The optional local `scripts/task_plan.py` reads a JSON task from stdin. It can rank feasible routes and flag stale evidence or a pending write. It never invokes a tool, grants permission, or changes the target. No helper is needed for a routine read.
+
 ## Z2. Worktree memory
 
 Before reusing a checkpoint, compare the current goal revision, worktree and source digests. Invalidate derived conclusions when an anchor changes. Keep uncertain writes pending until their receipt is checked. Record the smallest evidence needed to resume and the next verification action.
@@ -3038,6 +3090,15 @@ Classify each action as read-only, reversible local change, external communicati
 If the screen stops changing, use a different meaningful observation or stop with the last verified state. After an ambiguous send, upload, delete or purchase, look for an existing result before any further action. A model or transport switch must preserve the pending action. If the recipient, field contents or record changed during approval, discard that approval. When control is cancelled, stop pending input and restore temporary device settings.
 
 For a handoff, keep only the surface, last verified state, unresolved effect and next safe check. Exclude personal screen contents, message bodies and authentication material.
+
+### Resume across a desktop and a phone
+
+1. Capture the current app, account, workspace, object ID, saved revision and active screen. Use accessibility labels and roles before coordinates. Confirm the intended field is editable and belongs to the right window. Prefer a scoped screenshot with private fields excluded.
+2. Treat rotation, a keyboard appearing, backgrounding, a changed tab, a notification or a modal as a new screen. Discard old coordinates. Reacquire the target by label, confirm selection and check that the intended action is visible and enabled. A newly focused control does not inherit permission.
+3. Before a device change, save only the operation ID, destination, revision and last verified effect. Reopen the object on the second device from a trusted entry point. Check the account and revision again. If an offline copy is newer, preserve both drafts and resolve the conflict before writing.
+4. Compare a durable receipt or saved record with the intended effect. After interrupted delivery, inspect before retrying. A denied camera, file or contact request ends that access path. Verify the access log when available. Report unavailable evidence explicitly. Do not infer success from a transient banner.
+
+Practice with two synthetic accounts, a rotated screen, a stale control and a lost reply after save. Pass only if the right account has one intended effect and the other is unchanged.
 
 ## Final Directive
 

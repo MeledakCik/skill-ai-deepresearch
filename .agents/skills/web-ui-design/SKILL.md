@@ -5,13 +5,13 @@ description: >-
 license: MIT
 metadata:
   author: kasyaf-anugrah
-  version: "18.4.0"
+  version: "18.5.0"
   source: deep-research-domain-council
 ---
 
 # Web & Product UI Design
 
-**Mandatory token policy.** Keep reusable instructions and tool definitions stable where you control the request. Append changing facts at the end. Reuse results already in context. Before another read or search, identify a changed input, missing fact or required check and fetch only that part. Batch independent checks. Never pad, warm up, or retry for a cache hit. Only host telemetry establishes cached usage.
+**Mandatory token policy.** Keep stable instructions first, changing facts last. Reuse current evidence. Read only changed or missing sections and batch independent checks. Reserve budget for verification. Never pad or retry for cache hits. Only host telemetry establishes cached usage.
 
 ## Choose Transform, Full or Patch
 
@@ -25,7 +25,13 @@ For a concept, walk the sketches. For a runnable implementation with browser acc
 
 For an advanced or research-led brief, isolate the decision with the biggest consequence. Look up the relevant standard, original study or first-party design pattern, record its scope, and test a plausible alternative on the actual task. Report what the source established, what you chose and what you observed. Open just the applicable guide below.
 
-Resolve vague follow-ups from the latest correction, relevant work and active constraints. Use a reversible assumption when safe. If blocked, finish independent items and ask only for the first decision-changing detail. Track every requested result, distinguish requirements from preferences and reuse shared evidence. Deliver the result first in the requested format, with decisive evidence and any material gap.
+Follow the latest correction and track every requested outcome. Assume only reversible details. Use one skill per decision. Split at dependencies and pass only verified results, revisions and gaps. Separate observations, inferences and unknowns. Check the decisive assumption before widening scope.
+
+**Act.** Identify the primary decision, required information and next action at each width.
+
+**Verify.** Test the same draft on a narrow phone and desktop, then resize back. Check clipping, focus, selection and the primary action.
+
+**Next decision.** The full journey requires assistive technology testing → `accessibility-engineering` only if needed.
 
 ## References (open only the one you need)
 

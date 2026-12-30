@@ -14,6 +14,30 @@ server = MCPServer(name="synthetic-cli-bridge", version="1", log_level="ERROR")
 CLI = Path(__file__).with_name("fixture_cli.py").resolve()
 
 
+def valid_receipt(key, receipt):
+    return (isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9]{1,40}", key)
+            and isinstance(receipt, dict)
+            and set(receipt) == {"operation", "title", "revision", "base_revision"}
+            and receipt["operation"] == key
+            and isinstance(receipt["title"], str) and 0 < len(receipt["title"]) <= 120
+            and type(receipt["base_revision"]) is int and receipt["base_revision"] >= 0
+            and type(receipt["revision"]) is int and receipt["revision"] == receipt["base_revision"] + 1)
+
+
+def valid_result(action, payload, data):
+    if action == "inspect":
+        return (set(data) == {"revision", "title", "receipts"}
+                and type(data["revision"]) is int and data["revision"] >= 0
+                and isinstance(data["title"], str) and len(data["title"]) <= 120
+                and isinstance(data["receipts"], dict)
+                and all(valid_receipt(key, item) and item["revision"] <= data["revision"]
+                        for key, item in data["receipts"].items()))
+    return (action == "update" and set(data) == {"receipt"}
+            and valid_receipt(payload["operation"], data["receipt"])
+            and data["receipt"]["base_revision"] == payload["revision"]
+            and data["receipt"]["title"] == payload["title"])
+
+
 def invoke(action, payload=None):
     root = Path(os.environ["CLI_FIXTURE_ROOT"]).resolve(strict=True)
     try:
@@ -35,13 +59,26 @@ def invoke(action, payload=None):
     if result.returncode:
         code = data.get("error")
         allowed = {"invalid_input", "busy", "operation_conflict", "revision_conflict", "invalid_state"}
-        raise ToolError(code if code in allowed else "cli_failed")
+        raise ToolError(code if isinstance(code, str) and code in allowed else "cli_failed")
+    if not valid_result(action, payload, data):
+        raise ToolError("invalid_cli_output")
     return data
 
 
 @server.tool(name="inspect_project")
 def inspect_project() -> dict:
     return invoke("inspect")
+
+
+@server.tool(name="preview_project")
+def preview_project(title: str, revision: int) -> dict:
+    """Read a proposed change. No authorization is granted and no state is written."""
+    if not 0 < len(title) <= 120 or revision < 0:
+        raise ToolError("invalid_input")
+    current = invoke("inspect")
+    if current["revision"] != revision:
+        raise ToolError("revision_conflict")
+    return {"before": current["title"], "after": title, "base_revision": revision}
 
 
 @server.tool(name="update_project")

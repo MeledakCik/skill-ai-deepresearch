@@ -1,0 +1,273 @@
+{
+  "version": "18.5.0",
+  "baseline": "18.4.0",
+  "scope": "synthetic field checks only",
+  "controls": 370,
+  "skills": {
+    "academic-writing": {
+      "case": "CAT-25",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "accessibility-engineering": {
+      "case": "PAIR-03",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "agent-evaluation-observability": {
+      "case": "PAIR-18",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "ai-llm-engineering": {
+      "case": "PAIR-11",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "ai-video-production": {
+      "case": "CAT-26",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "android-compose": {
+      "case": "PAIR-21",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "api-backend-architecture": {
+      "case": "CAT-27",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "application-security": {
+      "case": "PAIR-13",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "business-intelligence": {
+      "case": "PAIR-05",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "codebase-memory": {
+      "case": "PAIR-12",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "database-and-storage": {
+      "case": "PAIR-07",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "debugging-and-observability": {
+      "case": "CAT-28",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "deep-research-council": {
+      "case": "PAIR-16",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "desktop-development": {
+      "case": "PAIR-02",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "document-intelligence": {
+      "case": "PAIR-04",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "hermes-agent": {
+      "case": "CAT-29",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "incident-response-and-forensics": {
+      "case": "PAIR-24",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "infrastructure-iac": {
+      "case": "PAIR-14",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "ios-development": {
+      "case": "PAIR-01",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "localization-engineering": {
+      "case": "PAIR-06",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "mcp-server-development": {
+      "case": "PAIR-09",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "mcp-workspace": {
+      "case": "PAIR-10",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "natural-writing": {
+      "case": "CAT-30",
+      "prior": "partial",
+      "gaps": [
+        "action",
+        "verification"
+      ],
+      "controls": 10
+    },
+    "performance-and-cost-engineering": {
+      "case": "CAT-31",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "platform-migration": {
+      "case": "PAIR-20",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "product-discovery-and-specs": {
+      "case": "CAT-32",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "project-scaffolding": {
+      "case": "CAT-33",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "release-engineering": {
+      "case": "PAIR-15",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "research-data-analysis": {
+      "case": "PAIR-17",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "skill-development-and-evaluation": {
+      "case": "PAIR-23",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "skill-security-audit": {
+      "case": "PAIR-22",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "software-testing": {
+      "case": "PAIR-08",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "technical-docs-and-adr": {
+      "case": "CAT-34",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "token-efficiency": {
+      "case": "PAIR-19",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    },
+    "ui-component-motion": {
+      "case": "CAT-35",
+      "prior": "partial",
+      "gaps": [
+        "verification"
+      ],
+      "controls": 10
+    },
+    "usage-limit-recovery": {
+      "case": "CAT-36",
+      "prior": "partial",
+      "gaps": [
+        "action"
+      ],
+      "controls": 10
+    },
+    "web-ui-design": {
+      "case": "CAT-37",
+      "prior": "pass",
+      "gaps": [],
+      "controls": 10
+    }
+  }
+}

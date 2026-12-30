@@ -20,3 +20,9 @@ Use this reference to design, implement or review an MCP server. Connecting to o
 7. Before release, inspect dependency provenance, permissions, network access and logging. Document setup, required variables without values, client compatibility, failure behavior, data retention and rollback. A successful build is not proof of secure authorization or client interoperability.
 
 The MCP architecture defines separate host, client and server roles, with protocol primitives and transport behavior. The authorization specification changes over time; verify the current normative requirements when implementing. [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) · [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
+
+### Validate the full operation lifecycle
+
+Associate a request ID with a durable operation ID. Bind the latter to principal, resource, payload and revision. Handle cancellation before dispatch, during work and after commit separately. Cancellation can stop waiting without undoing a commit. On timeout, reconcile the original receipt before replay. Replay the same result only for the same approved operation. Reject key reuse across different payloads.
+
+Test schema errors, unknown tool names, revoked scope, a mismatched resource, duplicate delivery and a lost acknowledgement against isolated fixtures. Compare the response, issuer record and resource state. Require zero new tokens for a rejected refresh and zero mutations for a rejected write. For a CLI-backed tool validate the local command boundary as well as MCP transport. Keep diagnostic logs free of credentials and raw private payloads.

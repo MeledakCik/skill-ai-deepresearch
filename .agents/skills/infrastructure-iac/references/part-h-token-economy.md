@@ -122,3 +122,11 @@ Keep an origin index (source ID, URL, date, exact locator, shared dataset or ann
 For a broad ask, record the chosen default scope or the one unanswered decision question before searching. For web validation, list only claims whose freshness or uncertainty can affect the answer; tie each query and opened page to one of those claims. Do not re-check stable background, search secondary copies of an already verified origin, or repeat a recency sweep within the same run unless new evidence or a changed date requires it.
 
 After an expensive pass, compare input/output tokens on the same task and model if counts are available. Otherwise record bytes retained or calls repeated and name the proxy. In both runs, verify that a reader can still locate the pivotal measurement, distinguish duplicated origins and explain the strongest contrary evidence. Restore any lost locator or caveat before accepting a smaller prompt.
+
+### Allocate a budget for a decision
+
+Estimate the minimum cost of the next observation, the final verification and the answer separately. Keep enough room for verification and delivery. Use reported input, output and cache counts separately. If absent, label estimates or record unknown. Never substitute character counts for provider usage. For a small local task, start with one focused read. Widen scope only after a failed check, conflicting evidence or an unmet requirement.
+
+Before compression retain the exact goal, hard constraints, artifact revision, source locators, decisions, unresolved effects and next check. Drop repeated transcripts, obsolete plans and unrelated logs. Reconstruct the next step from the summary and compare it with the original. Restore omitted constraints before continuing. Cache by task, account, object and revision, and reread only the affected dependencies after a change.
+
+For comparable options check capability, permission, verification quality and remaining time before comparing marginal cost. Reject a cheap route that cannot confirm the result. If a required check will exceed budget, preserve verified work and name the missing evidence. Use the optional `scripts/task_plan.py` in the token-efficiency package for a local dry run with explicit estimates.

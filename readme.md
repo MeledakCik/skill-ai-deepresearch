@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Versi rilis: **18.4.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **18.5.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 18.4.0 |
+| Versi | 18.5.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -22,6 +22,8 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 
 ## Fitur utama
 
+- **Cara mengecek hasil** di setiap skill menjelaskan tindakan, bukti yang harus dicari dan kapan tugas perlu diteruskan ke skill lain.
+- **Perencana lokal** membandingkan estimasi waktu, token dan biaya, serta menandai penyimpanan yang belum terkonfirmasi. Lihat [contoh penggunaan dan 20 latihan](training/agent-capabilities/foundation-v18.5.md).
 - **Skill fokus:** 37 panduan dengan pemicu positif dan batas cakupan yang jelas.
 - **Referensi on-demand:** detail mendalam dipisah dari instruksi inti agar hanya dimuat saat relevan.
 - **Dukungan lintas host:** direktori native dan adaptor instruksi; kemampuan tiap host dapat berbeda.
@@ -189,6 +191,8 @@ deep-research-domain-council-plugin/
 
 ~~~bash
 python scripts/test_distribution.py
+python evals/foundation/run.py
+python -m unittest evals.test_foundation evals.test_workflow_recovery
 python -m unittest discover -s evals/agent-capabilities -p "test_*.py"
 npm test --prefix evals/agent-capabilities/adapters/browser
 ~~~
@@ -197,6 +201,8 @@ Petunjuk Android terdapat di [README adapter Android](evals/agent-capabilities/a
 
 ## Training dan dokumentasi
 
+- [Latihan 20 aspek fondasi v18.5](training/agent-capabilities/foundation-v18.5.md) dengan sasaran, perubahan kondisi, serta kriteria lulus.
+- [Pemeriksaan fondasi](evals/foundation/README.md) dan [laporan per skill](evals/foundation/report.json).
 - [Penilaian semantik v18.4](evals/semantic-grading/README.md) mencakup rubrik 37 skenario, penilaian tanpa label kondisi, kalibrasi, dan verifikasi hasil.
 - [Latihan penilaian dan adjudikasi](training/agent-capabilities/semantic-grading-v18.4.md)
 - [Audit katalog v18.3](docs/catalog-audit-v18.3.0.md)
@@ -252,3 +258,8 @@ Panggilan dapat memakai kuota akun. Pemeriksaan kebijakan terbatas dan biaya tag
 Pilot 36 tugas menjalankan tindakan file melalui harness lokal. Ketiga kondisi lulus 36/36. Panduan selektif memakai 112.731 token dan skill lengkap 146.713 token. Tanpa skill tercatat 107.540 token. Pengukuran menggunakan batch dan tugas sintetis. Lihat [hasil](evals/tool-runtime/runs/v18.2.0-01/summary.json) serta [challenge](evals/tool-runtime/runs/v18.2.0-challenge-01/summary.json) untuk batas hasil.
 
 Matriks MCP HTTP dan stdio menguji empat pasangan Python dan TypeScript. [Hasil HTTP](evals/mcp-interop/results/v18.2.0-http.json) mencakup otorisasi token sintetis, pembatalan dari klien, dan tanda terima idempoten. Pengujian OAuth penuh tersedia sebagai lab terpisah.
+
+
+## Evaluasi v18.5
+
+Pada penilaian v18.4, 16 dari 37 jawaban dengan skill memenuhi seluruh kriteria. Dari 21 jawaban parsial, 12 kurang dalam verifikasi, delapan dalam tindakan dan satu dalam keduanya. Rilis ini menambahkan langkah khusus per skill dan memeriksa 37 contoh catatan bukti dengan 370 variasi termasuk kontrol. Angka tersebut mengukur perilaku pemeriksa terhadap data sintetis. Peningkatan kualitas jawaban memerlukan pengujian model baru pada tugas terpisah.

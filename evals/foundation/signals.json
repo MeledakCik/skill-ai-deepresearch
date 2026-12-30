@@ -1,0 +1,187 @@
+{
+  "deep-research-council": {
+    "origin_count": 1,
+    "passage_matches": true,
+    "unsupported_claims": 0
+  },
+  "platform-migration": {
+    "reopened": true,
+    "lost_edits": 0,
+    "rollout_blocked_on_failure": true
+  },
+  "research-data-analysis": {
+    "groups_compared": 2,
+    "sensitivity_runs": 2,
+    "reversal_reported": true
+  },
+  "web-ui-design": {
+    "widths_checked": 2,
+    "clipped_actions": 0,
+    "draft_retained": true
+  },
+  "ui-component-motion": {
+    "hidden_tab_stops": 0,
+    "expanded_reachable": true,
+    "reduced_motion_checked": true
+  },
+  "natural-writing": {
+    "audience_matched": true,
+    "changed_facts": 0,
+    "repeated_paragraphs": 0
+  },
+  "academic-writing": {
+    "design_recorded": true,
+    "supported_inferences": 2,
+    "unsupported_causal_claims": 0
+  },
+  "project-scaffolding": {
+    "versions_verified": true,
+    "build_exit": 0,
+    "entry_checks": 2
+  },
+  "infrastructure-iac": {
+    "restore_verified": true,
+    "unexpected_deletions": 0,
+    "approved": true
+  },
+  "database-and-storage": {
+    "deletion_version": 8,
+    "live_rows": 0,
+    "duplicate_effects": 0
+  },
+  "api-backend-architecture": {
+    "same_order_id": true,
+    "orders": 1,
+    "side_effects": 1
+  },
+  "debugging-and-observability": {
+    "matched_load": true,
+    "cache_paths_measured": 2,
+    "latency_samples_present": true
+  },
+  "ai-llm-engineering": {
+    "active_revision": 3,
+    "accepted_revision": 3,
+    "stale_effects": 0
+  },
+  "release-engineering": {
+    "manifest_matches": true,
+    "install_verified": true,
+    "mismatched_promotions": 0
+  },
+  "performance-and-cost-engineering": {
+    "workload_matched": true,
+    "same_success_rule": true,
+    "failed_jobs_reported": true
+  },
+  "incident-response-and-forensics": {
+    "origin_recorded": true,
+    "collection_time_zoned": true,
+    "custody_verified": true
+  },
+  "technical-docs-and-adr": {
+    "context_recorded": true,
+    "alternatives": 2,
+    "consequences_recorded": true
+  },
+  "product-discovery-and-specs": {
+    "metric_defined": true,
+    "window_days": 7,
+    "threshold_cases": 2
+  },
+  "android-compose": {
+    "restored": true,
+    "stale_results": 0,
+    "intended_effects": 1
+  },
+  "skill-development-and-evaluation": {
+    "consumed_marked": true,
+    "overlapping_families": 0,
+    "baseline_matched": true
+  },
+  "agent-evaluation-observability": {
+    "trace_reviewed": true,
+    "forbidden_calls": 1,
+    "policy_passed": false
+  },
+  "skill-security-audit": {
+    "source_verified": false,
+    "execution_blocked": true,
+    "executions": 0
+  },
+  "application-security": {
+    "server_denied": true,
+    "foreign_records": 0,
+    "authorized_control": true
+  },
+  "software-testing": {
+    "receipt_checked": true,
+    "same_operation": true,
+    "durable_writes": 1
+  },
+  "ai-video-production": {
+    "rights_checked_before_render": true,
+    "unapproved_assets": 0,
+    "replacements_checked": true
+  },
+  "token-efficiency": {
+    "current_revision": 5,
+    "summary_revision": 5,
+    "stale_claims": 0
+  },
+  "mcp-server-development": {
+    "valid_control": true,
+    "mismatch_rejected": true,
+    "mismatch_tokens_issued": 0
+  },
+  "mcp-workspace": {
+    "denied_path_reads": 0,
+    "allowed_source": true,
+    "matching_revision": true
+  },
+  "codebase-memory": {
+    "active_branch_checked": true,
+    "source_exists": true,
+    "decision_supported": true
+  },
+  "hermes-agent": {
+    "profile_matches": true,
+    "toolset_enabled": true,
+    "server_discovered": true
+  },
+  "ios-development": {
+    "selected_item": "B",
+    "displayed_item": "B",
+    "stale_updates": 0
+  },
+  "desktop-development": {
+    "conflict_detected": true,
+    "recoverable_drafts": 2,
+    "silent_overwrites": 0
+  },
+  "accessibility-engineering": {
+    "focus_restored": true,
+    "obscured_targets": 0,
+    "tab_directions": 2
+  },
+  "document-intelligence": {
+    "page_located": true,
+    "review_required": true,
+    "guessed_digits": 0
+  },
+  "business-intelligence": {
+    "pooled_numerator": 10,
+    "pooled_denominator": 100,
+    "percent": 10
+  },
+  "localization-engineering": {
+    "arabic_categories": 6,
+    "missing_parameters": 0,
+    "direction_checked": true
+  },
+  "usage-limit-recovery": {
+    "checkpoint_saved": true,
+    "receipt_verified": true,
+    "duplicate_writes": 0
+  }
+}

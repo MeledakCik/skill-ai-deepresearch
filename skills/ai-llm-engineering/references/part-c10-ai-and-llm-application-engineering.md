@@ -24,3 +24,9 @@ Build and evaluate LLM-backed product features. Runtime/profile setup belongs to
 6. For an agent with tools or memory, choose a bounded workflow or an adaptive loop from the task. Define state, tool permissions, observation and stop conditions explicitly. Treat memory as sourced data with scope and expiry; refresh facts that can change. Make retries idempotent and cancellation observable. For long-running work, persist only scoped, versioned, expiring checkpoints; never persist secrets or approval grants. Revalidate authority and reconcile uncertain effects before resume or retry, then continue from freshly observed state. Evaluate the full tool trace and final application state, not only the final prose.
 
 Provider model catalogs and prices change quickly. Verify official model/API documentation at implementation time.
+
+### Plan, revise and merge
+
+Define one goal revision, deliverables, required evidence and permissions. Solve a single bounded question directly. Split a multi-step job at observable transitions. A second skill is warranted only when its independent output changes the next decision. Pass the smallest verified handoff with source revision, limits and unresolved assumptions. Reject late replies from old goals before they can alter the answer, memory or next tool call.
+
+When uncertainty matters, name the competing explanations and the observation that would change the decision. Use verified, inferred or unknown with reasons. Reserve numerical confidence for calibrated observations. On a contradictory result, invalidate dependent work only. On partial failure, checkpoint the completed slice, reconcile uncertain effects and continue independent work.

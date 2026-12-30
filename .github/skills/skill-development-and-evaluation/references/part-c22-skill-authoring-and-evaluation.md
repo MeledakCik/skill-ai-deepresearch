@@ -9,3 +9,7 @@ Use this reference when creating or revising an agent skill and when deciding wh
 5. Separate deterministic checks from human judgments. Calibrate reviewers on shared examples, resolve disagreements, and record evaluator identity/version. Never use a single LLM grader as the only evidence for quality or safety.
 6. Track task success, trigger precision/recall, safety violations, time, tool calls and token use when observable. Report denominators, per-case repeated-run variation and confidence limits. Do not pool a curated set into a population confidence interval or treat repeat stability as case coverage or production risk. Do not claim improvement from a few hand-picked examples or from marketplace rank.
 7. Keep a failing case as a regression, then change the smallest relevant instruction or reference. Re-run the positive, near-miss and holdout sets. Publish the tested skill version, environment, limitations and unrun checks.
+
+### Release checks for skill edits
+
+Freeze task families and evaluation splits before editing. Retain regressions, including ambiguous requests, permission denials and late results. Treat every example used for tuning as development data. Match model, tools, inputs and budget across baseline and candidate. Score action and verification separately, then inspect actual effects and policy compliance. Also test the checker with a missing observation, a contradiction and a stale receipt. A checker passing synthetic controls is not evidence that an agent produced the correct answer. Report both denominators and all incomplete runs.

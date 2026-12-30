@@ -45,3 +45,7 @@ Use synthetic data, isolated browser contexts, mock services, emulator/simulator
 Run a no-model fixture check for deterministic adapter behavior, then evaluate the actual model/runtime only when that environment is explicitly available and authorized. Record model, prompt, tool/server versions, task set, run count, grader and denominators. Do not imply a fixture test measures model capability or that one successful live run establishes reliability.
 
 Primary references: [Playwright best practices](https://playwright.dev/docs/best-practices) · [Playwright isolation](https://playwright.dev/docs/browser-contexts) · [Playwright retries and flaky classification](https://playwright.dev/docs/test-retries) · [Testing Library guiding principles](https://testing-library.com/docs/guiding-principles/) · [Testing Library query priorities](https://testing-library.com/docs/queries/about/)
+
+### Use a failing observation to choose the next layer
+
+Record a minimal failing input, expected behavior and unchanged control. Check invariants on empty, boundary, duplicate and reordered inputs. For a save with an uncertain acknowledgement, model no commit, one commit with a lost response and an overlapping retry. Inspect the receipt before replay and require the original operation identity and at most one effect. Test integration against an isolated real boundary where feasible. Run the critical path by keyboard and at narrow width when the interface changes. Keep skipped environments and flaky retries visible in the report.

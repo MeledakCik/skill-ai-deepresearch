@@ -13,3 +13,7 @@ Diagnose runtime defects and service behavior. Test design and flaky-test triage
 5. A blameless postmortem records impact, duration, timeline, contributing conditions, detection, effective responses and owned actions with due dates and observable success criteria.
 
 Use OpenTelemetry concepts for traces, metrics and logs; verify current SDK/exporter behavior before instrumentation. [OpenTelemetry documentation](https://opentelemetry.io/docs/)
+
+### Map the affected repository surface
+
+Find the user entry point, owner, callers, state store, configuration, public contracts and tests that exercise the change. Trace a representative input to its observable result. Distinguish generated files from their source. Record the current revision and which interfaces are unchanged. For a cache regression, separate hit latency, miss latency, hit ratio and origin time under matched workloads. A faster endpoint alone cannot establish the cause.

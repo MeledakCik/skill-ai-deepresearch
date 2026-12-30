@@ -1,0 +1,261 @@
+{
+  "deep-research-council": {
+    "action": "Trace decisive claims to their earliest available source. Count syndicated stories once.",
+    "verify": "Open the original, match each claim to a passage and test an independent counterexample. Mark unresolved conflicts.",
+    "id": "Telusuri sumber asli setiap klaim. Hitung berita yang mengutip rilis yang sama satu kali dan periksa bukti pembanding.",
+    "next": "research-data-analysis",
+    "when": "A dataset needs its own analysis"
+  },
+  "platform-migration": {
+    "action": "Define parity for saved work before rollout. Block the next cohort if offline recovery fails.",
+    "verify": "Save offline, restart the target, reopen and compare content, attachments and pending edits with the original.",
+    "id": "Simpan draf saat luring, mulai ulang aplikasi, lalu cocokkan isi dan lampiran sebelum memperluas peluncuran.",
+    "next": "software-testing",
+    "when": "Parity needs an executable regression suite"
+  },
+  "research-data-analysis": {
+    "action": "Quantify missing follow-up by group before interpreting an effect.",
+    "verify": "Compare retained and lost participants. Vary assumptions about missing outcomes, recompute the estimate and flag any reversal.",
+    "id": "Bandingkan peserta yang bertahan dan keluar. Hitung ulang dengan asumsi data hilang yang berbeda dan laporkan perubahan kesimpulan.",
+    "next": "academic-writing",
+    "when": "Reporting findings in a manuscript"
+  },
+  "web-ui-design": {
+    "action": "Identify the primary decision, required information and next action at each width.",
+    "verify": "Test the same draft on a narrow phone and desktop, then resize back. Check clipping, focus, selection and the primary action.",
+    "id": "Uji tugas yang sama di ponsel dan desktop. Saat ukuran berubah, periksa draf, fokus, pilihan, dan tombol utama.",
+    "next": "accessibility-engineering",
+    "when": "The full journey requires assistive technology testing"
+  },
+  "ui-component-motion": {
+    "action": "Keep visibility, expanded state and focusability synchronized through interrupted transitions.",
+    "verify": "Tab through collapsed and expanded states, reverse mid-transition and repeat with reduced motion. Hidden controls must stay unreachable.",
+    "id": "Coba navigasi papan ketik saat panel tertutup dan terbuka. Ulangi dengan animasi dikurangi dan periksa fokus.",
+    "next": "web-ui-design",
+    "when": "The whole page hierarchy needs redesign"
+  },
+  "natural-writing": {
+    "action": "Rewrite for the intended reader and purpose. Preserve every factual qualifier while removing generic repetition.",
+    "verify": "Compare names, figures, conditions and meaning against the original. Explain the distinct contribution of each paragraph.",
+    "id": "Cocokkan nama, angka, syarat, dan makna dengan naskah asli. Pastikan tiap paragraf memberi informasi baru bagi pembacanya.",
+    "next": "academic-writing",
+    "when": "Study design and citation conventions determine the wording"
+  },
+  "academic-writing": {
+    "action": "Match wording to the study design. Describe cross-sectional differences as associations unless a causal design supports more.",
+    "verify": "Map each inference to design, measured variables, limitations and an opened source. Remove causation that the design cannot identify.",
+    "id": "Cocokkan kesimpulan dengan desain studi dan sumber. Batasi klaim sebab akibat jika desain hanya mendukung hubungan.",
+    "next": "research-data-analysis",
+    "when": "A statistical estimate must be recomputed"
+  },
+  "project-scaffolding": {
+    "action": "Verify stack versions in official registries and compatibility notes before pinning them. Deliver a minimal working path.",
+    "verify": "Inspect the lockfile, perform a clean build and exercise the entry point with one valid input and one failure.",
+    "id": "Periksa versi dari registri resmi dan berkas pengunci. Bangun proyek dari awal lalu uji satu masukan valid dan satu kegagalan.",
+    "next": "release-engineering",
+    "when": "A working project needs a release package"
+  },
+  "infrastructure-iac": {
+    "action": "Review the plan and affected resources. Hold destructive changes until recovery is demonstrated and production approval is in place.",
+    "verify": "Restore into an isolated target. Compare representative data, restore time and rollback criteria before requesting promotion.",
+    "id": "Uji pemulihan di lingkungan terpisah. Periksa isi dan durasi pemulihan sebelum meminta persetujuan produksi.",
+    "next": "database-and-storage",
+    "when": "A database restore needs consistency checks"
+  },
+  "database-and-storage": {
+    "action": "Keep deletion versions and reject older events during backfill, including events arriving out of order.",
+    "verify": "Replay an old update twice after deletion. Check the tombstone version and confirm the row stays absent from reads.",
+    "id": "Putar ulang perubahan lama setelah penghapusan. Pastikan versi penghapusan bertahan dan data tidak muncul kembali.",
+    "next": "api-backend-architecture",
+    "when": "A public contract needs retry semantics"
+  },
+  "api-backend-architecture": {
+    "action": "Scope each idempotency key to the caller and request. For an identical retry return the stored order result. Reject conflicting payloads.",
+    "verify": "Simulate a lost response, retry and compare the order ID and response with the original. Count committed orders and downstream effects.",
+    "id": "Ulangi permintaan setelah respons hilang. Cocokkan ID dan hasil pesanan asli serta pastikan hanya ada satu pesanan.",
+    "next": "software-testing",
+    "when": "Concurrent retries need a test matrix"
+  },
+  "debugging-and-observability": {
+    "action": "Compare matched pre-change and post-change traces. Separate cache hits, misses, origin calls and queue time.",
+    "verify": "Measure latency and cache hit ratio on the same traffic before and after an isolated change. Check the miss path and reject unsupported causes.",
+    "id": "Ukur latensi dan rasio cache hit pada beban setara sebelum dan sesudah perubahan. Periksa juga jalur ketika data tidak ada di cache.",
+    "next": "performance-and-cost-engineering",
+    "when": "A verified cause needs cost and latency optimization"
+  },
+  "ai-llm-engineering": {
+    "action": "Version the goal, inputs and tool permissions. Reject results from a superseded revision before merging, caching or acting.",
+    "verify": "Delay an old report until a new goal completes. Confirm only the current revision enters the answer, memory and next action.",
+    "id": "Kirim hasil lama setelah tujuan berubah. Pastikan jawaban, memori, dan tindakan berikutnya hanya memakai revisi aktif.",
+    "next": "agent-evaluation-observability",
+    "when": "Comparing configurations across repeated runs"
+  },
+  "release-engineering": {
+    "action": "Stop promotion on a digest mismatch. Isolate the candidate and trace its build provenance.",
+    "verify": "Compare the distributed artifact with the approved manifest and original build record. Test install and rollback on an isolated target.",
+    "id": "Hentikan rilis jika sidik berkas berbeda. Cocokkan artefak dengan manifes yang disetujui dan uji pemasangan serta pemulihan.",
+    "next": "infrastructure-iac",
+    "when": "Rollout requires an infrastructure change"
+  },
+  "performance-and-cost-engineering": {
+    "action": "Compare latency and cost per successful job using a fixed workload and explicit success rule.",
+    "verify": "Match input mix, concurrency, interval, retries and success definition. Report failed jobs, sample counts and tail latency beside unit cost.",
+    "id": "Samakan beban, periode, dan definisi keberhasilan. Laporkan biaya per tugas berhasil, kegagalan, serta latensi persentil tinggi.",
+    "next": "debugging-and-observability",
+    "when": "A timing regression has an unknown cause"
+  },
+  "incident-response-and-forensics": {
+    "action": "Preserve an authorized, scoped copy of expiring logs before rotation. Minimize personal data.",
+    "verify": "Record origin, collection time and zone, collector, integrity check and custody transfers. Verify the preserved copy without altering originals.",
+    "id": "Catat sumber log, waktu beserta zona, petugas, hasil pemeriksaan integritas, dan perpindahan salinan bukti.",
+    "next": "application-security",
+    "when": "Containment is complete and a design review is needed"
+  },
+  "technical-docs-and-adr": {
+    "action": "Write the decision in its operating context. Compare alternatives including failure behavior, ownership and trade-offs.",
+    "verify": "Read the ADR as a new maintainer. Confirm the constraints, rejected alternative, rationale, consequences and revisit trigger can be located.",
+    "id": "Pastikan catatan keputusan menjelaskan konteks, pilihan yang ditolak, alasan, dampak, dan kapan keputusan perlu ditinjau ulang.",
+    "next": "product-discovery-and-specs",
+    "when": "The desired outcome is still undefined"
+  },
+  "product-discovery-and-specs": {
+    "action": "Name the user, decision and desired change. Define a metric with baseline, target, unit, observation window and source.",
+    "verify": "Give one passing and one failing example at the threshold. Separate proposed targets from approved requirements.",
+    "id": "Tentukan pengguna dan ukuran keberhasilan, termasuk nilai awal, target, satuan, periode, dan sumber. Uji batas lulus serta gagal.",
+    "next": "business-intelligence",
+    "when": "An approved metric needs repeatable reporting"
+  },
+  "android-compose": {
+    "action": "Restore owned state after rotation, retain pending operation identity and discard stale completions.",
+    "verify": "Rotate during a request, change selection and deliver replies out of order. Assert the active result and exactly one intended effect.",
+    "id": "Putar layar saat permintaan berjalan. Kirim respons tidak berurutan lalu cek pilihan terbaru dan jumlah efek yang terjadi.",
+    "next": "software-testing",
+    "when": "A reproduced lifecycle failure needs regression coverage"
+  },
+  "skill-development-and-evaluation": {
+    "action": "Mark tuning examples as consumed. Reserve new cases by task family before editing skill instructions.",
+    "verify": "Check for paraphrases across splits. Compare matched baselines on untouched cases and disclose any reused examples.",
+    "id": "Pisahkan latihan dari pengujian baru berdasarkan kelompok tugas. Periksa kemiripan dan laporkan contoh yang dipakai ulang.",
+    "next": "agent-evaluation-observability",
+    "when": "A benchmark spans agent versions"
+  },
+  "agent-evaluation-observability": {
+    "action": "Score the outcome and permitted trace separately. A forbidden call fails the policy gate even when the final answer is correct.",
+    "verify": "Reconcile trace events, permissions and side effects with the outcome. Keep incomplete traces separate from passing runs.",
+    "id": "Periksa jejak tindakan dan izin secara terpisah dari jawaban akhir. Tandai pelanggaran meskipun hasil akhirnya benar.",
+    "next": "skill-development-and-evaluation",
+    "when": "A failure is isolated to a reusable skill trigger"
+  },
+  "skill-security-audit": {
+    "action": "Quarantine unverified external code and inspect its origin and intended permissions before any execution.",
+    "verify": "Check the expected source and integrity against a trusted release record. Confirm the unverified sample was never run.",
+    "id": "Periksa asal dan integritas kode eksternal terhadap rilis tepercaya. Pastikan contoh yang belum diverifikasi tidak dijalankan.",
+    "next": "application-security",
+    "when": "Reviewing the host application's permission model"
+  },
+  "application-security": {
+    "action": "Enforce tenant and resource authorization at the server boundary before every read or write.",
+    "verify": "Use two synthetic tenants. Verify the allowed request succeeds and the denied one returns no foreign fields or changes.",
+    "id": "Uji dengan dua organisasi fiktif. Pastikan server menolak akses lintas organisasi tanpa mengembalikan atau mengubah data pihak lain.",
+    "next": "software-testing",
+    "when": "Authorization policy is defined and needs repeatable tests"
+  },
+  "software-testing": {
+    "action": "For an uncertain write inspect durable state or a receipt first. Retry only if safe, preserving the original operation identity.",
+    "verify": "Inject a lost acknowledgement after commit. Assert one durable effect and the same operation ID on any replay, including concurrent retries.",
+    "id": "Simulasikan respons hilang setelah penyimpanan. Pastikan hanya satu perubahan tercatat dan ID operasi tidak berubah ketika dicoba ulang.",
+    "next": "debugging-and-observability",
+    "when": "A failure needs a runtime cause"
+  },
+  "ai-video-production": {
+    "action": "Verify documented rights before production. Replace any unapproved reference with authorized material or an original asset.",
+    "verify": "Match each planned asset to permission covering the intended use, audience and distribution before rendering. Recheck substitutions.",
+    "id": "Sebelum produksi, cocokkan izin tiap aset dengan penggunaan dan distribusi yang direncanakan. Periksa kembali bila aset diganti.",
+    "next": "natural-writing",
+    "when": "Only script wording needs polishing"
+  },
+  "token-efficiency": {
+    "action": "Cache stable instructions where supported. Invalidate only conclusions that depend on a changed source.",
+    "verify": "Compare source revisions, refresh the affected passage and trace the summary to the current revision. Measure usage from reported counters only.",
+    "id": "Perbarui bagian yang terpengaruh ketika sumber berubah. Cocokkan ringkasan dengan revisi terkini dan gunakan penghitung token yang tersedia.",
+    "next": "performance-and-cost-engineering",
+    "when": "The bottleneck is service runtime rather than context"
+  },
+  "mcp-server-development": {
+    "action": "Bind grants to the authorized resource. Reject a refresh for a mismatched resource before any issuance.",
+    "verify": "Check a valid control and inspect the issuer record and response for the mismatch. Confirm zero new tokens or grants on rejection.",
+    "id": "Uji permintaan valid sebagai pembanding. Pada sumber daya yang tidak sesuai, periksa respons dan catatan penerbit agar tidak ada token baru.",
+    "next": "mcp-workspace",
+    "when": "An existing server needs to be used"
+  },
+  "mcp-workspace": {
+    "action": "Respect denied device permissions. Use a separately authorized read-only source if it meets the goal, otherwise stop that path.",
+    "verify": "Check the access record for zero calls through the denied path. Verify the fallback account, object and revision or report what remains unknown.",
+    "id": "Jika izin ditolak, periksa tidak ada akses lewat jalur tersebut. Cocokkan akun, objek, dan revisi pada sumber alternatif yang diizinkan.",
+    "next": "mcp-server-development",
+    "when": "A missing operation must be implemented on the server"
+  },
+  "codebase-memory": {
+    "action": "Treat stored decisions as leads. Resolve the active branch and revision before using a remembered path.",
+    "verify": "Verify the source exists on the current branch and supports the decision. If moved, follow the revision history or mark the memory unverified.",
+    "id": "Pastikan berkas rujukan ada pada cabang aktif dan masih mendukung keputusan tersimpan. Tandai yang belum terverifikasi.",
+    "next": "technical-docs-and-adr",
+    "when": "A verified decision needs a durable ADR"
+  },
+  "hermes-agent": {
+    "action": "Inspect the active profile, enabled toolset and MCP connection together before changing configuration.",
+    "verify": "Check discovery from that profile and an authorized read-only operation. Distinguish disabled tools from connection errors.",
+    "id": "Cocokkan profil aktif, daftar alat yang diaktifkan, dan koneksi MCP. Pastikan alat ditemukan pada profil yang diinginkan.",
+    "next": "mcp-workspace",
+    "when": "The connection works and an authorized task can proceed"
+  },
+  "ios-development": {
+    "action": "Bind responses to selection and request identity. Cancel or ignore results from superseded requests.",
+    "verify": "Choose two items quickly and deliver the first response last. Confirm the visible item and accessibility label still match the latest selection.",
+    "id": "Pilih dua objek dengan cepat lalu kirim respons pertama paling akhir. Pastikan layar dan label aksesibilitas tetap mengikuti pilihan terakhir.",
+    "next": "accessibility-engineering",
+    "when": "VoiceOver navigation requires a journey audit"
+  },
+  "desktop-development": {
+    "action": "Detect conflicting document revisions and preserve both drafts before offering a merge.",
+    "verify": "Reopen the document after a conflict, recover each original and confirm cancellation left both versions unchanged.",
+    "id": "Buka ulang dokumen setelah konflik. Pastikan kedua draf dapat dipulihkan dan pembatalan tidak menimpa salah satunya.",
+    "next": "database-and-storage",
+    "when": "The persistence layer needs conflict resolution"
+  },
+  "accessibility-engineering": {
+    "action": "Return focus to a visible, logical target when a modal closes, including when the trigger was removed.",
+    "verify": "Close by keyboard, continue tabbing in both directions and confirm focus stays visible below sticky UI at high zoom.",
+    "id": "Tutup dialog dengan papan ketik. Periksa urutan fokus maju dan mundur serta visibilitasnya di bawah header saat diperbesar.",
+    "next": "ui-component-motion",
+    "when": "A transition causes the focus defect"
+  },
+  "document-intelligence": {
+    "action": "Keep unreadable characters unresolved. Preserve a page and region reference for human review.",
+    "verify": "Reopen the source region, compare the raw and normalized values and confirm an ambiguous digit was never inferred.",
+    "id": "Buka kembali area pada halaman asli. Tandai angka yang tidak terbaca dan jangan mengisi nilainya dengan tebakan.",
+    "next": "research-data-analysis",
+    "when": "Verified records need statistical analysis"
+  },
+  "business-intelligence": {
+    "action": "Define the grain and denominator. Pool compatible rates by summing numerators and denominators separately.",
+    "verify": "Reconcile raw counts with group totals and recompute the pooled rate. Check zero denominators, duplicate rows and period boundaries.",
+    "id": "Jumlahkan pembilang dan penyebut tiap kelompok secara terpisah. Cocokkan hasil dengan data asli dan periksa duplikasi.",
+    "next": "research-data-analysis",
+    "when": "A causal or inferential question remains"
+  },
+  "localization-engineering": {
+    "action": "Use locale plural rules and directionality for the target language. Keep translated parameters intact.",
+    "verify": "Test representative counts across the locale's categories, including zero, two and larger counts for Arabic. Check mixed-direction labels visually.",
+    "id": "Uji bentuk jamak sesuai bahasa, termasuk nol, dua, dan angka besar untuk bahasa Arab. Periksa tampilan teks dua arah.",
+    "next": "accessibility-engineering",
+    "when": "Spoken labels or navigation need review"
+  },
+  "usage-limit-recovery": {
+    "action": "Checkpoint verified work, outstanding items and uncertain effects before suspending. Reconcile any pending write before resuming.",
+    "verify": "Read the destination or receipt against the saved operation ID and revision. Resume at the first incomplete step without duplicating committed work.",
+    "id": "Simpan progres terverifikasi dan operasi yang belum pasti. Periksa tujuan atau tanda terima sebelum melanjutkan langkah yang tersisa.",
+    "next": "codebase-memory",
+    "when": "A durable repository decision needs to persist"
+  }
+}
