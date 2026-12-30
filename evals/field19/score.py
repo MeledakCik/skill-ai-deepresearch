@@ -43,7 +43,7 @@ def require(ok):
         raise ValueError("Invalid field benchmark evidence")
 
 
-def evaluate(folder, retries=None):
+def evaluate(folder, retries=None, *, build_prompt=run.prompt):
     modes = {"base": {}, "guide": {}}
     totals = {}
     paths = set()
@@ -62,7 +62,7 @@ def evaluate(folder, retries=None):
             data = retry
             retried = 1
         require(data["model"] == folder.name and data["cases_sha256"] == run.LOCK and
-                data["prompt_sha256"] == run.digest(run.prompt(g, sample, guide)))
+                data["prompt_sha256"] == run.digest(build_prompt(g, sample, guide)))
         versions.add(data["cli"])
         items, status = data["answers"], data["status"]
         require(status in ("ok", "policy", "invalid", "incomplete"))

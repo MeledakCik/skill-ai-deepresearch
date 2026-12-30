@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **19.0.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **19.1.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 19.0.0 |
+| Versi | 19.1.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -24,7 +24,8 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 
 - **Instalasi aman** dengan pratinjau, persetujuan, backup otomatis dan pemulihan.
 - **Pemilihan beberapa skill** berdasarkan tujuan dan dependensi, lengkap dengan pemeriksaan bukti terpisah. Lihat [panduan v19](evals/release19/README.md) dan [hasil 111 tugas](evals/release19/report.json).
-- **Pengujian pada data proyek** mencakup [108 kasus perhitungan](evals/field19/README.md) dan [cakupan sembilan platform](evals/field19/platforms.json). Bandingkan hitungan tanpa alat dengan kueri SQLite yang dijalankan dan diperiksa ulang.
+- **Pemilihan alat** menyesuaikan kemampuan, izin, cakupan dan anggaran yang diberikan aplikasi. Untuk mencoba verifikasi angka di PowerShell, jalankan `Get-Content evals/focus19/example.json -Raw | python scripts/number_check.py --auto`. Hasil yang sesuai adalah `matched` dengan perubahan 40,54 poin persentase.
+- **Pengujian pada data proyek** mencakup [108 kasus hitung dengan dua model dan 407 pemeriksaan otomatis](evals/focus19/README.md). Bandingkan hitungan langsung dengan kueri SQLite. [Catatan sembilan aplikasi](evals/field19/platforms.json) berasal dari v19.0.0.
 - **Empat tingkat pemeriksaan** menyesuaikan kedalaman dengan risiko dan kompleksitas. Pelajari [25 latihan](training/agent-capabilities/precision-v18.6.md) dan [hasil dua model pemilihan skill](evals/precision/README.md).
 - **Cara mengecek hasil** di setiap skill menjelaskan tindakan, bukti yang harus dicari dan kapan tugas perlu diteruskan ke skill lain.
 - **Perencana lokal** membandingkan estimasi waktu, token dan biaya, serta menandai penyimpanan yang belum terkonfirmasi. Lihat [contoh penggunaan dan 20 latihan](training/agent-capabilities/foundation-v18.5.md).

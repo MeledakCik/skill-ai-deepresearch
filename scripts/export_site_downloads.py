@@ -16,7 +16,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as tmp:
         for name in sync.SKILLS:
-            sync.write_zip(Path(tmp) / (name + ".zip"), ["skills/" + name], ["skills/" + name + "/SKILL.md"], name)
+            sync.write_zip(Path(tmp) / (name + ".zip"), ["skills/" + name, *sync.HELPERS], ["skills/" + name + "/SKILL.md"], name)
         for target in sync.PLATFORM_ARCHIVES:
             sync.make_platform_zip(target, Path(tmp))
             (Path(tmp) / (sync.ROOT.name + "-" + target + ".zip")).rename(Path(tmp) / ("platform-" + target + ".zip"))

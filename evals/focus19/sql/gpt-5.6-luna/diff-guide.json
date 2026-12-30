@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT\n  COALESCE(SUM(COALESCE(additions, 0) + COALESCE(deletions, 0)), 0),\n  COALESCE(SUM(COALESCE(additions, 0) - COALESCE(deletions, 0)), 0),\n  COALESCE(SUM(CASE WHEN COALESCE(deletions, 0) > COALESCE(additions, 0) THEN 1 ELSE 0 END), 0)\nFROM changes",
+  "usage": {
+    "input_tokens": 10611,
+    "output_tokens": 258,
+    "cached_input_tokens": 7040
+  },
+  "elapsed_ms": 8968,
+  "prompt_sha256": "02329396c17024c776a41e3cc61e26819ce963a339f8a1b29892839426a79243",
+  "model": "gpt-5.6-luna"
+}

@@ -3,6 +3,11 @@ import argparse
 import json
 import sys
 
+if __package__:
+    from . import tool_policy
+else:
+    import tool_policy
+
 
 EXAMPLE = {
     "task": "Compare the current report",
@@ -56,7 +61,7 @@ def labels(values):
     return {label(value) for value in values}
 
 
-def plan(task):
+def plan(task, skills=()):
     scope, revision = label(task["scope"]), label(task["revision"])
     effect = task["effect"]
     if effect not in ("read", "write"):
@@ -88,6 +93,19 @@ def plan(task):
     if capacity < 0:
         return dict(result, next="checkpoint", reason="verification reserve unavailable")
 
+    if not skills and "skill" in task:
+        skills = [task["skill"]]
+    typed_numeric = (any("capability" in row for row in task.get("routes", []))
+                     and tool_policy.NUMERIC.search(result["task"]))
+    if skills or task.get("calculation") is not None or typed_numeric:
+        task, kind = tool_policy.restrict(task, skills)
+        if task.get("ambiguous"):
+            return dict(result, next="clarify")
+        result["requirement"] = kind
+        if kind in tool_policy.COMPUTE:
+            # A cached narrative cannot stand in for independently checked inputs.
+            task = dict(task, observations=[])
+
     # Keep only current verified observations. Invalidate changed dependencies before reuse.
     changed = labels(task.get("changed", []))
     sources = set()
@@ -105,7 +123,11 @@ def plan(task):
     # Failed routes may be revisited only after a new observation and a new plan.
     failed = labels(task.get("failed", []))
     feasible = []
+    seen = set()
     for route in task["routes"]:
+        if label(route["name"]) in seen:
+            raise ValueError("Duplicate route")
+        seen.add(route["name"])
         if (route.get("allowed") is not True or route.get("verifiable") is not True
                 or route["effect"] != effect or label(route["name"]) in failed
                 or route.get("scope", scope) != scope or route.get("revision", revision) != revision):
@@ -117,6 +139,12 @@ def plan(task):
         return dict(result, next="checkpoint", reason="no permitted verifiable route fits")
     priority = {"cost": 0, "tokens": 1, "time": 2}[task.get("priority", "cost")]
     cost, tokens, delay, route = min(feasible, key=lambda row: (row[priority], row))
+    chosen = next(r for r in task["routes"] if r["name"] == route)
+    if "requirement" in result and "capability" in chosen:
+        result["capability"] = chosen["capability"]
+        if (len(skills) == 1 and result["requirement"] in tool_policy.COMPUTE and
+                result["depth"] in ("quick", "standard") and task.get("conflict", False) is False):
+            result["instructions"] = tool_policy.focus(skills[0], result["requirement"], result["capability"])
     step = "switch_route" if failed else "confirm_current_state"
     if task.get("conflict", False) is not False:
         step = "resolve_conflict"

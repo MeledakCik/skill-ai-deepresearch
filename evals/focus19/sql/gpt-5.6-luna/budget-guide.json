@@ -1,0 +1,11 @@
+{
+  "sql": "WITH file_units AS (\n  SELECT basename,\n         CASE\n           WHEN bytes IS NULL OR bytes <= 0 THEN 0\n           ELSE (bytes + 2) / 3\n         END AS units\n  FROM docs\n)\nSELECT\n  COALESCE(MAX(CASE WHEN basename = 'SKILL.md' THEN units END), 0),\n  COALESCE(SUM(units), 0),\n  COALESCE(MAX(CASE WHEN basename = 'SKILL.md' THEN units END), 0)\n    + COALESCE(MAX(CASE WHEN basename <> 'SKILL.md' THEN units END), 0)\nFROM file_units",
+  "usage": {
+    "input_tokens": 10625,
+    "output_tokens": 606,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_ms": 15047,
+  "prompt_sha256": "5a068f9957b2b8ebad7f2b2b590c26f4e0bc5909434bb07c905000ca3372ee42",
+  "model": "gpt-5.6-luna"
+}

@@ -1,33 +1,19 @@
 """Offline acceptance gate. Trust the independently supplied review digest, never model self-ratings."""
 import argparse
-from decimal import Decimal, InvalidOperation
+from decimal import DecimalException
 import hashlib
 import json
 from pathlib import Path
-import re
 import sys
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 if __package__:
-    from . import managed
+    from . import managed, tool_policy
+    from .number_check import compute, number, unique
 else:
-    import managed
-
-
-def unique(pairs):
-    obj = {}
-    for k, v in pairs:
-        if k in obj:
-            raise ValueError("duplicate field")
-        obj[k] = v
-    return obj
-
-
-def number(v):
-    if type(v) not in (str, int) or not re.fullmatch(r"-?\d{1,14}(?:\.\d{1,6})?", str(v)):
-        raise ValueError("Use decimal strings with at most six places")
-    return Decimal(v)
+    import managed, tool_policy
+    from number_check import compute, number, unique
 
 
 def task_digest(task):
@@ -93,9 +79,7 @@ def validate(item, fact, root):
         amount = number(item["value"])
         if item["metric"] != fact["metric"] or item["unit"] != fact["unit"]:
             return False
-        if fact["metric"] == "sum":
-            return sum(map(number, values)) == amount
-        return fact["metric"] == "mean" and sum(map(number, values)) == amount * len(values)
+        return compute(fact["metric"], values, fact["unit"], fact.get("places")) == amount
     if kind == "security":
         log = json.loads(blob("control_log"), object_pairs_hook=unique)
         return (item["finding"] == fact["finding"] and bool(item["finding"]) and
@@ -114,6 +98,9 @@ def gate(response, review_path, trusted_digest, *, task=None):
         review = json.loads(raw, object_pairs_hook=unique)
         if task is not None and review.get("task_sha256") != task_digest(task):
             return {"pass": False, "errors": ["review_task_mismatch"]}
+        if task is not None and tool_policy.requirement(task, []) in tool_policy.COMPUTE and not any(
+                fact["kind"] == "data" for fact in review["required"].values()):
+            return {"pass": False, "errors": ["missing_calculation"]}
         if (response.keys() != {"author", "items"} or not review["reviewer"].strip() or not response["author"].strip()
                 or response["author"].strip().casefold() == review["reviewer"].strip().casefold()
                 or not review["required"] or response["items"].keys() != review["required"].keys()):
@@ -122,7 +109,7 @@ def gate(response, review_path, trusted_digest, *, task=None):
             if not validate(response["items"][key], fact, review_path.resolve().parent):
                 errors.append("unsupported_" + fact["kind"] if fact["kind"] in
                               ("research", "data", "code", "security") else "unknown_kind")
-    except (KeyError, OSError, TypeError, ValueError, AttributeError, ET.ParseError, InvalidOperation):
+    except (KeyError, OSError, TypeError, ValueError, AttributeError, ET.ParseError, DecimalException):
         errors.append("invalid_or_incomplete_evidence")
     return {"pass": not errors, "errors": errors}
 

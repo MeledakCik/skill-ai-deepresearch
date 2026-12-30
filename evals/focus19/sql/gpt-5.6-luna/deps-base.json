@@ -1,0 +1,11 @@
+{
+  "sql": "WITH direct AS (\n  SELECT DISTINCT direct_name\n  FROM edges\n  WHERE direct_name IS NOT NULL\n),\nchild_counts AS (\n  SELECT child_name, COUNT(DISTINCT direct_name) AS key_count\n  FROM edges\n  WHERE child_name IS NOT NULL\n  GROUP BY child_name\n)\nSELECT\n  (SELECT COUNT(*) FROM direct),\n  (SELECT COUNT(*)\n   FROM child_counts c\n   WHERE NOT EXISTS (\n     SELECT 1 FROM direct d WHERE d.direct_name = c.child_name\n   )),\n  (SELECT COUNT(*)\n   FROM child_counts\n   WHERE key_count >= 2)",
+  "usage": {
+    "input_tokens": 9301,
+    "output_tokens": 376,
+    "cached_input_tokens": 0
+  },
+  "elapsed_ms": 11359,
+  "prompt_sha256": "188b86a541f813a6cb4b58a8a473e0c7763eba675b7bdacb2cb4f5282e26d634",
+  "model": "gpt-5.6-luna"
+}

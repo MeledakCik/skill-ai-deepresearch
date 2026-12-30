@@ -7,14 +7,14 @@ import sys
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts import sync, task_plan
+from scripts import sync, task_plan, tool_policy
 
 
 def terms(text):
     return {t for t in re.findall(r"[^\W_]+", text.casefold()) if len(t) >= 3}
 
 
-def packet(name, task, limit=3400):
+def packet(name, task, limit=3400, *, decision=None):
     if name not in sync.SKILLS:
         raise ValueError("Unknown skill")
     goal = task_plan.label(task["task"])
@@ -47,6 +47,11 @@ def packet(name, task, limit=3400):
         core = body
     elif chosen:
         core += f"\nRead next if needed: `{chosen}` — {labels[chosen]}\n"
+    if (decision and decision.get("instructions") and
+            decision["next"] in ("switch_route", "confirm_current_state") and
+            task["effect"] == "read" and level in ("quick", "standard")):
+        core = tool_policy.focus(name, decision["requirement"], decision["capability"])
+        chosen = None
     instructions = core.strip()
     estimate = (len(instructions.encode("utf8")) + 2) // 3
     result = dict(skill=name, depth=level, estimated_units=estimate, reference=chosen,

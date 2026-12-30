@@ -109,7 +109,8 @@ def score():
                           top3=top3, mrr3=round(rr / len(rows), 4), query_tokens=tokens,
                           index_tokens=r["index_tokens"], build_ms=r["build_ms"],
                           query_ms=round(runtime, 3), api_cost_usd=0, compute_cost_usd=None))
-    return dict(version="19.0.0", tasks=len(jobs), evaluation="closed-set action retrieval",
+    _, version = sync.frontmatter(sync.SRC.read_text("utf8"))
+    return dict(version=version, measured_version="19.0.0", tasks=len(jobs), evaluation="closed-set action retrieval",
                 tasks_sha256=FROZEN, runs=stats, skills=per_skill)
 
 

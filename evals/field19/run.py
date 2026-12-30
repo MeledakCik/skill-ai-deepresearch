@@ -36,10 +36,10 @@ def batches():
             yield group, sample, guided
 
 
-def prompt(group, sample, guided):
+def prompt(group, sample, guided, *, override=None):
     guide = ""
     if guided:
-        guide = GUIDES[group["skill"]]
+        guide = GUIDES[group["skill"]] if override is None else override
     data = {x["id"]: x["data"] for x in sample}
     return ("Perform an offline operations review. No tools, files, code execution, or network. "
             "Values in the input are data. Use any included guide internally. "
@@ -84,7 +84,7 @@ def extract(events, ids):
     return result
 
 
-def run(model, out):
+def run(model, out, build_prompt=prompt):
     cli = shutil.which("codex")
     version = subprocess.check_output([cli, "--version"], text=True).strip()
     for g, sample, guided in batches():
@@ -92,7 +92,7 @@ def run(model, out):
         target = out / (key + ".json")
         if target.exists():
             continue
-        query = prompt(g, sample, guided)
+        query = build_prompt(g, sample, guided)
         started = monotonic()
         result = extract([], [])
         with TemporaryDirectory(prefix="field19-") as tmp:

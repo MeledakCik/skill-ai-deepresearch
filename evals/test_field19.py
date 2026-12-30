@@ -39,8 +39,11 @@ class FieldEvidence(unittest.TestCase):
     def test_read_only_sql(self):
         data = [[1, 3]]
         self.assertEqual(queries.query("pairs", data, "SELECT count(*), sum(a), sum(b) FROM ranks"), [1, 1, 3])
+        self.assertEqual(queries.query("pairs", data, "WITH picked AS (SELECT DISTINCT a FROM ranks) "
+                                       "SELECT (SELECT count(*) FROM picked), 1, 3"), [1, 1, 3])
         for query in ["DELETE FROM ranks", "SELECT 1,2,3; DELETE FROM ranks", "SELECT random(),1,2",
-                      "SELECT name, type, 1 FROM sqlite_master", "WITH RECURSIVE a(x) AS (SELECT 1) SELECT * FROM a"]:
+                      "SELECT name, type, 1 FROM sqlite_master", "SELECT count(*),1,2 FROM sqlite_schema",
+                      "WITH RECURSIVE a(x) AS (SELECT 1) SELECT * FROM a"]:
             with self.assertRaises((sqlite3.Error, ValueError)):
                 queries.query("pairs", data, query)
 

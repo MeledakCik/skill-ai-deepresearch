@@ -1,0 +1,11 @@
+{
+  "sql": "WITH per_file AS (\n  SELECT basename, (bytes + 2) / 3 AS units\n  FROM docs\n)\nSELECT\n  COALESCE(MAX(units) FILTER (WHERE basename = 'SKILL.md'), 0),\n  COALESCE(SUM(units), 0),\n  COALESCE(MAX(units) FILTER (WHERE basename = 'SKILL.md'), 0)\n    + COALESCE(MAX(units) FILTER (WHERE basename IS NOT 'SKILL.md'), 0)\nFROM per_file",
+  "usage": {
+    "input_tokens": 10575,
+    "output_tokens": 427,
+    "cached_input_tokens": 9984
+  },
+  "elapsed_ms": 12203,
+  "prompt_sha256": "5a068f9957b2b8ebad7f2b2b590c26f4e0bc5909434bb07c905000ca3372ee42",
+  "model": "gpt-6-luna"
+}

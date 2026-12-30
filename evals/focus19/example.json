@@ -1,0 +1,37 @@
+{
+  "task": "Hitung perubahan persentase pemilihan rencana yang tepat",
+  "scope": "release-demo",
+  "revision": "r1",
+  "skill": "research-data-analysis",
+  "effect": "read",
+  "budget": {
+    "tokens": 1800,
+    "reserve": 250,
+    "time_ms": 500,
+    "cost_units": 1
+  },
+  "routes": [
+    {
+      "name": "local-exact",
+      "capability": "decimal",
+      "effect": "read",
+      "allowed": true,
+      "verifiable": true,
+      "tokens": 120,
+      "time_ms": 40,
+      "cost_units": 0
+    }
+  ],
+  "measurement": {
+    "metric": "change_pp",
+    "records": [
+      35,
+      111,
+      80,
+      111
+    ],
+    "unit": "pp",
+    "places": 2,
+    "value": "40.54"
+  }
+}

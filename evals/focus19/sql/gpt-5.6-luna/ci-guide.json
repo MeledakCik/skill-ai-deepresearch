@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT COALESCE(SUM(CASE WHEN conclusion IS NULL OR conclusion <> 'skipped' THEN COALESCE(seconds, 0) ELSE 0 END), 0), COALESCE(MAX(CASE WHEN conclusion = 'success' THEN COALESCE(seconds, 0) ELSE 0 END), 0), COALESCE(SUM(CASE WHEN conclusion = 'failure' THEN 1 ELSE 0 END), 0) FROM jobs",
+  "usage": {
+    "input_tokens": 10607,
+    "output_tokens": 424,
+    "cached_input_tokens": 7040
+  },
+  "elapsed_ms": 11703,
+  "prompt_sha256": "05bcfb8912328ce3cce885d292f3a29ac2f6ae4cf9a7d17f607bb4d18aad8b3c",
+  "model": "gpt-5.6-luna"
+}

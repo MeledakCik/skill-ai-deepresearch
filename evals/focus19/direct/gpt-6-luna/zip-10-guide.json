@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "answers": {
+    "zip-10": [
+      26014,
+      12169,
+      3
+    ],
+    "zip-11": [
+      6500,
+      3154,
+      0
+    ],
+    "zip-12": [
+      4165,
+      1950,
+      0
+    ],
+    "zip-13": [
+      142450,
+      69481,
+      15
+    ],
+    "zip-14": [
+      3197,
+      1043,
+      0
+    ],
+    "zip-15": [
+      3047,
+      989,
+      0
+    ],
+    "zip-16": [
+      4559,
+      1320,
+      1
+    ],
+    "zip-17": [
+      6904,
+      3284,
+      0
+    ],
+    "zip-18": [
+      36593,
+      16146,
+      0
+    ]
+  },
+  "usage": {
+    "input_tokens": 11374,
+    "output_tokens": 112,
+    "cached_input_tokens": 9984
+  },
+  "model": "gpt-6-luna",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "elapsed_ms": 8578,
+  "prompt_sha256": "233f6c71ff3f57e25a3270ff0f269717f6fe4f1e907268f1ec1dee570089bcbd",
+  "cases_sha256": "456d647434fc6dda233f5b9abec4f507aea4c485346e03ba770843570aa3d17c"
+}

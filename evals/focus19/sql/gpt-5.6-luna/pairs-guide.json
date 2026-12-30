@@ -1,0 +1,11 @@
+{
+  "sql": "SELECT COALESCE(SUM(CASE WHEN a = 1 AND b <> 1 THEN 1 ELSE 0 END), 0), COALESCE(SUM(CASE WHEN b = 1 AND a <> 1 THEN 1 ELSE 0 END), 0), COALESCE(SUM(CASE WHEN a = 0 AND b = 0 THEN 1 ELSE 0 END), 0) FROM ranks",
+  "usage": {
+    "input_tokens": 10614,
+    "output_tokens": 326,
+    "cached_input_tokens": 0
+  },
+  "elapsed_ms": 9531,
+  "prompt_sha256": "4b1e56e103ebc042fa859bb54715daa105a09e15e9d50299ddfc7cb4302c4ac4",
+  "model": "gpt-5.6-luna"
+}

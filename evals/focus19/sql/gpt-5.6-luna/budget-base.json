@@ -1,0 +1,11 @@
+{
+  "sql": "WITH x AS (\n  SELECT\n    COALESCE(SUM(CASE WHEN basename = 'SKILL.md' THEN (bytes + 2) / 3 ELSE 0 END), 0) AS skill_units,\n    COALESCE(SUM((bytes + 2) / 3), 0) AS total_units\n  FROM docs\n),\nm AS (\n  SELECT COALESCE((bytes + 2) / 3, 0) AS units\n  FROM docs\n  WHERE basename <> 'SKILL.md'\n  ORDER BY bytes DESC\n  LIMIT 1\n)\nSELECT x.skill_units, x.total_units, x.skill_units + COALESCE(m.units, 0)\nFROM x\nLEFT JOIN m ON 1 = 1",
+  "usage": {
+    "input_tokens": 10571,
+    "output_tokens": 679,
+    "cached_input_tokens": 10112
+  },
+  "elapsed_ms": 16125,
+  "prompt_sha256": "6494bd1cfd40809e69eec47027cba994120b611342d6af31cdd8ae2118fd3500",
+  "model": "gpt-5.6-luna"
+}

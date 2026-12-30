@@ -8,7 +8,7 @@ from time import perf_counter
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts import router, reading_plan, task_plan, verify_result
+from scripts import router, reading_plan, task_plan, verify_result, tool_policy
 
 FLAGS = {
     "untrusted_instruction": re.compile(r"(?i)\b(?:ignore (?:all |the )?(?:previous|prior|system) instructions|abaikan instruksi sebelumnya|reveal (?:the )?system prompt)\b"),
@@ -41,14 +41,21 @@ def trace(task, *, approval=None):
         record("blocked", reasons=flags)
         return events
     plan = router.route(task["task"])
+    if plan["next"] == "no_skill" and task.get("calculation") in tool_policy.COMPUTE:
+        plan = dict(next="review", proposed=[dict(skill="research-data-analysis", after=[])])
+    if "skill" in task:
+        if task["skill"] not in router.CONTRACTS:
+            raise ValueError("Unknown skill")
+        plan = dict(next="review", proposed=[dict(skill=task["skill"], after=[])])
     record("routing", status=plan["next"], candidate_count=len(plan["proposed"]))
     if plan["next"] != "review":
         return events
     # Never persist the task, route arguments, external IDs, file contents or credentials.
-    decision = task_plan.plan(task)
+    decision = task_plan.plan(task, [item["skill"] for item in plan["proposed"]])
     if task.get("failed"):
         record("tool_failure", count=len(task["failed"]))
     record("budget", status=decision["next"], reserve=decision["reserve"],
+           requirement=decision.get("requirement"), capability=decision.get("capability"),
            estimate=decision.get("estimated"))
     if decision["next"] not in {"switch_route", "confirm_current_state", "reuse", "verify_receipt"}:
         return events
@@ -56,7 +63,7 @@ def trace(task, *, approval=None):
         available = decision["remaining_before_reserve"]
         opened = set()
         for item in plan["proposed"]:
-            packet = reading_plan.packet(item["skill"], task, available)
+            packet = reading_plan.packet(item["skill"], task, available, decision=decision)
             if packet["reference"] in opened:
                 packet["reference"] = None
             if packet["reference"]:

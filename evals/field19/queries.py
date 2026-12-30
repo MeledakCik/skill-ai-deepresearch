@@ -23,10 +23,10 @@ TABLES = {"ci": "jobs(label TEXT, conclusion TEXT, seconds INTEGER)",
 MODEL = "gpt-6-luna"
 
 
-def ask(group, guided):
+def ask(group, guided, *, override=None):
     guide = ""
     if guided:
-        guide = run.GUIDES[group["skill"]]
+        guide = run.GUIDES[group["skill"]] if override is None else override
     relation = TABLES[group["topic"]]
     return ("Write a single SQLite SELECT or nonrecursive WITH query, no tools or execution. "
             "Return only raw SQL without markdown or comments. Use the guide internally if included.\n" +
@@ -60,7 +60,11 @@ def query(topic, data, sql):
         db.setlimit(sqlite3.SQLITE_LIMIT_COMPOUND_SELECT, 4)
         db.setlimit(sqlite3.SQLITE_LIMIT_EXPR_DEPTH, 40)
         db.set_progress_handler(lambda: 1, 100000)
-        def allow(action, first, second, *unused):
+        def allow(action, first, second, database, source):
+            # COUNT(*) on a transient CTE reports an empty column and no backing database.
+            if (action == sqlite3.SQLITE_READ and database is None and second == ""
+                    and first and not first.lower().startswith("sqlite_")):
+                return sqlite3.SQLITE_OK
             if (action == sqlite3.SQLITE_SELECT or (action == sqlite3.SQLITE_READ and first == name)
                     or (action == sqlite3.SQLITE_FUNCTION and second in
                         ("sum", "max", "count", "coalesce", "min", "ceil", "ceiling", "round", "ifnull", "iif"))):
@@ -75,12 +79,12 @@ def query(topic, data, sql):
         db.close()
 
 
-def generate(request):
+def generate(request, model=MODEL):
     start = monotonic()
     with TemporaryDirectory(prefix="field-sql-") as cwd:
         p = subprocess.run([shutil.which("codex"), "exec", "--ephemeral", "--skip-git-repo-check",
                             "--sandbox", "read-only", "--no-subagents", "--no-read-memories", "--ignore-user-config",
-                            "--web-search", "disabled", "--json", "--model", MODEL, "--effort", "low", "-"],
+                            "--web-search", "disabled", "--json", "--model", model, "--effort", "low", "-"],
                            cwd=cwd, input=request, capture_output=True, encoding="utf8", timeout=120, check=True)
     events = [json.loads(s) for s in p.stdout.splitlines() if s.strip()]
     result = run.extract(events, [])
@@ -92,24 +96,24 @@ def generate(request):
     except ValueError:
         sql = None
     return dict(sql=sql, usage=result["usage"], elapsed_ms=round((monotonic()-start)*1000),
-                prompt_sha256=run.digest(request), model=MODEL)
+                prompt_sha256=run.digest(request), model=model)
 
 
-def evaluate(out, collect=False):
+def evaluate(out, collect=False, *, model=MODEL, build_prompt=ask):
     list(run.batches())
     totals = {}
     for index, group in enumerate(json.loads((HERE / "cases.json").read_bytes())):
         topic = group["topic"]
         for mode in (("base", "guide") if index % 2 == 0 else ("guide", "base")):
             path = out / f"{topic}-{mode}.json"
-            prompt = ask(group, mode == "guide")
+            prompt = build_prompt(group, mode == "guide")
             if not path.exists() and collect:
-                record = generate(prompt)
+                record = generate(prompt, model)
                 path.parent.mkdir(exist_ok=True, parents=True)
                 path.write_bytes((json.dumps(record, indent=2) + "\n").encode())
                 print(path.name, flush=True)
             record = json.loads(path.read_bytes(), object_pairs_hook=run.unique)
-            score.require(record["model"] == MODEL and record["prompt_sha256"] == run.digest(prompt))
+            score.require(record["model"] == model and record["prompt_sha256"] == run.digest(prompt))
             row = totals.setdefault(mode, dict(correct=0, attempts=0, queries=0, elapsed_ms=0, tokens=0, by_topic={}))
             row["elapsed_ms"] += record["elapsed_ms"]
             row["tokens"] += record["usage"]["input_tokens"] + record["usage"]["output_tokens"]

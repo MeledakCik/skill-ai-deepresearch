@@ -1,0 +1,11 @@
+{
+  "sql": "WITH classified AS (SELECT basename, bytes, CASE WHEN basename = 'SKILL.md' THEN 1 ELSE 0 END AS is_skill FROM docs), totals AS (SELECT COALESCE(SUM(CASE WHEN is_skill = 1 THEN (bytes + 2) / 3 ELSE 0 END), 0) AS skill_units, COALESCE(SUM((bytes + 2) / 3), 0) AS total_units, COALESCE(MAX(CASE WHEN is_skill = 0 THEN (bytes + 2) / 3 END), 0) AS largest_other FROM classified) SELECT skill_units, total_units, skill_units + largest_other FROM totals",
+  "usage": {
+    "input_tokens": 10519,
+    "output_tokens": 144,
+    "cached_input_tokens": 9984
+  },
+  "elapsed_ms": 7140,
+  "prompt_sha256": "6494bd1cfd40809e69eec47027cba994120b611342d6af31cdd8ae2118fd3500",
+  "model": "gpt-6-luna"
+}
