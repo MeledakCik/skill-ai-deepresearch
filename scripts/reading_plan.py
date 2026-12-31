@@ -33,6 +33,8 @@ def packet(name, task, limit=3400, *, decision=None):
         out["estimated_units"] = selected["estimated_units"]
         if out["estimated_units"] <= task_plan.units(limit):
             out.update(next="inspect", instructions=selected["instructions"], verification="unverified")
+            if "response_schema" in selected:
+                out["response_schema"] = selected["response_schema"]
         return out
     root = sync.ROOT / "skills" / name
     body = (root / "SKILL.md").read_text(encoding="utf8")
@@ -52,7 +54,8 @@ def packet(name, task, limit=3400, *, decision=None):
     if level in ("quick", "standard"):
         # Routing already selected this skill. Keep its scope and evidence rules, skip discovery metadata.
         core, _ = sync.frontmatter(core)
-        if task.get("calculation") is None and not tool_policy.NUMERIC.search(goal) and not re.search(r"\d", goal):
+        if (task.get("calculation") is None and not tool_policy.NUMERIC.search(goal) and not re.search(r"\d", goal)
+                and not task_plan.mental_math.counting.COUNT_WORDS.search(goal)):
             core = core.replace(tool_policy.guide(name), f"Prefer {tool_policy.LABEL[tool_policy.OWNERS[name]]}.")
     if level == "quick":
         # Do not load the reference table or optional examples for a bounded request.

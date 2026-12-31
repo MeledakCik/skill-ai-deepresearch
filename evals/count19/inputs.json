@@ -1,0 +1,10 @@
+{
+  "method": "membership",
+  "cases": {
+    "ujiA": {
+      "A": ["01", "01", "1", "P", null],
+      "B": ["P", "p", "P"],
+      "C": ["P", "p", null]
+    }
+  }
+}

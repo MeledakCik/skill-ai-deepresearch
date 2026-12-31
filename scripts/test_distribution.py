@@ -37,7 +37,7 @@ class Distribution(unittest.TestCase):
                         self.assertEqual(len(bundle.namelist()), len(names))
                         self.assertTrue(set(spec["required"]).issubset(names))
                         for helper in ("scripts/number_check.py", "scripts/tool_policy.py", "scripts/task_plan.py",
-                                       "scripts/mental_math.py"):
+                                       "scripts/mental_math.py", "scripts/counting.py"):
                             self.assertEqual(bundle.read(helper), (sync.ROOT / helper).read_bytes())
                         if "AGENTS.md" in names:
                             self.assertNotIn(b"## Git publishing preference", bundle.read("AGENTS.md"))

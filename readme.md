@@ -1,12 +1,12 @@
 # Deep Research Domain Council
 
-**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **19.2.0**.
+**Koleksi 37 skill untuk agen AI** bagi riset, analisis, desain, rekayasa perangkat lunak, keamanan, operasi, dan alur kerja agen. Rilis **19.3.0**.
 
 Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyediakan model AI, mesin pencari, API, atau layanan runtime; hasil mengikuti model, tools, dan izin yang tersedia di aplikasi AI Anda.
 
 | Informasi | Detail |
 | --- | --- |
-| Versi | 19.2.0 |
+| Versi | 19.3.0 |
 | Koleksi | 37 skill fokus; referensi dimuat saat diperlukan |
 | Format | Agent Skills dan adaptor instruksi lintas platform |
 | Lisensi | MIT — [teks lisensi](LICENSE) |
@@ -26,6 +26,8 @@ Skill adalah panduan kerja yang dipilih sesuai tugas. Koleksi ini tidak menyedia
 - **Pemilihan beberapa skill** berdasarkan tujuan dan dependensi, lengkap dengan pemeriksaan bukti terpisah. Lihat [panduan v19](evals/release19/README.md) dan [hasil 111 tugas](evals/release19/report.json).
 - **Pemilihan alat** menyesuaikan kemampuan, izin, cakupan dan anggaran yang diberikan aplikasi. Untuk mencoba verifikasi angka di PowerShell, jalankan `Get-Content evals/focus19/example.json -Raw | python scripts/number_check.py --auto`. Hasil yang sesuai adalah `matched` dengan perubahan 40,54 poin persentase.
 - **Hitung tanpa alat** memakai petunjuk sesuai operasi. Contoh permintaan langsung, “Hitung saldo bersih dari pemasukan 325 dan 275 serta biaya 125 dan 75. Tanpa alat, cek pendapatan, biaya dan saldo secara terpisah.” Hasil acuannya 600, 200, dan 400. Untuk mencoba rencana perbaikan di PowerShell, jalankan `Get-Content evals/math19/example.json -Raw | python scripts/task_plan.py`. Status `draft` berarti angka masih memerlukan pemeriksaan.
+- **Hitung bersyarat dan data unik** membedakan baris dari kode, mempertahankan nol di depan, dan memeriksa batas inklusif. Gunakan `case_ids` dan `answer_width` bila setiap kasus harus dijawab dengan jumlah bilangan bulat yang sama. [Lihat contoh, hasil uji GPT-6 dan batasannya](evals/count19/README.md).
+- **GPT-6 tanpa alat** memakai arahan singkat saat host mengirim `model: gpt-6-luna` dan `effort: high`. Dalam 504 kasus, permintaan biasa unggul pada penalaran tinggi (486 lawan 469). Panduan dengan skema wajib unggul pada penalaran rendah (350 lawan 324). Hasil ini terbatas pada pengujian tersebut.
 - **Bukti v19.2.0** mencakup [504 kasus tanpa alat, 37 soal khusus skill, dan 1.110 pemeriksaan otomatis](evals/math19/README.md). Gunakan [laporan v19.1.0](evals/focus19/README.md) untuk hasil SQLite sebelumnya dan [catatan v19.0.0](evals/field19/platforms.json) untuk cakupan sembilan aplikasi.
 - **Empat tingkat pemeriksaan** menyesuaikan kedalaman dengan risiko dan kompleksitas. Pelajari [25 latihan](training/agent-capabilities/precision-v18.6.md) dan [hasil dua model pemilihan skill](evals/precision/README.md).
 - **Cara mengecek hasil** di setiap skill menjelaskan tindakan, bukti yang harus dicari dan kapan tugas perlu diteruskan ke skill lain.

@@ -34,7 +34,8 @@ def check():
             decision = task_plan.plan(task)
             require(decision["next"] == "draft" and "route" not in decision and decision["math_method"] == method)
             packet = reading_plan.packet(skill, task, decision=decision)
-            require(packet["verification"] == "unverified" and mental_math.RULES[method] in packet["instructions"])
+            rule = (mental_math.counting.RULES[method] if method in ("sets", "classify") else mental_math.RULES[method])
+            require(packet["verification"] == "unverified" and rule in packet["instructions"])
             require(number_check.execute(task)["status"] == "checkpoint")
             require(workflow.trace(task)[-1]["status"] == "unverified")
             count += 1

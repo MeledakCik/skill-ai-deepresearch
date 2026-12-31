@@ -1,7 +1,7 @@
 {
-  "version": "19.2.0",
+  "version": "19.3.0",
   "skills": 37,
-  "managed_files": 1149,
+  "managed_files": 1161,
   "reference_files": 140,
   "unique_content": 72,
   "native_copies": [
@@ -97,7 +97,31 @@
     "4ca33b52d5ad5eeb6fbdd4a7702dd0496511daa8116a6671b5f12f98b5f29df3": [
       "skills/release-engineering/references/part-c11-release-engineering.md"
     ],
-    "4cc1d3382a1b91cea7a743a46c6f043d601a81639b822ab2910438c3ccdeb0d2": [
+    "510b4da1968c44132e2925235834a32db3761a5aeae17c19a45470b45b28db0e": [
+      "skills/incident-response-and-forensics/references/part-c13-incident-response-and-forensics.md"
+    ],
+    "54a684d8bda0b46911c42f2d4565cfec673214d89d2fbb172957012ffb6854e3": [
+      "skills/api-backend-architecture/references/part-c8-api-and-backend-architecture.md"
+    ],
+    "56062213b0bb7c64480ddf492867b70a8db30b3bf8d3c57c789e33c5a8bcedfe": [
+      "skills/deep-research-council/references/part-m1-microsoft-365-copilot-researcher-analyst.md"
+    ],
+    "59416e1d9c353e4353dd52bc1e6645e24038229516aa1200f542d9dde3fa1eae": [
+      "skills/skill-development-and-evaluation/references/part-c22-skill-authoring-and-evaluation.md"
+    ],
+    "5f4c477bc1b16b372cff81e16d1aeba8e5c0eb2fd1da6ea03e155f61cbeea5a4": [
+      "skills/application-security/references/part-v-application-security.md"
+    ],
+    "6746f4d8cfa7f26319261663490fffb0147f80e028ef42fae4a8c88b90f548e2": [
+      "skills/deep-research-council/references/part-e-delivery-gates.md"
+    ],
+    "6a41f1bd235e9300944340d67b2b94547e0f001afb47be2a2d0efc05a0c1b3d2": [
+      "skills/debugging-and-observability/references/part-c9-debugging-and-observability.md"
+    ],
+    "6c06954228eea23f78cb0079e654c4ce515bdb7b3f75a039a01eed2bf60d302b": [
+      "skills/web-ui-design/references/part-c5-full-stack-60fps-motion-distributed-back.md"
+    ],
+    "6eeb8af8705dad5a55d45d4df21423b10175e35ba9823110744fbc4cad7409b4": [
       "skills/academic-writing/references/math.md",
       "skills/accessibility-engineering/references/math.md",
       "skills/agent-evaluation-observability/references/math.md",
@@ -135,30 +159,6 @@
       "skills/ui-component-motion/references/math.md",
       "skills/usage-limit-recovery/references/math.md",
       "skills/web-ui-design/references/math.md"
-    ],
-    "510b4da1968c44132e2925235834a32db3761a5aeae17c19a45470b45b28db0e": [
-      "skills/incident-response-and-forensics/references/part-c13-incident-response-and-forensics.md"
-    ],
-    "54a684d8bda0b46911c42f2d4565cfec673214d89d2fbb172957012ffb6854e3": [
-      "skills/api-backend-architecture/references/part-c8-api-and-backend-architecture.md"
-    ],
-    "56062213b0bb7c64480ddf492867b70a8db30b3bf8d3c57c789e33c5a8bcedfe": [
-      "skills/deep-research-council/references/part-m1-microsoft-365-copilot-researcher-analyst.md"
-    ],
-    "59416e1d9c353e4353dd52bc1e6645e24038229516aa1200f542d9dde3fa1eae": [
-      "skills/skill-development-and-evaluation/references/part-c22-skill-authoring-and-evaluation.md"
-    ],
-    "5f4c477bc1b16b372cff81e16d1aeba8e5c0eb2fd1da6ea03e155f61cbeea5a4": [
-      "skills/application-security/references/part-v-application-security.md"
-    ],
-    "6746f4d8cfa7f26319261663490fffb0147f80e028ef42fae4a8c88b90f548e2": [
-      "skills/deep-research-council/references/part-e-delivery-gates.md"
-    ],
-    "6a41f1bd235e9300944340d67b2b94547e0f001afb47be2a2d0efc05a0c1b3d2": [
-      "skills/debugging-and-observability/references/part-c9-debugging-and-observability.md"
-    ],
-    "6c06954228eea23f78cb0079e654c4ce515bdb7b3f75a039a01eed2bf60d302b": [
-      "skills/web-ui-design/references/part-c5-full-stack-60fps-motion-distributed-back.md"
     ],
     "7a433e698b32b5344023278d4085f1d237d99bd22c3d1bc7486bbf4a8c55cc1e": [
       "skills/web-ui-design/references/part-u1-reading-rhythm-grids-and-theme-contrast.md"

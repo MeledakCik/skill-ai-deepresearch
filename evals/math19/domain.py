@@ -65,7 +65,7 @@ def cases():
 
 
 def prompt(group, guided, model):
-    items = [dict(id=x["id"], data=tool_policy.guide(x["id"]) + " " + x["data"])
+    items = [dict(id=x["id"], data=tool_policy.guide(x["id"], legacy=True) + " " + x["data"])
              for x in group["items"]] if guided else group["items"]
     return run.prompt(group, items, False)
 

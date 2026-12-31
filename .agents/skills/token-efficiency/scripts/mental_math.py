@@ -1,5 +1,11 @@
 """Bounded arithmetic instructions for hosts with an explicit no-tools request."""
+import json
 import re
+
+if __package__:
+    from . import counting
+else:
+    import counting
 
 RULES = {
     "classify": "Mark row indices satisfying each predicate. Count the marks, respecting strict vs inclusive bounds. Check the complement.",
@@ -17,12 +23,12 @@ RULES = {
 # First specific signal wins. Explicit operation takes priority over free text.
 SIGNALS = {
     "locale": r"locale|separator|format indonesia|decimal comma|pemisah|koma desimal",
-    "sets": r"distinct|unique|intersection|union|duplicates?|unik|duplikat|irisan|himpunan",
+    "sets": r"kode yang berbeda|elemen berbeda|anggota unik|deduplikasi",
     "stats": r"weighted|mean|average|median|rata-rata|tertimbang",
     "round": r"ceil(?:ing)?|round(?:ing)?|dibulatkan|pembulatan|kotak|capacity",
     "ratio": r"ratio|rasio|persen\w*|percent\w*|proporsi|perubahan relatif",
     "division": r"divide|bagi|bagilah|pembagian|quotient",
-    "classify": r"count|below|above|rank\w*|lebih dari|kurang dari|berapa banyak|peringkat|frekuensi",
+    "classify": r"rank\w*|peringkat|menang|seri|wins?|draws?|ties|neither|eksklusif|di bawah|di atas|rentang|antara|scores? between",
     "units": r"convert|conversion|konversi|duration|durasi|detik|seconds|bytes|gib|kilogram",
     "balance": r"net|saldo|selisih|debit\w*|deletions|pengeluaran|stok|inventory",
     "product": r"multiply|product|kali|kalikan|perkalian",
@@ -33,10 +39,13 @@ PROFILES = {"gpt-5.6-luna": "compact", "gpt-6-luna": "audit"}
 def requested(task):
     if type(task.get("without_tools", False)) is not bool:
         raise ValueError("Use a boolean without_tools")
-    return task.get("without_tools", False) or bool(re.search(
-        r"\b(?:tanpa (?:alat|kalkulator)|without (?:tools|a calculator)|no tools)\b", task["task"], re.I)
-        and re.search(r"\b(?:hitung\w*|jumlahkan|calculate|add|count|sum|average|divide|multiply)\b",
+    manual = task.get("without_tools", False) or bool(re.search(
+        r"\b(?:tanpa (?:alat|kalkulator|tools?)|without (?:tools?|a calculator)|no tools)\b", task["task"], re.I)
+        and re.search(r"\b(?:hitung\w*|jumlah(?:kan)?|berapa|calculate|add|counts?|sum|average|divide|multiply|tally|how many)\b",
                       task["task"], re.I))
+    if not manual and any(field in task for field in ("case_ids", "answer_width", "count_variant")):
+        raise ValueError("Select without_tools for a manual counting contract")
+    return manual
 
 
 def operation(task):
@@ -46,6 +55,10 @@ def operation(task):
             raise ValueError("Unsupported arithmetic operation")
         return requested
     for name, pattern in SIGNALS.items():
+        if name == "sets" and counting.SET_WORDS.search(task["task"]):
+            return name
+        if name == "classify" and counting.COUNT_WORDS.search(task["task"]):
+            return name
         if re.search(r"\b(?:" + pattern + r")\b", task["task"], re.I):
             return name
     for symbol, name in (("%", "ratio"), ("/", "division"), ("÷", "division"),
@@ -102,7 +115,8 @@ def draft(task, level, available):
     """Never turn a denied tool, missing approval or sensitive task into a new execution route."""
     if task.get("effect") != "read" or task.get("denied", False) is not False:
         return dict(next="stop_denied")
-    if task.get("conflict") or task.get("ambiguous") or task.get("missing_inputs"):
+    if (task.get("conflict") or task.get("ambiguous") or task.get("missing_inputs")
+            or task.get("unclear_key") or task.get("unclear_bounds") or task.get("unclear_nulls")):
         return dict(next="clarify")
     if task.get("zero_denominator") or task.get("unclear_units") or task.get("unknown_base"):
         return dict(next="clarify")
@@ -117,20 +131,52 @@ def draft(task, level, available):
         raise ValueError("Use a positive row count")
     method = operation(task)
     profile = task.get("math_profile", "compact")
-    if profile == "experiment":
+    legacy = profile == "experiment"
+    typed = "case_ids" in task or "answer_width" in task or profile == "checked"
+    free = not typed and not any(k in task for k in ("count_variant", "result_fields", "field_review"))
+    # The high-effort paired run favored the request alone. Keep explicit contracts and repairs.
+    if (free and "math_profile" not in task and task.get("model") == "gpt-6-luna"
+            and task.get("effort") == "high"):
+        profile = "plain"
+    if typed:
+        if ("case_ids" not in task or "answer_width" not in task or
+                "result_fields" in task or "field_review" in task or
+                task.get("math_profile", "checked") != "checked"):
+            raise ValueError("Specify case_ids and answer_width separately from field retries and other profiles")
+        contract = counting.schema(task["case_ids"], task["answer_width"])
+        if task.get("count_variant") in ("membership", "bands"):
+            if task["answer_width"] != 3:
+                raise ValueError("These checks require triples")
+            if len(task["case_ids"]) != 1:
+                return dict(next="checkpoint", reason="split into individual cases", batch_size=1)
+        profile = "checked"
+    elif legacy:
         profile = PROFILES.get(task.get("model"), "compact")
     size = 3 if method in ("sets", "classify", "stats") or profile == "audit" else 5
     if rows > 12 * size:
         return dict(next="checkpoint", reason="split inputs before calculating", batch_size=size)
-    text = guidance(method, profile)
     targets = {}
+    schema_size = 0
+    if free and profile == "plain":
+        text = "No tools. Solve each case independently. Return the requested fields in order."
+    elif typed:
+        text = counting.instructions(task["task"], method, RULES[method], task.get("count_variant"))
+        targets["response_schema"] = contract
+        schema_size = len(json.dumps(contract).encode())
+    elif not legacy and profile == "compact" and method in ("classify", "sets"):
+        text = counting.RULES[counting.select(task["task"], method, task.get("count_variant"))]
+    else:
+        if "count_variant" in task:
+            raise ValueError("Counting variants require a counting method and compact or checked profile")
+        text = guidance(method, profile)
     if "result_fields" in task or "field_review" in task:
         targets = recheck(task["result_fields"], task.get("field_review"), task["revision"])
         if "next" in targets:
             return targets
         text += " Calculate only these fields in order: " + ", ".join(targets["fields"]) + "."
-    text += " Keep assumptions separate. If checks disagree, retry only affected fields once. Flag uncertainty."
-    units = (len(text.encode()) + 2) // 3
+    if not typed and profile != "plain":
+        text += " Keep assumptions separate. If checks disagree, retry only affected fields once. Flag uncertainty."
+    units = (len(text.encode()) + schema_size + 2) // 3
     if units > available:
         return dict(next="checkpoint", reason="preserve verification reserve")
     return dict(next="draft", math_method=method, profile=profile, batch_size=min(rows, size),

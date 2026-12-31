@@ -1,0 +1,11 @@
+{
+  "task": "Hitung kode unik tanpa alat untuk uji A. Abaikan null. Jawab hanya JSON berisi tiga angka sesuai urutan, hanya di A, di A dan B termasuk C, dan di minimal dua daftar.",
+  "effect": "read",
+  "scope": "demo",
+  "skill": "business-intelligence",
+  "revision": "r1",
+  "case_ids": ["ujiA"],
+  "count_variant": "membership",
+  "answer_width": 3,
+  "budget": {"tokens": 1000, "reserve": 250, "time_ms": 2000, "cost_units": 1}
+}

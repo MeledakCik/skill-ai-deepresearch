@@ -357,7 +357,7 @@ Rights: no real person's face or voice without consent, no copyrighted character
         "refs": ["M2"],
     },
     "token-efficiency": {
-        "scripts": ["task_plan.py", "tool_policy.py", "number_check.py", "mental_math.py"],
+        "scripts": ["task_plan.py", "tool_policy.py", "number_check.py", "mental_math.py", "counting.py"],
         "description": "Reduces token use in agent, chat and research workflows while retaining evidence and checks. Use for active-session compression and prompt/tool-output efficiency. Quota exhaustion needs usage-limit-recovery; durable repository facts need codebase-memory.",
         "title": "Token Efficiency",
         "core": """Find the expensive step first. Use reported input, cached input and output counts when available. Otherwise compare observable proxies such as bytes read, duplicate calls and discarded drafts. Label estimates and keep a comparable baseline.
@@ -381,7 +381,7 @@ Rights: no real person's face or voice without consent, no copyrighted character
         "refs": ["C23"],
     },
     "mcp-workspace": {
-        "scripts": ["task_plan.py", "tool_policy.py", "number_check.py", "mental_math.py"],
+        "scripts": ["task_plan.py", "tool_policy.py", "number_check.py", "mental_math.py", "counting.py"],
         "description": "Operates available MCP, CLI, file, browser, computer and phone tools for authorized tasks. Use to select a surface, act on a specific target and verify state, including read-only inspection of an active tab or selected emulator. Simple questions about tools without an action need no skill. MCP server design/implementation belongs to mcp-server-development; Hermes profile setup belongs to hermes-agent.",
         "title": "MCP and workspace operations",
         "core": """Start from the requested effect and exact target. Inspect the tools exposed in this session and their input schemas. Prefer a scoped file API for file changes, CLI for a documented local command, browser controls for a web flow and desktop controls for a native dialog. A skill supplies instructions. Tool availability comes from the host.
@@ -629,7 +629,7 @@ def build_skills(body, version):
             write(f"skills/{name}/references/{fname}", shared[fname] + "\n")
             rows.append(f"| `references/{fname}` | {WHEN.get(key, key)} |")
         write(f"skills/{name}/references/math.md", tool_policy.math_reference())
-        rows.append("| `references/math.md` | Manual arithmetic |")
+        rows.append("| `references/math.md` | Counts, sets, IDs |")
         # Keep previously distributed reference paths usable without loading duplicate rules.
         for old in spec.get("former_design_refs", []):
             target = ref_filename("F", secs["F"])
@@ -814,7 +814,7 @@ def write_zip(out, include_paths, required_paths, label, extra_files=(), skill_a
     print(f"{label} archive ready: {out} ({out.stat().st_size // 1024} KB, {len(names)} files)")
 
 
-HELPERS = ["scripts/task_plan.py", "scripts/tool_policy.py", "scripts/number_check.py", "scripts/mental_math.py"]
+HELPERS = ["scripts/task_plan.py", "scripts/tool_policy.py", "scripts/number_check.py", "scripts/mental_math.py", "scripts/counting.py"]
 EXTRAS = {
     *HELPERS,
     "scripts/managed.json", "LICENSE", "CHANGELOG.md", "readme.md", "requirements-test.txt",

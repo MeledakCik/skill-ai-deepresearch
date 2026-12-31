@@ -1,6 +1,6 @@
 {
   "name": "deep-research-domain-council",
-  "version": "19.2.0",
+  "version": "19.3.0",
   "description": "Focused skills for deep research, product discovery, databases, APIs, debugging, LLM applications, release and performance engineering, incident response, technical documentation, platform migration, data analysis, web UX, testing, writing, application security, scaffolding, infrastructure, Android, iOS, desktop, accessibility, localization, document extraction, business intelligence, AI video, MCP workspace tools, codebase memory and Hermes Agent.",
   "contextFileName": "GEMINI.md"
 }

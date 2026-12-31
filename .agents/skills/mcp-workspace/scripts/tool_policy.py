@@ -80,16 +80,24 @@ NUMERICAL_CHECKS = {
 }
 
 
-def guide(skill):
-    return f"Prefer {LABEL[OWNERS[skill]]}. {NUMERICAL_CHECKS[skill]} Without tools, recheck each figure."
+def guide(skill, *, legacy=False):
+    check = "Without tools, recheck each figure." if legacy else "No tools? Check bounds, IDs, order."
+    return f"Prefer {LABEL[OWNERS[skill]]}. {NUMERICAL_CHECKS[skill]} {check}"
 
 
 def math_reference():
     return ("# Arithmetic without tools\n\n"
             "Apply only the relevant rule. Confirm inputs, units, period and denominator. Ask when a missing "
             "base or ambiguous separator changes the result. Keep estimates separate from measured facts. "
-            "Never assume that missing values are zero.\n\n" +
-            "\n".join(f"- **{key}** {rule}" for key, rule in mental_math.RULES.items()) +
+            "Never assume that missing values are zero. Clarify ambiguous keys, boundaries and null handling. "
+            "For high-effort GPT-6, prefer the original question and requested field order. Avoid adding "
+            "a counting procedure or forcing JSON unless requested.\n\n" +
+            "\n".join(f"- **{key}** {rule}" for key, rule in
+                      (mental_math.RULES | mental_math.counting.RULES).items()) +
+            "\n\nUse bands and membership only for those exact definitions. Work on one case at a time. "
+            "Follow the requested format. Apply the following only to fixed-width JSON answers. " +
+            mental_math.counting.FORMAT +
+            " Formatting cannot establish numerical correctness. Never fabricate a zero for unknown data."
             "\n\nGroup long lists by stable IDs. Verify each requested field, preserving order. "
             "Recheck only inconsistent fields and any dependent totals. If checks still disagree, report "
             "uncertainty. A self-check is not independent verification. For critical decisions require "
