@@ -812,7 +812,9 @@ def write_zip(out, include_paths, required_paths, label, extra_files=(), skill_a
     print(f"{label} archive ready: {out} ({out.stat().st_size // 1024} KB, {len(names)} files)")
 
 
+HELPERS = ["scripts/task_plan.py", "scripts/tool_policy.py", "scripts/number_check.py"]
 EXTRAS = {
+    *HELPERS,
     "scripts/managed.json", "LICENSE", "CHANGELOG.md", "readme.md", "requirements-test.txt",
     PLUGIN + "/SKILL.md", ".codex-plugin/hooks.json", ".claude-plugin/hooks.json",
     ".claude-plugin/icon.png", ".gemini/extension-hooks.json", ".gemini/settings.json",
@@ -822,7 +824,7 @@ EXTRAS = {
     *("adapters/hosts/" + name + ".md" for name in "chatgpt claude copilot deepseek gemini grok perplexity".split()),
     *("scripts/" + file for file in (
         "managed.py install.py install.sh install.ps1 sync.py test_distribution.py export_site_downloads.py "
-        "cache_guard.py host_cache_guard.py task_plan.py reading_plan.py router.py checkpoint.py codebase_memory.py "
+        "cache_guard.py host_cache_guard.py reading_plan.py router.py checkpoint.py codebase_memory.py "
         "verify_result.py workflow.py performance.py release.py skill_focus.json skill_checks.json contracts.json").split())
 }
 
@@ -832,12 +834,9 @@ def make_zip(output_dir=None):
     write_zip(
         (output_dir or ROOT.parent) / f"{ROOT.name}.zip",
         include_paths,
-        [".claude-plugin/plugin.json"],
+        [".claude-plugin/plugin.json", *HELPERS],
         "Full",
     )
-
-
-HELPERS = ["scripts/task_plan.py", "scripts/tool_policy.py", "scripts/number_check.py"]
 
 
 def make_platform_zip(target, output_dir=None):
@@ -845,7 +844,7 @@ def make_platform_zip(target, output_dir=None):
     write_zip(
         (output_dir or ROOT.parent) / f"{ROOT.name}-{target}.zip",
         [*spec["include"], *HELPERS],
-        spec["required"],
+        [*spec["required"], *HELPERS],
         target.capitalize(),
         [(".gemini/extension-hooks.json", "hooks/hooks.json")] if target == "gemini" else [],
         skill_aliases=spec.get("skill_aliases"),

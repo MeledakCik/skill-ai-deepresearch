@@ -108,6 +108,9 @@ def archives(folder):
         with ZipFile(path) as zipfile:
             members = zipfile.namelist()
             require("LICENSE" in members and len(members) == len(set(members)) and not zipfile.testzip(), name)
+            for helper in sync.HELPERS:
+                require(helper in members and managed.normalized(zipfile.read(helper)) ==
+                        managed.normalized((ROOT / helper).read_bytes()), "Missing or stale " + helper + " in " + name)
             require(all(not Path(k).is_absolute() and ".." not in Path(k).parts
                         and ".council-sync" not in k and "__pycache__" not in k for k in members), name)
 
