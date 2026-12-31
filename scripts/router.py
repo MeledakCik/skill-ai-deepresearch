@@ -21,6 +21,14 @@ def order(names, contracts=CONTRACTS):
     return result
 
 
+def handoffs(names, contracts=CONTRACTS):
+    """Describe only inputs and upstream deliverables in the selected dependency graph."""
+    selected = set(names)
+    return [dict(skill=name, requires=contracts[name]["input"], produces=contracts[name]["output"],
+                 inputs={dep:contracts[dep]["output"] for dep in contracts[name]["after"] if dep in selected})
+            for name in order(names, contracts)]
+
+
 def route(goal, contracts=CONTRACTS):
     """One owner per distinct deliverable. An ordering edge never activates an extra skill."""
     choices, uncertain = {}, []

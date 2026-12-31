@@ -1,0 +1,40 @@
+{
+  "task": "Hitung saldo bersih tanpa alat. Pemasukan 325 dan 275. Biaya 125 dan 75.",
+  "scope": "demo",
+  "revision": "r1",
+  "skill": "business-intelligence",
+  "effect": "read",
+  "without_tools": true,
+  "rows": 4,
+  "budget": {
+    "tokens": 1200,
+    "reserve": 350,
+    "time_ms": 1500,
+    "cost_units": 0
+  },
+  "routes": [],
+  "result_fields": [
+    {
+      "name": "income"
+    },
+    {
+      "name": "cost"
+    },
+    {
+      "name": "net",
+      "after": [
+        "income",
+        "cost"
+      ]
+    }
+  ],
+  "field_review": {
+    "revision": "r1",
+    "attempt": 0,
+    "checks": {
+      "income": "match",
+      "cost": "mismatch",
+      "net": "match"
+    }
+  }
+}

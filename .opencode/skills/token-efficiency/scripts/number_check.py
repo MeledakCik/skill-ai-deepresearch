@@ -90,6 +90,10 @@ def execute(task):
         import task_plan
     if task.get("effect") != "read" or "skill" not in task:
         raise ValueError("Use a named skill and a read-only task")
+    if task.get("denied", False) is not False:
+        return {"status": "stop_denied"}
+    if task_plan.mental_math.requested(task):
+        return {"status": "checkpoint"}
     data = task["measurement"]
     kind = "aggregate" if data["metric"] in ("mean", "sum") else "scalar"
     if task.get("calculation", kind) != kind:

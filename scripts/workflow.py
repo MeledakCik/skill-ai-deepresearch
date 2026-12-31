@@ -27,6 +27,9 @@ def inspect_request(task):
 def compact(task):
     """Retain authoritative fields, remove transcripts and duplicates."""
     return {k: task[k] for k in ("task", "scope", "revision", "effect", "operation", "receipt", "budget",
+            "without_tools", "calculation", "math_method", "result_fields", "field_review",
+            "skill", "missing_inputs", "unknown_base", "zero_denominator", "unclear_units", "locale",
+            "requires_verified", "risk", "complex", "denied", "conflict", "ambiguous", "failed", "rows",
             "constraints", "assumptions", "verified_sources", "unresolved", "next") if k in task}
 
 
@@ -41,7 +44,8 @@ def trace(task, *, approval=None):
         record("blocked", reasons=flags)
         return events
     plan = router.route(task["task"])
-    if plan["next"] == "no_skill" and task.get("calculation") in tool_policy.COMPUTE:
+    if plan["next"] == "no_skill" and (task.get("calculation") in tool_policy.COMPUTE or
+                                      task_plan.mental_math.requested(task)):
         plan = dict(next="review", proposed=[dict(skill="research-data-analysis", after=[])])
     if "skill" in task:
         if task["skill"] not in router.CONTRACTS:
@@ -50,6 +54,11 @@ def trace(task, *, approval=None):
     record("routing", status=plan["next"], candidate_count=len(plan["proposed"]))
     if plan["next"] != "review":
         return events
+    if len(plan["proposed"]) > 1 and task_plan.mental_math.requested(task):
+        for handoff in router.handoffs([item["skill"] for item in plan["proposed"]]):
+            record("handoff", skill=handoff["skill"], after=list(handoff["inputs"]))
+        record("budget", status="checkpoint", reason="isolate numerical deliverable")
+        return events
     # Never persist the task, route arguments, external IDs, file contents or credentials.
     decision = task_plan.plan(task, [item["skill"] for item in plan["proposed"]])
     if task.get("failed"):
@@ -57,6 +66,11 @@ def trace(task, *, approval=None):
     record("budget", status=decision["next"], reserve=decision["reserve"],
            requirement=decision.get("requirement"), capability=decision.get("capability"),
            estimate=decision.get("estimated"))
+    if decision["next"] == "draft":
+        record("manual_calculation", method=decision["math_method"], profile=decision["profile"],
+               batch_size=decision["batch_size"], units=decision["estimated_units"])
+        record("quality_gate", status=("pass" if approval["pass"] is True else "reject") if approval else "unverified")
+        return events
     if decision["next"] not in {"switch_route", "confirm_current_state", "reuse", "verify_receipt"}:
         return events
     if decision["next"] in ("switch_route", "confirm_current_state"):

@@ -1,0 +1,200 @@
+{
+  "previous": {
+    "revision": "854bdbec744477faed07efc9bdce8be7e82e9197",
+    "quick": 80134,
+    "standard": 84094,
+    "files": 102176
+  },
+  "current": {
+    "quick": 58770,
+    "standard": 62730,
+    "files": 101788
+  },
+  "skills": {
+    "deep-research-council": {
+      "files": 8845,
+      "quick": 5806,
+      "standard": 5902
+    },
+    "platform-migration": {
+      "files": 5128,
+      "quick": 4031,
+      "standard": 4132
+    },
+    "research-data-analysis": {
+      "files": 2428,
+      "quick": 1397,
+      "standard": 1489
+    },
+    "web-ui-design": {
+      "files": 4386,
+      "quick": 2376,
+      "standard": 2497
+    },
+    "ui-component-motion": {
+      "files": 3095,
+      "quick": 1972,
+      "standard": 2066
+    },
+    "natural-writing": {
+      "files": 3140,
+      "quick": 2213,
+      "standard": 2330
+    },
+    "academic-writing": {
+      "files": 3033,
+      "quick": 1610,
+      "standard": 1715
+    },
+    "project-scaffolding": {
+      "files": 3447,
+      "quick": 1761,
+      "standard": 1863
+    },
+    "infrastructure-iac": {
+      "files": 3138,
+      "quick": 1650,
+      "standard": 1755
+    },
+    "database-and-storage": {
+      "files": 1919,
+      "quick": 872,
+      "standard": 977
+    },
+    "api-backend-architecture": {
+      "files": 1822,
+      "quick": 893,
+      "standard": 988
+    },
+    "debugging-and-observability": {
+      "files": 1856,
+      "quick": 863,
+      "standard": 989
+    },
+    "ai-llm-engineering": {
+      "files": 2344,
+      "quick": 1135,
+      "standard": 1252
+    },
+    "release-engineering": {
+      "files": 1825,
+      "quick": 819,
+      "standard": 920
+    },
+    "performance-and-cost-engineering": {
+      "files": 1920,
+      "quick": 810,
+      "standard": 919
+    },
+    "incident-response-and-forensics": {
+      "files": 2093,
+      "quick": 861,
+      "standard": 976
+    },
+    "technical-docs-and-adr": {
+      "files": 1794,
+      "quick": 885,
+      "standard": 992
+    },
+    "product-discovery-and-specs": {
+      "files": 1973,
+      "quick": 885,
+      "standard": 993
+    },
+    "android-compose": {
+      "files": 2508,
+      "quick": 1490,
+      "standard": 1604
+    },
+    "skill-development-and-evaluation": {
+      "files": 2185,
+      "quick": 1140,
+      "standard": 1244
+    },
+    "agent-evaluation-observability": {
+      "files": 2496,
+      "quick": 1372,
+      "standard": 1495
+    },
+    "skill-security-audit": {
+      "files": 2507,
+      "quick": 1390,
+      "standard": 1501
+    },
+    "application-security": {
+      "files": 2868,
+      "quick": 1429,
+      "standard": 1545
+    },
+    "software-testing": {
+      "files": 3334,
+      "quick": 1919,
+      "standard": 2019
+    },
+    "ai-video-production": {
+      "files": 2473,
+      "quick": 1549,
+      "standard": 1641
+    },
+    "token-efficiency": {
+      "files": 4810,
+      "quick": 3674,
+      "standard": 3801
+    },
+    "mcp-server-development": {
+      "files": 2173,
+      "quick": 1225,
+      "standard": 1315
+    },
+    "mcp-workspace": {
+      "files": 3202,
+      "quick": 1961,
+      "standard": 2078
+    },
+    "codebase-memory": {
+      "files": 2521,
+      "quick": 1511,
+      "standard": 1614
+    },
+    "hermes-agent": {
+      "files": 2430,
+      "quick": 1523,
+      "standard": 1633
+    },
+    "ios-development": {
+      "files": 1754,
+      "quick": 900,
+      "standard": 1012
+    },
+    "desktop-development": {
+      "files": 1769,
+      "quick": 842,
+      "standard": 951
+    },
+    "accessibility-engineering": {
+      "files": 1698,
+      "quick": 839,
+      "standard": 936
+    },
+    "document-intelligence": {
+      "files": 1699,
+      "quick": 842,
+      "standard": 948
+    },
+    "business-intelligence": {
+      "files": 1767,
+      "quick": 874,
+      "standard": 978
+    },
+    "localization-engineering": {
+      "files": 1766,
+      "quick": 893,
+      "standard": 999
+    },
+    "usage-limit-recovery": {
+      "files": 3642,
+      "quick": 2558,
+      "standard": 2661
+    }
+  }
+}

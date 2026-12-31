@@ -1,6 +1,11 @@
 """Choose the least costly suitable authorized route; do not grant permissions or run commands."""
 import re
 
+if __package__:
+    from . import mental_math
+else:
+    import mental_math
+
 GROUPS = {
     "source": "deep-research-council academic-writing platform-migration",
     "document": "document-intelligence natural-writing technical-docs-and-adr product-discovery-and-specs ai-video-production",
@@ -34,8 +39,61 @@ NUMERIC = re.compile(r"\b(?:calculate|compute|sum|average|percentage|percentile|
 TABULAR = re.compile(r"\b(?:rows?|tables?|group(?:ed)?|records?|dataset|csv|tabel|baris|kelompok|rekaman)\b", re.I)
 
 
+NUMERICAL_CHECKS = {
+    "deep-research-council": "Match denominators across sources.",
+    "academic-writing": "Reconcile sample sizes per table.",
+    "platform-migration": "Count overlaps once per phase.",
+    "document-intelligence": "Match line totals to invoice totals.",
+    "natural-writing": "Preserve quantities and units.",
+    "technical-docs-and-adr": "Recheck example outputs.",
+    "product-discovery-and-specs": "State the baseline and target window.",
+    "ai-video-production": "Check frame rate and cut lengths.",
+    "research-data-analysis": "Recheck weights and missing rows.",
+    "database-and-storage": "Check join multiplicity by key.",
+    "business-intelligence": "Pool counts before dividing.",
+    "performance-and-cost-engineering": "Match billing units and intervals.",
+    "web-ui-design": "Fit gaps and widths to the viewport.",
+    "ui-component-motion": "Include delay in total duration.",
+    "accessibility-engineering": "Check contrast before rounding.",
+    "localization-engineering": "Confirm decimal and group marks.",
+    "software-testing": "Separate skips from passes.",
+    "android-compose": "Check density before converting dp.",
+    "ios-development": "Distinguish points from pixels.",
+    "desktop-development": "Recheck scale per display.",
+    "api-backend-architecture": "Count unique IDs across pages.",
+    "mcp-server-development": "Pair request and response IDs.",
+    "project-scaffolding": "Exclude generated files from counts.",
+    "agent-evaluation-observability": "Pair scores by case ID.",
+    "debugging-and-observability": "Check overlapping span times.",
+    "incident-response-and-forensics": "Normalize times to UTC first.",
+    "ai-llm-engineering": "Separate cached and billed tokens.",
+    "token-efficiency": "Label estimates and rounding level.",
+    "usage-limit-recovery": "Check reset zone and remaining quota.",
+    "skill-development-and-evaluation": "Separate gains and regressions.",
+    "release-engineering": "Reconcile changes per file.",
+    "skill-security-audit": "Count distinct findings per scope.",
+    "application-security": "Group findings by affected control.",
+    "infrastructure-iac": "Check peak and steady capacity.",
+    "codebase-memory": "Count only current revisions.",
+    "hermes-agent": "Separate usage per active profile.",
+    "mcp-workspace": "Count confirmed actions once.",
+}
+
+
 def guide(skill):
-    return f"Prefer {LABEL[OWNERS[skill]]}. For numbers, use exact arithmetic or a read-only query. Check units and recompute independently."
+    return f"Prefer {LABEL[OWNERS[skill]]}. {NUMERICAL_CHECKS[skill]} Without tools, recheck each figure."
+
+
+def math_reference():
+    return ("# Arithmetic without tools\n\n"
+            "Apply only the relevant rule. Confirm inputs, units, period and denominator. Ask when a missing "
+            "base or ambiguous separator changes the result. Keep estimates separate from measured facts. "
+            "Never assume that missing values are zero.\n\n" +
+            "\n".join(f"- **{key}** {rule}" for key, rule in mental_math.RULES.items()) +
+            "\n\nGroup long lists by stable IDs. Verify each requested field, preserving order. "
+            "Recheck only inconsistent fields and any dependent totals. If checks still disagree, report "
+            "uncertainty. A self-check is not independent verification. For critical decisions require "
+            "external evidence. Do not bypass a denied operation.\n")
 
 
 def focus(skill, kind, method):

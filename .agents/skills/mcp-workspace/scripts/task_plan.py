@@ -4,9 +4,9 @@ import json
 import sys
 
 if __package__:
-    from . import tool_policy
+    from . import tool_policy, mental_math
 else:
-    import tool_policy
+    import tool_policy, mental_math
 
 
 EXAMPLE = {
@@ -95,6 +95,14 @@ def plan(task, skills=()):
 
     if not skills and "skill" in task:
         skills = [task["skill"]]
+    if mental_math.requested(task):
+        if any(name not in tool_policy.OWNERS for name in skills):
+            raise ValueError("Unknown skill")
+        if effect != "read" or task.get("failed") or len(skills) > 1:
+            return dict(result, next="checkpoint", reason="review operation and dependencies")
+        if task.get("calculation") is not None and task["calculation"] not in tool_policy.COMPUTE:
+            raise ValueError("Unsupported calculation type")
+        return dict(result, **mental_math.draft(task, result["depth"], capacity))
     typed_numeric = (any("capability" in row for row in task.get("routes", []))
                      and tool_policy.NUMERIC.search(result["task"]))
     if skills or task.get("calculation") is not None or typed_numeric:
@@ -183,7 +191,12 @@ def main():
         if args.example:
             data = EXAMPLE
         else:
-            task = json.load(sys.stdin)
+            def unique(pairs):
+                data = dict(pairs)
+                if len(data) != len(pairs):
+                    raise ValueError("Duplicate task field")
+                return data
+            task = json.load(sys.stdin, object_pairs_hook=unique)
             data = plan(task)
             if "steps" in task and data["next"] in ("confirm_current_state", "switch_route"):
                 data["suggested_groups"] = batches(task["steps"])

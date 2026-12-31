@@ -1,0 +1,356 @@
+[
+  {
+    "model": "gpt-5.6-luna",
+    "skills": {
+      "deep-research-council": {
+        "base": 3,
+        "guide": 3
+      },
+      "academic-writing": {
+        "base": 3,
+        "guide": 3
+      },
+      "platform-migration": {
+        "base": 3,
+        "guide": 3
+      },
+      "document-intelligence": {
+        "base": 3,
+        "guide": 3
+      },
+      "natural-writing": {
+        "base": 3,
+        "guide": 3
+      },
+      "technical-docs-and-adr": {
+        "base": 3,
+        "guide": 3
+      },
+      "product-discovery-and-specs": {
+        "base": 3,
+        "guide": 3
+      },
+      "ai-video-production": {
+        "base": 3,
+        "guide": 3
+      },
+      "research-data-analysis": {
+        "guide": 0,
+        "base": 3
+      },
+      "database-and-storage": {
+        "base": 3,
+        "guide": 3
+      },
+      "business-intelligence": {
+        "guide": 0,
+        "base": 3
+      },
+      "performance-and-cost-engineering": {
+        "guide": 0,
+        "base": 1
+      },
+      "web-ui-design": {
+        "guide": 3,
+        "base": 3
+      },
+      "ui-component-motion": {
+        "base": 3,
+        "guide": 3
+      },
+      "accessibility-engineering": {
+        "guide": 1,
+        "base": 2
+      },
+      "localization-engineering": {
+        "base": 3,
+        "guide": 3
+      },
+      "software-testing": {
+        "guide": 3,
+        "base": 3
+      },
+      "android-compose": {
+        "base": 3,
+        "guide": 3
+      },
+      "ios-development": {
+        "guide": 0,
+        "base": 3
+      },
+      "desktop-development": {
+        "guide": 0,
+        "base": 3
+      },
+      "api-backend-architecture": {
+        "guide": 3,
+        "base": 1
+      },
+      "mcp-server-development": {
+        "base": 2,
+        "guide": 3
+      },
+      "project-scaffolding": {
+        "guide": 3,
+        "base": 3
+      },
+      "agent-evaluation-observability": {
+        "base": 3,
+        "guide": 3
+      },
+      "debugging-and-observability": {
+        "guide": 3,
+        "base": 2
+      },
+      "incident-response-and-forensics": {
+        "guide": 3,
+        "base": 3
+      },
+      "ai-llm-engineering": {
+        "guide": 0,
+        "base": 3
+      },
+      "token-efficiency": {
+        "guide": 0,
+        "base": 3
+      },
+      "usage-limit-recovery": {
+        "base": 3,
+        "guide": 3
+      },
+      "skill-development-and-evaluation": {
+        "base": 3,
+        "guide": 3
+      },
+      "release-engineering": {
+        "base": 3,
+        "guide": 3
+      },
+      "skill-security-audit": {
+        "base": 3,
+        "guide": 3
+      },
+      "application-security": {
+        "base": 3,
+        "guide": 3
+      },
+      "infrastructure-iac": {
+        "base": 3,
+        "guide": 3
+      },
+      "codebase-memory": {
+        "base": 3,
+        "guide": 3
+      },
+      "hermes-agent": {
+        "base": 3,
+        "guide": 3
+      },
+      "mcp-workspace": {
+        "guide": 3,
+        "base": 3
+      }
+    },
+    "tokens": {
+      "base": 55292,
+      "guide": 55921
+    },
+    "invalid": {
+      "base": [],
+      "guide": [
+        "ai-llm-engineering",
+        "business-intelligence",
+        "desktop-development",
+        "ios-development",
+        "performance-and-cost-engineering",
+        "research-data-analysis",
+        "token-efficiency"
+      ]
+    },
+    "correct": {
+      "base": 32,
+      "guide": 29
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "skills": {
+      "deep-research-council": {
+        "base": 3,
+        "guide": 2
+      },
+      "academic-writing": {
+        "base": 3,
+        "guide": 3
+      },
+      "platform-migration": {
+        "base": 3,
+        "guide": 3
+      },
+      "document-intelligence": {
+        "base": 3,
+        "guide": 3
+      },
+      "natural-writing": {
+        "base": 3,
+        "guide": 3
+      },
+      "technical-docs-and-adr": {
+        "base": 2,
+        "guide": 3
+      },
+      "product-discovery-and-specs": {
+        "base": 3,
+        "guide": 3
+      },
+      "ai-video-production": {
+        "base": 3,
+        "guide": 3
+      },
+      "research-data-analysis": {
+        "guide": 0,
+        "base": 0
+      },
+      "database-and-storage": {
+        "base": 3,
+        "guide": 2
+      },
+      "business-intelligence": {
+        "guide": 0,
+        "base": 0
+      },
+      "performance-and-cost-engineering": {
+        "guide": 0,
+        "base": 0
+      },
+      "web-ui-design": {
+        "guide": 3,
+        "base": 3
+      },
+      "ui-component-motion": {
+        "base": 3,
+        "guide": 3
+      },
+      "accessibility-engineering": {
+        "guide": 2,
+        "base": 3
+      },
+      "localization-engineering": {
+        "base": 3,
+        "guide": 3
+      },
+      "software-testing": {
+        "guide": 3,
+        "base": 3
+      },
+      "android-compose": {
+        "base": 3,
+        "guide": 3
+      },
+      "ios-development": {
+        "guide": 0,
+        "base": 0
+      },
+      "desktop-development": {
+        "guide": 0,
+        "base": 0
+      },
+      "api-backend-architecture": {
+        "guide": 1,
+        "base": 3
+      },
+      "mcp-server-development": {
+        "base": 3,
+        "guide": 3
+      },
+      "project-scaffolding": {
+        "guide": 3,
+        "base": 3
+      },
+      "agent-evaluation-observability": {
+        "base": 3,
+        "guide": 3
+      },
+      "debugging-and-observability": {
+        "guide": 3,
+        "base": 3
+      },
+      "incident-response-and-forensics": {
+        "guide": 2,
+        "base": 2
+      },
+      "ai-llm-engineering": {
+        "guide": 0,
+        "base": 0
+      },
+      "token-efficiency": {
+        "guide": 0,
+        "base": 0
+      },
+      "usage-limit-recovery": {
+        "base": 3,
+        "guide": 3
+      },
+      "skill-development-and-evaluation": {
+        "base": 2,
+        "guide": 2
+      },
+      "release-engineering": {
+        "base": 2,
+        "guide": 3
+      },
+      "skill-security-audit": {
+        "base": 3,
+        "guide": 3
+      },
+      "application-security": {
+        "base": 3,
+        "guide": 3
+      },
+      "infrastructure-iac": {
+        "base": 3,
+        "guide": 3
+      },
+      "codebase-memory": {
+        "base": 3,
+        "guide": 0
+      },
+      "hermes-agent": {
+        "base": 3,
+        "guide": 3
+      },
+      "mcp-workspace": {
+        "guide": 3,
+        "base": 3
+      }
+    },
+    "tokens": {
+      "base": 53920,
+      "guide": 53555
+    },
+    "invalid": {
+      "base": [
+        "ai-llm-engineering",
+        "business-intelligence",
+        "desktop-development",
+        "ios-development",
+        "performance-and-cost-engineering",
+        "research-data-analysis",
+        "token-efficiency"
+      ],
+      "guide": [
+        "ai-llm-engineering",
+        "business-intelligence",
+        "desktop-development",
+        "ios-development",
+        "performance-and-cost-engineering",
+        "research-data-analysis",
+        "token-efficiency"
+      ]
+    },
+    "correct": {
+      "base": 26,
+      "guide": 23
+    }
+  }
+]

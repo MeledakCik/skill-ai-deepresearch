@@ -23,6 +23,17 @@ def packet(name, task, limit=3400, *, decision=None):
         return {"next": "stop_denied"}
     if task.get("ambiguous", False) is not False:
         return {"next": "clarify"}
+    if task_plan.mental_math.requested(task):
+        selected = task_plan.plan(task, [name])
+        out = dict(next="checkpoint", reference=None, estimated_units=0, depth=level, skill=name)
+        if selected["next"] in ("clarify", "await_review"):
+            return dict(out, next=selected["next"])
+        if selected["next"] != "draft" or (decision and decision.get("next") != "draft"):
+            return out
+        out["estimated_units"] = selected["estimated_units"]
+        if out["estimated_units"] <= task_plan.units(limit):
+            out.update(next="inspect", instructions=selected["instructions"], verification="unverified")
+        return out
     root = sync.ROOT / "skills" / name
     body = (root / "SKILL.md").read_text(encoding="utf8")
     core, _, references = body.partition("## References (open only the one you need)")
@@ -31,12 +42,18 @@ def packet(name, task, limit=3400, *, decision=None):
     # Keep the complete scope, safety conditions and verification guidance at every depth.
     matches = re.findall(r"\| `(references/[^\x60]+\.md)` \| (.*?) \|", references)
     labels = dict(matches)
+    labels.pop("references/math.md", None)  # Only on request for arithmetic.
     ranked = sorted(labels, key=lambda f: (-len(terms(goal) & terms(labels[f] + " " + f)), f))
     chosen = None
     if level in ("deep", "critical") and ranked:
         preferred = ranked[0]
         if terms(goal) & terms(labels[preferred] + " " + preferred) or len(ranked) == 1:
             chosen = preferred
+    if level in ("quick", "standard"):
+        # Routing already selected this skill. Keep its scope and evidence rules, skip discovery metadata.
+        core, _ = sync.frontmatter(core)
+        if task.get("calculation") is None and not tool_policy.NUMERIC.search(goal) and not re.search(r"\d", goal):
+            core = core.replace(tool_policy.guide(name), f"Prefer {tool_policy.LABEL[tool_policy.OWNERS[name]]}.")
     if level == "quick":
         # Do not load the reference table or optional examples for a bounded request.
         core = "\n\n".join(block for block in core.split("\n\n")
@@ -86,7 +103,7 @@ def main():
     parser.add_argument("--depth", choices=["quick", "standard", "deep", "critical"], default="standard")
     parser.add_argument("--limit", type=int, default=3400, help="Local input units, estimated as UTF-8 bytes / 3")
     args = parser.parse_args()
-    task = dict(task=args.task, simple=args.depth == "quick", complex=args.depth == "deep",
+    task = dict(task_plan.EXAMPLE, task=args.task, simple=args.depth == "quick", complex=args.depth == "deep",
                 risk=args.depth, effect="read")
     result = packet(args.skill, task, args.limit)
     print(json.dumps(result, ensure_ascii=False, indent=2))

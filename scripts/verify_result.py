@@ -9,10 +9,10 @@ from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 if __package__:
-    from . import managed, tool_policy
+    from . import managed, tool_policy, mental_math
     from .number_check import compute, number, unique
 else:
-    import managed, tool_policy
+    import managed, tool_policy, mental_math
     from number_check import compute, number, unique
 
 
@@ -98,7 +98,8 @@ def gate(response, review_path, trusted_digest, *, task=None):
         review = json.loads(raw, object_pairs_hook=unique)
         if task is not None and review.get("task_sha256") != task_digest(task):
             return {"pass": False, "errors": ["review_task_mismatch"]}
-        if task is not None and tool_policy.requirement(task, []) in tool_policy.COMPUTE and not any(
+        if task is not None and (mental_math.requested(task) or
+                                 tool_policy.requirement(task, []) in tool_policy.COMPUTE) and not any(
                 fact["kind"] == "data" for fact in review["required"].values()):
             return {"pass": False, "errors": ["missing_calculation"]}
         if (response.keys() != {"author", "items"} or not review["reviewer"].strip() or not response["author"].strip()

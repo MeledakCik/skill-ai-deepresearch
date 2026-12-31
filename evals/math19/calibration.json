@@ -1,0 +1,23 @@
+{
+  "cases_sha256": "f644150a530388b5048c517aba153d2e3c87bd950a80196cc70bedf7b4b94d23",
+  "runs": [
+    {
+      "model": "gpt-5.6-luna",
+      "attempts": 72,
+      "valid": 60,
+      "correct": 60,
+      "high_confidence_errors": 0,
+      "mean_confidence": 100.0,
+      "brier": 0.0
+    },
+    {
+      "model": "gpt-6-luna",
+      "attempts": 72,
+      "valid": 60,
+      "correct": 44,
+      "high_confidence_errors": 16,
+      "mean_confidence": 99.77,
+      "brier": 0.26369
+    }
+  ]
+}
