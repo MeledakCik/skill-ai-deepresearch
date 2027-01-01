@@ -27,14 +27,52 @@ RULES = {
 FORMAT = ("Return each input ID exactly once. Keep the requested field order and types, including zero. "
           "No extra keys, prose or code fences in a JSON-only response.")
 CUE = "Check row vs unique key, boundaries and field order."
+HIGH_CHECK = ("No tools. Reset for each case. Check each result against the original inputs "
+              "and the requested field order.")
+HIGH_THREE = ("No tools. For each case mark the lists containing each distinct key once. Keep case and leading "
+              "zeros. Separate keys in all three from keys in exactly two. Include the former once in 'at least two'. "
+              "Check each requested field in order.")
 SET_WORDS = re.compile(r"\b(?:distinct|unique|union|intersection|duplicates?|shared keys?|deduplicat\w*|"
                        r"unik|duplikat|irisan|himpunan|gabungan kode|anggota bersama|kode berbeda)\b", re.I)
 COUNT_WORDS = re.compile(r"\b(?:counts?|tally|how many|below|above|fewer than|at least|at most|threshold|"
                          r"jumlah baris|berapa banyak|paling sedikit|maksimal|kurang dari|lebih dari|setidaknya|"
                          r"tepat pada|frekuensi|ambang|batas nilai|berapa yang|berapa kali)\b|[<>]=?|[≤≥]", re.I)
+THREE_LISTS = re.compile(
+    r"\b(?:(?:three|all three|3|ketiga|tiga)\s+(?:sets?|lists?|exports?|groups?|daftar|himpunan|kelompok)|"
+    r"(?:sets?|lists?|groups?|daftar|himpunan|kelompok|irisan|intersection of)\s+a\s*,\s*b\s*,?\s*(?:and\s+|dan\s+|&\s*)?c|"
+    r"a\s*∩\s*b\s*∩\s*c)\b",
+    re.I)
+DISTINCT_COUNT = re.compile(r"\b(?:overlap|intersect\w*|common (?:keys?|codes?)|in all three|"
+                            r"exactly (?:two|one)|at least two|tepat (?:dua|satu)|minimal dua|setidaknya dua|"
+                            r"muncul di|ada di|kode yang sama)\b", re.I)
+AMBIGUOUS_TWO = re.compile(r"\b(?:in (?:two|2) (?:of (?:the )?(?:three|3) )?(?:lists|sets|groups)|"
+                           r"di (?:dua|2) (?:dari (?:tiga|3) )?(?:daftar|himpunan|kelompok))\b", re.I)
+NON_LITERAL = re.compile(r"\b(?:case[- ]insensitive|ignore case|fold case|lowercase|uppercase|"
+                         r"strip leading zeros|abaikan (?:perbedaan )?huruf|tanpa membedakan|"
+                         r"tidak peka|hapus nol di depan|samakan kapitalisasi)\b", re.I)
+
+
+def three_lists(text):
+    """Route unique membership questions only. Three lists of numbers can also be summed."""
+    return bool(THREE_LISTS.search(text) and
+                ("∩" in text or SET_WORDS.search(text) or DISTINCT_COUNT.search(text) or AMBIGUOUS_TWO.search(text)))
+
+
+def ambiguous_pair(text):
+    """A bare 'in two lists' can include or exclude triple matches."""
+    if not three_lists(text):
+        return False
+    for match in AMBIGUOUS_TWO.finditer(text):
+        before, after = text[:match.start()].strip(), text[match.end():].strip(" ,")
+        if not (re.search(r"\b(?:only|exactly|hanya|tepat)$", before, re.I)
+                or re.match(r"(?:only|exactly|including|excluding|saja|termasuk|kecuali)\b", after, re.I)):
+            return True
+    return False
 
 
 def select(text, method, variant=None):
+    if method == "sets" and variant == "overlap":
+        return variant
     if variant is not None:
         valid = {"classify": ("compare", "exclusive", "classify", "bands"),
                  "sets": ("two_sets", "grouped", "sets", "membership")}
@@ -55,7 +93,8 @@ def select(text, method, variant=None):
 
 
 def instructions(text, method, fallback, variant=None):
-    rule = RULES.get(select(text, method, variant), fallback)
+    selected = select(text, method, variant)
+    rule = HIGH_THREE if selected == "overlap" else RULES.get(selected, fallback)
     return rule + " " + FORMAT
 
 
@@ -109,8 +148,8 @@ def bands(rows, lower, upper):
     return result
 
 
-def membership(groups):
-    """Count A only, A and B (including C), and membership of at least two lists."""
+def regions(groups):
+    """Count each string once in exactly one of the seven nonempty regions."""
     if type(groups) is not dict or groups.keys() != {"A", "B", "C"}:
         raise ValueError("Expected lists A, B and C")
     table = {}
@@ -123,17 +162,44 @@ def membership(groups):
             if type(key) is not str:
                 raise ValueError("Use string keys or null")
             table.setdefault(key, set()).add(name)
-    return [sum(names == {"A"} for names in table.values()),
-            sum({"A", "B"} <= names for names in table.values()),
-            sum(len(names) >= 2 for names in table.values())]
+    counts = dict.fromkeys(("a", "b", "c", "ab", "ac", "bc", "abc"), 0)
+    for names in table.values():
+        counts["".join(sorted(names)).lower()] += 1
+    return counts
 
 
-def verify(raw, inputs, ids):
-    """Opt-in external recomputation, limited to the two documented triple definitions."""
-    answers = parse(raw, ids)
+def overlap(groups, fields):
+    """Select counts in the caller's exact order. Null is excluded. Strings are never coerced."""
+    parts = regions(groups)
+    one = parts["a"] + parts["b"] + parts["c"]
+    two = parts["ab"] + parts["ac"] + parts["bc"]
+    three = parts["abc"]
+    totals = {key + "_only": parts[key] for key in ("a", "b", "c", "ab", "ac", "bc")}
+    totals.update({key: parts[key] + three for key in ("ab", "ac", "bc")})
+    totals.update(abc=three, exactly_one=one, exactly_two=two, at_least_two=two+three, union=one+two+three)
+    if (type(fields) is not list or not fields or any(type(f) is not str or f not in totals for f in fields)
+            or len(fields) != len(set(fields))):
+        raise ValueError("Specify distinct supported overlap fields in output order")
+    return [totals[key] for key in fields]
+
+
+def membership(groups):
+    """Original 19.3 field order."""
+    return overlap(groups, ["a_only", "ab", "at_least_two"])
+
+
+def verify(raw, inputs, ids, width=3):
+    """External recomputation only. Never pass its output to a model under evaluation."""
+    answers = parse(raw, ids, width)
     if type(inputs) is not dict or type(inputs.get("cases")) is not dict or set(inputs["cases"]) != set(ids):
         raise ValueError("Require one input per case ID")
-    if inputs.get("method") == "bands" and set(inputs) == {"method", "cases", "lower", "upper"}:
+    if inputs.get("method") == "overlap" and set(inputs) == {"method", "cases", "fields"}:
+        if type(inputs["fields"]) is not list or len(inputs["fields"]) != width:
+            raise ValueError("Expected one field name per result")
+        expected = {k: overlap(rows, inputs["fields"]) for k, rows in inputs["cases"].items()}
+    elif width != 3:
+        raise ValueError("Bands and membership require three fields")
+    elif inputs.get("method") == "bands" and set(inputs) == {"method", "cases", "lower", "upper"}:
         expected = {k: bands(rows, inputs["lower"], inputs["upper"]) for k, rows in inputs["cases"].items()}
     elif inputs.get("method") == "membership" and set(inputs) == {"method", "cases"}:
         expected = {k: membership(rows) for k, rows in inputs["cases"].items()}
@@ -154,10 +220,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         if args.verify:
-            if args.width != 3 or args.verify is sys.stdin:
-                parser.error("Verification needs a separate input file and three integer fields")
+            if args.verify is sys.stdin:
+                parser.error("Verification needs a separate input file")
             with args.verify as stream:
-                errors = verify(sys.stdin.read(), json.load(stream, object_pairs_hook=unique_object), args.ids)
+                errors = verify(sys.stdin.read(), json.load(stream, object_pairs_hook=unique_object), args.ids, args.width)
             print(json.dumps(dict(format="valid", arithmetic="mismatch" if errors else "matched", fields=errors)))
             sys.exit(1 if errors else 0)
         elif args.validate:

@@ -1,6 +1,14 @@
 # Arithmetic without tools
 
-Apply only the relevant rule. Confirm inputs, units, period and denominator. Ask when a missing base or ambiguous separator changes the result. Keep estimates separate from measured facts. Never assume that missing values are zero. Clarify ambiguous keys, boundaries and null handling. For high-effort GPT-6, prefer the original question and requested field order. Avoid adding a counting procedure or forcing JSON unless requested.
+Apply only the relevant rule. Confirm inputs, units, period and denominator. Ask when a missing base or ambiguous separator changes the result. Keep estimates separate from measured facts. Never assume that missing values are zero. Clarify ambiguous keys, boundaries and null handling. For high-effort GPT-6, keep the request short and avoid forcing JSON unless requested.
+
+## Three lists
+
+No tools. For each case mark the lists containing each distinct key once. Keep case and leading zeros. Separate keys in all three from keys in exactly two. Include the former once in 'at least two'. Check each requested field in order. Follow an explicit normalization policy instead if supplied. Ask if 'in two' is ambiguous. A pairwise intersection includes triple matches unless excluded. Check that exactly two plus all three equals at least two. Consider one case per request for longer lists when the budget allows. Keep each key together across all lists when splitting long inputs. Use this guidance only for membership counts. For sums or joins preserve row multiplicity.
+
+## Other calculations
+
+No tools. Reset for each case. Check each result against the original inputs and the requested field order.
 
 - **classify** Filter ineligible rows first. Keep duplicate rows unless distinct counting was requested. Check equality at each boundary. Tally each predicate separately. Reconcile totals only for disjoint, exhaustive buckets.
 - **sets** Build one membership table per case, one entry per distinct key. Preserve type, case and leading zeros. A repeated key contributes once per group. Apply the stated null policy. Count overlaps once, even across three groups.

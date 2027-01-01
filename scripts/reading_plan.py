@@ -35,6 +35,8 @@ def packet(name, task, limit=3400, *, decision=None):
             out.update(next="inspect", instructions=selected["instructions"], verification="unverified")
             if "response_schema" in selected:
                 out["response_schema"] = selected["response_schema"]
+            if selected.get("batch_unit") == "case":
+                out.update(batch_size=selected["batch_size"], batch_unit="case")
         return out
     root = sync.ROOT / "skills" / name
     body = (root / "SKILL.md").read_text(encoding="utf8")
@@ -105,9 +107,11 @@ def main():
     parser.add_argument("task")
     parser.add_argument("--depth", choices=["quick", "standard", "deep", "critical"], default="standard")
     parser.add_argument("--limit", type=int, default=3400, help="Local input units, estimated as UTF-8 bytes / 3")
+    parser.add_argument("--model", help="Host model for planning only. No model is invoked.")
+    parser.add_argument("--effort", choices=["low", "medium", "high"], help="Reasoning level set by the host")
     args = parser.parse_args()
     task = dict(task_plan.EXAMPLE, task=args.task, simple=args.depth == "quick", complex=args.depth == "deep",
-                risk=args.depth, effect="read")
+                risk=args.depth, effect="read", model=args.model, effort=args.effort)
     result = packet(args.skill, task, args.limit)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(result["next"] != "inspect")

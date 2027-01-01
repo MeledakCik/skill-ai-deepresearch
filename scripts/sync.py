@@ -629,7 +629,7 @@ def build_skills(body, version):
             write(f"skills/{name}/references/{fname}", shared[fname] + "\n")
             rows.append(f"| `references/{fname}` | {WHEN.get(key, key)} |")
         write(f"skills/{name}/references/math.md", tool_policy.math_reference())
-        rows.append("| `references/math.md` | Counts, sets, IDs |")
+        rows.append("| `references/math.md` | Counts & overlaps |")
         # Keep previously distributed reference paths usable without loading duplicate rules.
         for old in spec.get("former_design_refs", []):
             target = ref_filename("F", secs["F"])

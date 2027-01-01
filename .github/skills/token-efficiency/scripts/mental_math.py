@@ -41,8 +41,9 @@ def requested(task):
         raise ValueError("Use a boolean without_tools")
     manual = task.get("without_tools", False) or bool(re.search(
         r"\b(?:tanpa (?:alat|kalkulator|tools?)|without (?:tools?|a calculator)|no tools)\b", task["task"], re.I)
-        and re.search(r"\b(?:hitung\w*|jumlah(?:kan)?|berapa|calculate|add|counts?|sum|average|divide|multiply|tally|how many)\b",
-                      task["task"], re.I))
+        and (re.search(r"\b(?:hitung\w*|jumlah(?:kan)?|berapa|calculate|add|counts?|sum|average|divide|multiply|tally|how many)\b",
+                       task["task"], re.I) or
+             (counting.three_lists(task["task"]) and re.match(r"\s*(?:irisan|intersection)\b", task["task"], re.I))))
     if not manual and any(field in task for field in ("case_ids", "answer_width", "count_variant")):
         raise ValueError("Select without_tools for a manual counting contract")
     return manual
@@ -55,7 +56,7 @@ def operation(task):
             raise ValueError("Unsupported arithmetic operation")
         return requested
     for name, pattern in SIGNALS.items():
-        if name == "sets" and counting.SET_WORDS.search(task["task"]):
+        if name == "sets" and (counting.SET_WORDS.search(task["task"]) or counting.three_lists(task["task"])):
             return name
         if name == "classify" and counting.COUNT_WORDS.search(task["task"]):
             return name
@@ -130,11 +131,18 @@ def draft(task, level, available):
     if type(rows) is not int or rows < 1:
         raise ValueError("Use a positive row count")
     method = operation(task)
+    variant = task.get("count_variant")
+    overlap = method == "sets" and (variant == "overlap" or (variant is None and counting.three_lists(task["task"])))
+    if overlap and counting.ambiguous_pair(task["task"]):
+        return dict(next="clarify", reason="exactly two lists or at least two lists?")
+    literal = not counting.NON_LITERAL.search(task["task"])
+    if not literal and variant in ("membership", "overlap"):
+        return dict(next="clarify", reason="literal key rules conflict with requested normalization")
     profile = task.get("math_profile", "compact")
     legacy = profile == "experiment"
     typed = "case_ids" in task or "answer_width" in task or profile == "checked"
     free = not typed and not any(k in task for k in ("count_variant", "result_fields", "field_review"))
-    # The high-effort paired run favored the request alone. Keep explicit contracts and repairs.
+    # Avoid a forced schema on high effort. Keep explicit contracts and field repairs.
     if (free and "math_profile" not in task and task.get("model") == "gpt-6-luna"
             and task.get("effort") == "high"):
         profile = "plain"
@@ -153,22 +161,32 @@ def draft(task, level, available):
     elif legacy:
         profile = PROFILES.get(task.get("model"), "compact")
     size = 3 if method in ("sets", "classify", "stats") or profile == "audit" else 5
-    if rows > 12 * size:
+    # A case spans all three lists. Never split rows or start additional requests automatically.
+    single_case = (overlap and literal and free and profile == "plain" and
+                   task.get("model") == "gpt-6-luna" and task.get("effort") == "high" and 36 <= rows <= 48)
+    if rows > 12 * size and overlap and not single_case:
+        return dict(next="checkpoint", reason="keep each key together across all three lists when splitting",
+                    batch_unit="case", batch_size=1)
+    if rows > 12 * size and not single_case:
         return dict(next="checkpoint", reason="split inputs before calculating", batch_size=size)
     targets = {}
     schema_size = 0
     if free and profile == "plain":
-        text = "No tools. Solve each case independently. Return the requested fields in order."
+        text = counting.HIGH_THREE if overlap and literal else counting.HIGH_CHECK
     elif typed:
-        text = counting.instructions(task["task"], method, RULES[method], task.get("count_variant"))
+        text = counting.instructions(task["task"], method, RULES[method], "overlap" if overlap else variant)
         targets["response_schema"] = contract
         schema_size = len(json.dumps(contract).encode())
     elif not legacy and profile == "compact" and method in ("classify", "sets"):
-        text = counting.RULES[counting.select(task["task"], method, task.get("count_variant"))]
+        selected = counting.select(task["task"], method, variant)
+        text = counting.HIGH_THREE if overlap else counting.RULES[selected]
     else:
         if "count_variant" in task:
             raise ValueError("Counting variants require a counting method and compact or checked profile")
         text = guidance(method, profile)
+    if method == "sets" and not literal and not legacy:
+        text = ("Use the requested normalization before marking membership once per key and list. "
+                "Preserve the requested output order.") + (" " + counting.FORMAT if typed else "")
     if "result_fields" in task or "field_review" in task:
         targets = recheck(task["result_fields"], task.get("field_review"), task["revision"])
         if "next" in targets:
@@ -179,6 +197,8 @@ def draft(task, level, available):
     units = (len(text.encode()) + schema_size + 2) // 3
     if units > available:
         return dict(next="checkpoint", reason="preserve verification reserve")
-    return dict(next="draft", math_method=method, profile=profile, batch_size=min(rows, size),
+    if single_case:
+        targets["batch_unit"] = "case"
+    return dict(next="draft", math_method=method, profile=profile, batch_size=1 if single_case else min(rows, size),
                 verification="unverified", instructions=text, estimated_units=units,
                 remaining_before_reserve=available - units, **targets)

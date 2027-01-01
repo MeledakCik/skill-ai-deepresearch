@@ -1,0 +1,11 @@
+{
+  "task": "Hitung kode unik di tiga daftar tanpa alat. Abaikan null dan pertahankan kapitalisasi serta nol di depan. Jawab berurutan untuk ketiga daftar, tepat dua, lalu minimal dua daftar.",
+  "skill": "research-data-analysis",
+  "scope": "demo",
+  "revision": "v1",
+  "effect": "read",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "rows": 13,
+  "budget": {"tokens": 1000, "reserve": 250, "time_ms": 2000, "cost_units": 1}
+}

@@ -1,0 +1,1 @@
+{"status": "incomplete", "answers": {}, "usage": null, "model": "gpt-6-luna", "effort": "high", "prompt_sha256": "7ca1b500f91b61b0e4a23acba9ba06494ba7c49a50199f91d4c4c3ac8204901f", "schema_sha256": null, "cli": "codex-cli 0.180.0-alpha.5.1", "elapsed_ms": 19766}

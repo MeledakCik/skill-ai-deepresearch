@@ -90,8 +90,14 @@ def math_reference():
             "Apply only the relevant rule. Confirm inputs, units, period and denominator. Ask when a missing "
             "base or ambiguous separator changes the result. Keep estimates separate from measured facts. "
             "Never assume that missing values are zero. Clarify ambiguous keys, boundaries and null handling. "
-            "For high-effort GPT-6, prefer the original question and requested field order. Avoid adding "
-            "a counting procedure or forcing JSON unless requested.\n\n" +
+            "For high-effort GPT-6, keep the request short and avoid forcing JSON unless requested.\n\n"
+            "## Three lists\n\n" + mental_math.counting.HIGH_THREE +
+            " Follow an explicit normalization policy instead if supplied. Ask if 'in two' is ambiguous. "
+            "A pairwise intersection includes triple matches unless excluded. Check that exactly two plus "
+            "all three equals at least two. Consider one case per request for longer lists when the budget allows. "
+            "Keep each key together across all lists when splitting long inputs. "
+            "Use this guidance only for membership counts. For sums or joins preserve row multiplicity.\n\n"
+            "## Other calculations\n\n" + mental_math.counting.HIGH_CHECK + "\n\n" +
             "\n".join(f"- **{key}** {rule}" for key, rule in
                       (mental_math.RULES | mental_math.counting.RULES).items()) +
             "\n\nUse bands and membership only for those exact definitions. Work on one case at a time. "

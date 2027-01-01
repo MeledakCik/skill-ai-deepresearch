@@ -68,14 +68,14 @@ def extract(events, ids):
     return result
 
 
-def collect(out, workers=2, effort="high", split=None, single=False):
+def collect(out, workers=2, effort="high", split=None, single=False, *, cases=specs, prompt=request):
     cli = shutil.which("codex")
     version = subprocess.check_output([cli, "--version"], text=True).strip()
     out.mkdir(parents=True, exist_ok=True)
 
     def issue(spec):
         key, group, guided = spec
-        text, contract = request(group, guided)
+        text, contract = prompt(group, guided)
         expected = identity(text, contract, effort)
         dest = out / (key + ".json")
         if dest.exists():
@@ -115,7 +115,7 @@ def collect(out, workers=2, effort="high", split=None, single=False):
     def pair(spec):
         for entry in spec:
             issue(entry)
-    tests = [spec for spec in specs(single) if not split or spec[1]["split"] == split]
+    tests = [spec for spec in cases(single) if not split or spec[1]["split"] == split]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         step = 1 if single else 2
         for _ in pool.map(pair, [tests[n:n+step] for n in range(0, len(tests), step)]):

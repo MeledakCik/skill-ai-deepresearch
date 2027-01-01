@@ -1,0 +1,11 @@
+{
+  "method": "overlap",
+  "fields": ["abc", "exactly_two", "at_least_two"],
+  "cases": {
+    "demo": {
+      "A": ["01", "01", "P", "Z", null],
+      "B": ["1", "P", "p", "Z"],
+      "C": ["01", "p", "P", "P"]
+    }
+  }
+}

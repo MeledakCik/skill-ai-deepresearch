@@ -1,5 +1,5 @@
 {
-  "version": "19.3.0",
+  "version": "19.4.0",
   "skills": 37,
   "managed_files": 1161,
   "reference_files": 140,
@@ -121,7 +121,7 @@
     "6c06954228eea23f78cb0079e654c4ce515bdb7b3f75a039a01eed2bf60d302b": [
       "skills/web-ui-design/references/part-c5-full-stack-60fps-motion-distributed-back.md"
     ],
-    "6eeb8af8705dad5a55d45d4df21423b10175e35ba9823110744fbc4cad7409b4": [
+    "6c9f5b7a45655a22ab4b42fa2d917eb2d2410e58eba90681232722d5899ab28c": [
       "skills/academic-writing/references/math.md",
       "skills/accessibility-engineering/references/math.md",
       "skills/agent-evaluation-observability/references/math.md",

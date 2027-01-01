@@ -1,0 +1,1 @@
+{"status":"ok","answers":{"long-06":[16,11,7]},"usage":{"input_tokens":10651,"output_tokens":464,"cached_input_tokens":7296},"model":"gpt-6-luna","effort":"high","prompt_sha256":"069568126d99e6082fe43ff1541c38ca43064340829ae46b82f6673e038b3eea","schema_sha256":null,"cli":"codex-cli 0.180.0-alpha.5.1","elapsed_ms":13141}

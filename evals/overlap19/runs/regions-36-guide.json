@@ -1,0 +1,1 @@
+{"status":"ok","answers":{"regions-36":[1,1,4],"regions-37":[1,1,5]},"usage":{"input_tokens":10616,"output_tokens":285,"cached_input_tokens":10112},"model":"gpt-6-luna","effort":"high","prompt_sha256":"6493083678f491851d7a01df5194faa61a3a1e9ad19e81243e5cee99d044af65","schema_sha256":null,"cli":"codex-cli 0.180.0-alpha.5.1","elapsed_ms":8297}

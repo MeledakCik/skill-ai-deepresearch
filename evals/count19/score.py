@@ -29,8 +29,8 @@ def expected(topic, item):
     return previous.expected(topic, values)
 
 
-def read_batch(folder, key, group, guided, effort):
-    text, contract = collect.request(group, guided)
+def read_batch(folder, key, group, guided, effort, *, prompt=collect.request, oracle=expected):
+    text, contract = prompt(group, guided)
     identity = collect.identity(text, contract, effort)
     record = previous.read(folder / (key + ".json"))
     path = folder / (key + ".failures")
@@ -58,7 +58,7 @@ def read_batch(folder, key, group, guided, effort):
         require(all(abs(n) < 100000000 for row in answers.values() for n in row))
     else:
         require(answers == {})
-    marks = {x["id"]: previous.classify(expected(group["topic"], x), answers.get(x["id"]))
+    marks = {x["id"]: previous.classify(oracle(group["topic"], x), answers.get(x["id"]))
              for x in group["items"]}
     return dict(valid=valid, rejected=record["status"] == "policy", marks=marks, tokens=tokens, elapsed_ms=elapsed, cli=record["cli"],
                 retries=len(retries))
